@@ -1,22 +1,32 @@
-# Game Skeleton
+# Control Theory Game
 
-This is a template for creating a game with [leangame](https://github.com/leanprover-community/lean4game/). It contains a few sample levels plus the files needed for a local development setup.
+Learn the [Lean](https://lean-lang.org) proof assistant by doing control theory. The game is meant for
+people who have seen linear systems, but not Lean. Each tactic is introduced when a control problem
+calls for it.
 
-The documentation about how to use this template are at the [lean4game repository](https://github.com/leanprover-community/lean4game/):
+| World | Contents |
+|---|---|
+| Closing the Loop | Feedback, equilibria, pole placement, free response, stabilizing an unstable plant |
+| Controllability | Steering a cart, an uncontrollable tank, Kalman's rank test, changing an actuator |
 
-- [Creating a new game](https://github.com/leanprover-community/lean4game/blob/main/doc/game/create_game.md)
-  - [Updating an existing game](https://github.com/leanprover-community/lean4game/blob/main/doc/game/update_game.md)
-  - [Running a game locally](https://github.com/leanprover-community/lean4game/blob/main/doc/game/running_locally.md)
+The definitions of the second world come from [ControlLib](https://github.com/AnandGokhale/ControlLib).
+The game runs on [lean4game](https://github.com/leanprover-community/lean4game).
 
-## Quick start
+## Running the game locally
 
-- Log into GitHub and click the "Use this template" > "Create a new repository" button.
-- Clone your newly created repo to your machine and open it with VSCode.
-- `Ctrl + Shift + P` and enter `Dev Containers: Reopen in Container`
-- The server starts automatically, once it's started you should be able to play your game at http://localhost:3000.
+Open the repository in VS Code and choose `Dev Containers: Reopen in Container` (this needs Docker). The
+game is then at http://localhost:3000. After changing a level, run `lake build` and reload the page.
+There are [other ways to run it](https://github.com/leanprover-community/lean4game/blob/main/doc/game/running_locally.md).
 
-## Contribute
+## Publishing
 
-This repo is created as a subtree of https://github.com/leanprover-community/lean4game.
+Push to `main` and wait for the `build-and-deploy` action to finish. Then import the repository at
+https://adam.math.hhu.de/import. Repeat this for every update.
 
-Any issues, PRs and other changes should be made to the parent repo.
+## Notes for developers
+
+- Levels are in `Game/Levels/<World>/`, and the inventory texts are in `Game/Doc/`.
+- **Versions:** ControlLib is pinned to `v1.0`, which needs Lean `v4.36.0`. Update `lean-toolchain` and the
+  ControlLib version in `lakefile.lean` together.
+- **Mathlib imports:** when a level imports a new ControlLib file, also list the Mathlib files it imports
+  in `Game/Metadata.lean`. The comment there explains why.

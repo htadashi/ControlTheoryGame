@@ -1,19 +1,73 @@
 import GameApi
 
-/-- The way to proof reflexivity. -/
-TacticDoc rfl insert "rfl"
-
-/-- To change the goal using equalities. -/
-TacticDoc rw insert "rw [$,]"
-
-/-- Can be proven by an existing result. -/
+/-- `exact h` closes the goal when `h` is precisely a proof of it. -/
 TacticDoc exact
 
-/-- Introduce an auxilary result. -/
-TacticDoc «have» insert "have $_ : $+ := by $;"
+/-- `rfl` closes a goal of the form `A = A`, where both sides are the same. -/
+TacticDoc rfl insert "rfl"
 
-/-- Assume the premise of an induction. -/
+/--
+If `h : A = B`, then `rw [h]` replaces every `A` in the goal by `B`.
+
+* `rw [h₁, h₂]` rewrites with `h₁` first, then with `h₂`.
+* `rw [← h]` rewrites backwards, from `B` to `A`. Type `←` as `\l`.
+* `rw [h] at h'` rewrites in the hypothesis `h'` instead of the goal.
+
+`rw` also works when `h` is an equivalence `P ↔ Q`. After rewriting, it tries `rfl`.
+-/
+TacticDoc rw insert "rw [$,]"
+
+/--
+`ring` proves equalities that follow from the rules of algebra (expanding, collecting terms,
+reordering). It does not look at your hypotheses, so rewrite with those first.
+-/
+TacticDoc ring
+
+/--
+`intro x` moves the first thing after `∀`, or the assumption before a `→`, into your context
+under the name `x`. `intro x hx` does it twice.
+
+To prove `¬ P`, use `intro h` to assume `P`; you then have to find a contradiction.
+-/
 TacticDoc intro
 
-/-- Use an existing result. -/
-TacticDoc apply
+/--
+If the goal is `∃ K, P K`, then `use 5` claims that `K = 5` works, and leaves `P 5` to prove.
+`use a, b` supplies two values in a row.
+-/
+TacticDoc use
+
+/-- `norm_num` proves statements about concrete numbers, such as `2 - 3 / 2 = 1 / 2`. -/
+TacticDoc norm_num
+
+/--
+`induction' t with k ih` proves a statement for all times `t : ℕ`. It leaves two goals:
+
+* the statement at time `0`;
+* the statement at time `k + 1`, where `ih` says that it holds at time `k`.
+-/
+TacticDoc induction' insert "induction' $_ with $_ $_"
+
+/-- To prove that two vectors are equal, `ext i` asks you to prove that their `i`-th entries are. -/
+TacticDoc ext
+
+/-- If `i : Fin 2`, then `fin_cases i` splits the goal in two: one for `i = 0`, one for `i = 1`. -/
+TacticDoc fin_cases
+
+/--
+`simp` simplifies the goal, and closes it if it becomes trivial. It knows how to multiply concrete
+matrices.
+
+* `simp [h]` also uses `h`, which can be a hypothesis or a theorem.
+* `simp at h` simplifies the hypothesis `h`. If `h` becomes `False`, the goal is closed.
+-/
+TacticDoc simp insert "simp [$,]"
+
+/-- `have h := proof` adds the fact shown by `proof` to your context, under the name `h`. -/
+TacticDoc «have» insert "have $_ := $"
+
+/--
+If `h : ∃ u, P u`, then `obtain ⟨u, hu⟩ := h` gives you such a `u`, together with `hu : P u`.
+Type `⟨` and `⟩` as `\<` and `\>`.
+-/
+TacticDoc obtain insert "obtain ⟨$_, $_⟩ := $"

@@ -67,7 +67,13 @@ require "leanprover-community" / mathlib @ git leanVersion
 ```
  -/
 
--- require "leanprover-community" / mathlib @ git leanVersion
+/- Pinned: ControlLib plans to rename and move declarations after v1.0.
+ControlLib v1.0 needs Lean v4.36.0, so `lean-toolchain` must be updated together with this line. -/
+require ControlLib from git
+  "https://github.com/AnandGokhale/ControlLib.git" @ "v1.0"
+
+-- Keep mathlib last, so that its versions of shared dependencies win.
+require "leanprover-community" / mathlib @ git leanVersion
 
 /-!
 # PACKAGE CONFIGURATION
