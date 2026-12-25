@@ -30,3 +30,5 @@ https://adam.math.hhu.de/import. Repeat this for every update.
   ControlLib version in `lakefile.lean` together.
 - **Mathlib imports:** when a level imports a new ControlLib file, also list the Mathlib files it imports
   in `Game/Metadata.lean`. The comment there explains why.
+- **Formulas:** if a `$$` formula spans several lines, put both `$$` on lines of their own. Otherwise the
+  game does not render it.

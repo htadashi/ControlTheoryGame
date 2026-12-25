@@ -8,8 +8,10 @@ Title "The lonely tank"
 Introduction "
 Two leaking tanks stand side by side. A pump feeds the first one, and no pipe leads to the second:
 
-$$A = \\begin{bmatrix} 1/2 & 0 \\\\ 0 & 1/3 \\end{bmatrix}, \\qquad
-B = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}.$$
+$$
+A = \\begin{bmatrix} 1/2 & 0 \\\\ 0 & 1/3 \\end{bmatrix}, \\qquad
+B = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}.
+$$
 
 No pumping strategy can fill the second tank, so this system is not controllable. The symbol `¬` means
 *not*. To prove `¬ P`, assume `P` with `intro h`, and derive a contradiction.

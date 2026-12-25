@@ -8,8 +8,10 @@ Introduction "
 A cart rolls without friction, with position $p$ and velocity $v$. After one time unit, the position
 is $p + v$, and the velocity is unchanged:
 
-$$\\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix} \\begin{bmatrix} p \\\\ v \\end{bmatrix}
-= \\begin{bmatrix} p + v \\\\ v \\end{bmatrix}.$$
+$$
+\\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix} \\begin{bmatrix} p \\\\ v \\end{bmatrix}
+= \\begin{bmatrix} p + v \\\\ v \\end{bmatrix}.
+$$
 
 In Lean, the matrix is `!![1, 1; 0, 1]`, the vector is `![p, v]`, and their product is written `*ᵥ`.
 

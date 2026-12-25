@@ -8,8 +8,10 @@ Introduction "
 Now you may push the cart. A push `u` is added to the velocity, but does not change the position right
 away:
 
-$$x^+ = \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix} x
-+ \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} u.$$
+$$
+x^+ = \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix} x
++ \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} u.
+$$
 
 In Lean, the input matrix is `!![0; 1]`, and the input is a vector with one entry, `![u]`.
 
