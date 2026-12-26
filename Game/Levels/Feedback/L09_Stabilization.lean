@@ -19,7 +19,8 @@ each symbol which tool it calls for.
 
 * `∃` calls for `use`.
 * `∀` and `→` call for `intro`.
-* A formula for all times calls for `induction'`.
+* The recurrence links each time to the next one. To get from there to a formula for all times, use
+  `induction'`.
 "
 
 /-- Some feedback gain makes every closed-loop trajectory satisfy $x_k = (1/2)^k x_0$. -/
@@ -35,7 +36,8 @@ Statement : ∃ K : ℝ, ∀ x u : ℕ → ℝ,
   induction' k with k ih
   · Hint (hidden := true) "At time `0` this is just algebra."
     ring
-  Hint "Use the model `{hx}`, then the control law `{hu}`, then the induction hypothesis `{ih}`."
+  Hint "Use the model `{hx}`, then the control law `{hu}`, then the induction hypothesis `{ih}`. You can give
+  all three to one `rw`. Without a time, as in `rw [{hx}]`, Lean finds the right one by itself."
   rw [hx, hu, ih]
   Hint (hidden := true) "The rest is algebra: `ring`."
   ring

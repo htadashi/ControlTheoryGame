@@ -18,6 +18,9 @@ fits dynamical systems well, because they are defined step by step:
 After `intro k`, the tactic `induction' k with k ih` creates these two goals. Do not forget the `'`.
 The names after `with` are for the second goal: `k` is the time, and `ih` (the *induction hypothesis*) is
 the formula at time `k`.
+
+You prove the goals one after the other. A tactic always works on the first one, and once that is
+closed, the next one takes its place.
 "
 
 /-- The free response of $x_{k+1} = a\,x_k$ is $x_k = a^k x_0$. -/
@@ -28,9 +31,10 @@ Statement (a : ℝ) (x : ℕ → ℝ) (hx : ∀ k, x (k + 1) = a * x k) : ∀ k,
   induction' k with k ih
   · Hint "**Start.** Since `a ^ 0 = 1`, this is just algebra."
     ring
-  Hint "**Step.** Move one step back in time with `rw [{hx}]`."
-  rw [hx]
-  Hint "Here is `x {k}`, and `{ih}` tells you what it is."
+  Hint "**Step.** The start is done, and this is the second goal. It contains `x ({k} + 1)`, but `{ih}` is
+  about `x {k}`. Go one step back in time with `rw [{hx} {k}]`."
+  rw [hx k]
+  Hint "Now `x {k}` appears in the goal, and `{ih}` tells you what it is."
   rw [ih]
   Hint (hidden := true) "The rest is algebra: `ring`."
   ring

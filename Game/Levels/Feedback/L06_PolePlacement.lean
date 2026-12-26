@@ -26,8 +26,12 @@ Statement : ∃ K : ℝ, 2 - K = 1 / 2 := by
   norm_num
 
 Conclusion "
-A design problem is an *existence* statement, and the design you come up with is its proof. A wrong
-gain would have left you with a goal that cannot be proved.
+A design problem is an *existence* statement, and its proof has two parts:
+
+* `use 3 / 2` *chose* the gain. The goal that remained, `2 - 3 / 2 = 1 / 2`, was its specification.
+* `norm_num` *proved* that the gain meets the specification.
+
+Lean accepts any choice in the first part. But a wrong gain leaves you with a goal that cannot be proved.
 "
 
 NewTactic use norm_num

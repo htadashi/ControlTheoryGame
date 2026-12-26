@@ -8,7 +8,11 @@ Introduction "
 Next we want to show that some systems are **not** controllable. The trick is to look at one
 well-chosen coordinate. Let us practice it on the cart.
 
-You observe the state after one step, and it is `![1, 3]`. What was the velocity before?
+The cart coasts for one step, without a push. Afterwards, you observe the state `![1, 3]`. What was the
+velocity before?
+
+Remember that a vector is a function of the index. If two functions are equal, so are their values at
+each index:
 
 * `have h1 := congrFun h 1` takes the equation `h` between vectors, and gives the name `h1` to the
   equation between their entries number `1`.
@@ -17,7 +21,7 @@ You observe the state after one step, and it is `![1, 3]`. What was the velocity
 
 open Matrix
 
-/-- The velocity can be recovered from the next state. -/
+/-- If the cart coasts for one step, its velocity can be recovered from the next state. -/
 Statement (p v : ℝ) (h : !![1, 1; 0, 1] *ᵥ ![p, v] = ![1, 3]) : v = 3 := by
   Hint "The velocity is the entry number `1`. Use `have h1 := congrFun {h} 1`."
   have h1 := congrFun h 1

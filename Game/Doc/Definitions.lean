@@ -5,7 +5,7 @@ import ControlLib.LinearSystems.Controllability.Defs
 `M *ᵥ x` is the product of the matrix `M` with the vector `x`. Type `ᵥ` as `\_v`.
 
 Matrices are written `!![1, 1; 0, 1]` (rows separated by `;`), and vectors `![p, v]`.
-The entries of a vector `x` are `x 0`, `x 1`, …: counting starts at `0`.
+In Lean, a vector is a function from indices to numbers. The entries of a vector `x` are `x 0`, `x 1`, …: counting starts at `0`.
 -/
 DefinitionDoc Matrix.mulVec as "*ᵥ" insert "*ᵥ"
 

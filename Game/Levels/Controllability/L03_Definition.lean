@@ -61,8 +61,10 @@ Statement isControllable_of_two_steps {m : ℕ} {A : Matrix (Fin 2) (Fin 2) ℝ}
   use ![u₁, u₀]
   Hint "Substitute the formula for the target: `rw [{hu}]`."
   rw [hu]
-  Hint "Both sides now contain the same two terms, but in opposite order. The theorem `add_comm` says that
-  `a + b = b + a`. Give it to `simp`, together with `Fin.sum_univ_two`."
+  Hint "On the left is the recurrence, and on the right is the sum. Expand the sum with
+  `Fin.sum_univ_two`. After simplification, both sides have the same two terms, but in opposite orders.
+  The theorem `add_comm`, which says that `a + b = b + a`, takes care of that. Give both theorems to
+  `simp`."
   Hint (hidden := true) "Type `simp [Fin.sum_univ_two, add_comm]`."
   simp [Fin.sum_univ_two, add_comm]
 

@@ -16,10 +16,15 @@ get the goal:
 
 where `A` and `B` are the matrices of the cart.
 
-Find the pushes on paper first. After two steps, the position is $u_0$ and the velocity is
-$u_0 + u_1$. The target `z` has the entries `z 0` (position) and `z 1` (velocity).
+**Vectors are functions.** In Lean, a vector is a function from indices to numbers. The type
+`Fin 2 → ℝ` of the target `z` says that it takes an index, `0` or `1`, and returns a real number. So
+`z 0` is the position, and `z 1` is the velocity. (In the previous world, `x 1` was the state at *time*
+`1`. Here, the number selects a *coordinate*.)
 
-Supply both inputs at once, separated by a comma: `use ![…], ![…]`.
+Find the pushes on paper first. After two steps, the position is $u_0$ and the velocity is $u_0 + u_1$.
+
+Then supply both inputs at once, separated by a comma: `use ![…], ![…]`. The brackets are needed because
+an input is a vector, too: `z 0` is a number, but `![z 0]` is a vector with one entry.
 
 **A shortcut.** Last time you typed `simp` once per entry. You can write `fin_cases i <;> simp` instead:
 the symbol `<;>` runs the second tactic on *every* goal that the first one creates.

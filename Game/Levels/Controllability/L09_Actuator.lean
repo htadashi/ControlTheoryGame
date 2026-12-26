@@ -43,8 +43,11 @@ Statement {n m : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin 
   simp [mulVec_smul, smul_mulVec, hc]
 
 Conclusion "
-**World complete!** You proved a robustness result for linear systems of every size: controllability
-does not depend on how strong the actuator is, as long as it does *something*.
+**World complete!** You proved a robustness result for linear systems of every size: multiplying $B$ by a
+nonzero number preserves controllability, because dividing every old command by $c$ reproduces its effect.
+
+Other changes of the actuator can destroy controllability. Imagine a motor that moves the *position* of
+the cart, but not its velocity: it certainly does something, but the velocity is now out of reach.
 
 You can now read and use the definition of controllability as researchers formalize it, prove that a
 system has the property, prove that a system lacks it, and apply the rank test.

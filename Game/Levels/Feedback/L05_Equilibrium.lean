@@ -27,8 +27,8 @@ Statement (a : ℝ) : ∀ x : ℝ, x = 0 → a * x = 0 := by
   ring
 
 Conclusion "
-*For every* is what distinguishes a proof from a simulation. A simulation checks one initial state;
-`intro x` handles all of them.
+A simulation checks the initial states that you try. Your proof covers all of them, because `intro x`
+took an *arbitrary* state: you used nothing about `x` except the assumption `hx`.
 "
 
 NewTactic intro
