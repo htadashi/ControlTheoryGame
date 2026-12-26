@@ -1,19 +1,36 @@
 import GameApi
 import Game.Doc
 
--- import Mathlib.Tactic.Common
+/-
+The CI and the dev container download the prebuilt Mathlib with
+`lake exe cache get Game/Metadata.lean`. This only fetches the Mathlib files listed here, and what
+those import. Whenever a level imports a new file of ControlLib, add the Mathlib files which that one
+imports. Otherwise they are compiled from source, which is slow.
+-/
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Data.Matrix.ColumnRowPartitioned
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.LinearAlgebra.Matrix.ToLin
+
+-- Tactics used by the levels
+import Mathlib.Tactic.Cases
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
-Use this file to add things that should be available in all levels.
+This file is imported by all levels.
 
-For example, here would be a good place to import mathlib tactics.
-
-*Note*: As long as `Game.lean` exists and ends with the `MakeGame` command,
-you are completely free how you structure your lean project, this is merely
-a suggestion.
-
-*Bug*: However, things are bugged out if the levels of different worlds are imported
-in a random order. Therefore, you should keep the structure of one file Lean file per world
-which imports all its levels. In different world, you *must not* import a single level of a different
-world; only import entire worlds!
+*Note*: Keep the structure of one Lean file per world which imports all its levels. In a different
+world, you *must not* import a single level of another world; only import entire worlds!
 -/
+
+/-! These help `simp` to compute nested products of concrete matrices, such as `A *ᵥ (B *ᵥ u)`. -/
+
+@[simp]
+theorem Matrix.vecHead_comp {α β : Type*} {n : ℕ} (f : α → β) (v : Fin (n + 1) → α) :
+    vecHead (f ∘ v) = f (vecHead v) := rfl
+
+@[simp]
+theorem Matrix.vecTail_comp {α β : Type*} {n : ℕ} (f : α → β) (v : Fin (n + 1) → α) :
+    vecTail (f ∘ v) = f ∘ vecTail v := rfl

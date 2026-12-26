@@ -1,0 +1,54 @@
+import Game.Metadata
+import ControlLib.LinearSystems.Controllability.Controllability
+
+World "Controllability"
+Level 9
+Title "Boss: the replacement motor"
+
+Introduction "
+The motor of a controllable machine breaks. The replacement delivers `c` times the force for the same
+command, so that $B$ becomes $cB$, which Lean writes as `c • B`. Here $c$ can be small, large, or even
+negative (somebody swapped the wires), but not zero.
+
+Show that the machine is still controllable, whatever its size.
+
+**Idea.** Take a target `x`. The old motor could reach it with some inputs `u`. Which commands make the
+new motor do the same?
+
+A sequence of inputs is a function of `k`. You write it as `fun k => …`, for example
+`fun k => 2 • u k` to double every input.
+
+Two theorems let you move scalars out of matrix products: `mulVec_smul` and `smul_mulVec`. Give them to
+`simp`, together with the hypothesis that `c` is not zero.
+"
+
+open LinearSystems Matrix
+
+/-- Scaling the actuator by $c \neq 0$ preserves controllability. -/
+Statement {n m : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin m) ℝ) (c : ℝ)
+    (hc : c ≠ 0) (h : IsControllable A B) : IsControllable A (c • B) := by
+  Hint (hidden := true) "Take an arbitrary target state: `intro x`."
+  intro x
+  Hint "How did the old motor reach `{x}`? The fact `{h} {x}` says that suitable inputs exist. Unpack
+  them with `obtain`, as you did for the lonely tank."
+  Hint (hidden := true) "Use `obtain ⟨u, hu⟩ := {h} {x}`."
+  obtain ⟨u, hu⟩ := h x
+  Hint "The new motor multiplies everything by `{c}`, so divide the old inputs `{u}` by `{c}`."
+  Hint (hidden := true) "Use `use fun k => {c}⁻¹ • {u} k`. Type `⁻¹` as `\\-1` and `•` as `\\smul`."
+  use fun k => c⁻¹ • u k
+  Hint (hidden := true) "Substitute the old formula for the target: `rw [{hu}]`."
+  rw [hu]
+  Hint "The factors `{c}` and `{c}⁻¹` cancel. Use
+  `simp [mulVec_smul, smul_mulVec, {hc}]`."
+  simp [mulVec_smul, smul_mulVec, hc]
+
+Conclusion "
+**World complete!** You proved a robustness result for linear systems of every size: controllability
+does not depend on how strong the actuator is, as long as it does *something*.
+
+You can now read and use the definition of controllability as researchers formalize it, prove that a
+system has the property, prove that a system lacks it, and apply the rank test.
+"
+
+NewTheorem Matrix.mulVec_smul Matrix.smul_mulVec
+TheoremTab "Vectors"
