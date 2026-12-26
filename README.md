@@ -11,8 +11,10 @@ calls for it.
 |---|---|
 | Closing the Loop | Feedback, equilibria, pole placement, free response, stabilizing an unstable plant |
 | Controllability | Steering a cart, an uncontrollable tank, Kalman's rank test, changing an actuator |
+| Continuous-Time Stability | Poles, an inverted pendulum with PD control, exponential stability, Lyapunov certificates |
 
-The definitions of the second world come from [ControlLib](https://github.com/AnandGokhale/ControlLib).
+The definitions of controllability and stability, and the main theorems about them, come from
+[ControlLib](https://github.com/AnandGokhale/ControlLib).
 The game runs on [lean4game](https://github.com/leanprover-community/lean4game).
 
 ## Running the game locally
@@ -31,9 +33,10 @@ https://adam.math.hhu.de/import. Repeat this for every update.
 - Levels are in `Game/Levels/<World>/`, and the inventory texts are in `Game/Doc/`.
 - **Versions:** ControlLib is pinned to `v1.0`, which needs Lean `v4.36.0`. Update `lean-toolchain` and the
   ControlLib version in `lakefile.lean` together.
-- **Mathlib imports:** when a level imports a new ControlLib file, also list the Mathlib files it imports
-  in `Game/Metadata.lean`. The comment there explains why.
+- **Downloading Mathlib:** use `lake exe cache get $(python3 scripts/mathlib_imports.py)`, as the CI does. With
+  this version of Mathlib, `lake exe cache get Game` finds nothing, and Mathlib would be compiled from source.
 - **Formulas:** if a `$$` formula spans several lines, put both `$$` on lines of their own. Otherwise the
   game does not render it.
 - **Notation:** discrete-time systems are written $x_{k+1} = A x_k + B u_k$, and time is called `k` in Lean,
-  too. ControlLib's `IsControllable` numbers the inputs backwards: its `u k` is $u_{n-1-k}$.
+  too. Continuous-time systems are written $\dot x = A x + B u$. ControlLib's `IsControllable`
+  numbers the inputs backwards: its `u k` is $u_{n-1-k}$.

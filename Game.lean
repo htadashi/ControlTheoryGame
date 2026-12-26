@@ -1,5 +1,6 @@
 import Game.Levels.Feedback
 import Game.Levels.Controllability
+import Game.Levels.Stability
 
 Title "Control Theory Game"
 
@@ -27,7 +28,7 @@ Info "
 
 ## Credits
 
-* The definition of controllability and the rank test come from
+* The definitions of controllability and stability, the rank test, and the theorems about stability come from
   [ControlLib](https://github.com/AnandGokhale/ControlLib), by Anand Gokhale, George J. Pappas and
   Francesco Bullo (Apache 2.0 license).
 * The way Lean is introduced along with the subject is inspired by the
@@ -38,11 +39,11 @@ Info "
 
 Languages "en"
 CaptionShort "Prove that your controller works."
-CaptionLong "Learn Lean by doing control theory: close a feedback loop, stabilize an unstable plant, and find out which systems can be controlled. No experience with Lean needed."
+CaptionLong "Learn Lean by doing control theory: close a feedback loop, stabilize an unstable plant, find out which systems can be controlled, and prove stability with poles and Lyapunov certificates. No experience with Lean needed."
 Prerequisites "Basic linear systems: states, inputs, feedback, matrices"
 CoverImage "images/cover.png"
 
-Dependency Feedback → Controllability
+Dependency Feedback → Controllability → Stability
 
 open LinearSystems Matrix
 

@@ -10,14 +10,14 @@ msgstr "Project-Id-Version: Game v4.36.0\n"
 "X-Poedit-Basepath: ../..\n"
 "X-Poedit-SearchPath-0: ."
 
-#: Game.lean:23
+#: Game.lean:24
 msgid "# Control Theory Game\n"
 "\n"
 "**Repository:** [htadashi/ControlTheoryGame](https://github.com/htadashi/ControlTheoryGame)\n"
 "\n"
 "## Credits\n"
 "\n"
-"* The definition of controllability and the rank test come from\n"
+"* The definitions of controllability and stability, the rank test, and the theorems about stability come from\n"
 "  [ControlLib](https://github.com/AnandGokhale/ControlLib), by Anand Gokhale, George J. Pappas and\n"
 "  Francesco Bullo (Apache 2.0 license).\n"
 "* The way Lean is introduced along with the subject is inspired by the\n"
@@ -26,7 +26,7 @@ msgid "# Control Theory Game\n"
 "  [Mathlib](https://github.com/leanprover-community/mathlib4)."
 msgstr ""
 
-#: Game.lean:6
+#: Game.lean:7
 msgid "# Welcome to the Control Theory Game!\n"
 "\n"
 "Engineers trust controllers to fly aircraft and to run power plants. Simulations and tests show that a\n"
@@ -86,6 +86,30 @@ msgid "**World complete!** You proved a robustness result for linear systems of 
 "system has the property, prove that a system lacks it, and apply the rank test."
 msgstr ""
 
+#. §0: $n$
+#. §1: `P`
+#: Game/Levels/Stability/L09_Certificate.lean:67
+msgid "**World complete!** You proved that a system is exponentially stable without ever asking for its poles:\n"
+"\n"
+"*certificate* → *Hurwitz matrix* → *exponential decay*.\n"
+"\n"
+"Nothing in the last step depends on the size: Lyapunov's theorem holds for §0 states. ControlLib also\n"
+"contains the converse, that every Hurwitz matrix has such a certificate. So the method never fails for lack\n"
+"of a §1.\n"
+"\n"
+"And you learned to work with a library: find the theorem, check its assumptions, connect the pieces."
+msgstr ""
+
+#. §0: `P`
+#: Game/Levels/Stability/L07_LyapunovEquation.lean:60
+msgid "*Finding* §0 takes some work. *Checking* it is pure arithmetic. That is why such a matrix is called a\n"
+"**certificate**: you do not need to know where it comes from, or trust whoever gives it to you."
+msgstr ""
+
+#: Game/Levels/Stability/L07_LyapunovEquation.lean:6
+msgid "A Lyapunov equation"
+msgstr ""
+
 #. §0: $$x_{k+1} = A\\, x_k + B\\, u_k.$$
 #: Game/Levels/Controllability.lean:14
 msgid "A cart has two states, position and velocity, but only one input: a push. Can you bring it to *any*\n"
@@ -143,6 +167,60 @@ msgid "A design problem is an *existence* statement, and its proof has two parts
 "* §2 *proved* that the gain meets the specification.\n"
 "\n"
 "Lean accepts any choice in the first part. But a wrong gain leaves you with a goal that cannot be proved."
+msgstr ""
+
+#. §0: $\\dot x = Ax + Bu$
+#. §1: $y = Cx + Du$
+#. §2: `sys.A`
+#. §3: `sys.B`
+#. §4: `sys.C`
+#. §5: `sys.D`
+#: Game/Levels/Stability/L06_Motion.lean:24
+msgid "A linear system §0, §1, with the matrices §2, §3, §4 and §5.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
+#. §0: $x$
+#. §1: $$
+#. \\dot x = \\begin{bmatrix} 0 & 1 \\\\ -2 & -3 \\end{bmatrix} x.
+#. $$
+#. §2: `IsHurwitz`
+#. §3: `isHurwitz_fin_two_iff`
+#. §4: `IsHurwitz A ↔ 0 < A.det ∧ A.trace < 0`
+#. §5: `rw`
+#. §6: `∧`
+#. §7: `constructor`
+#. §8: `simp`
+#. §9: `det_fin_two`
+#. §10: `trace_fin_two`
+#: Game/Levels/Stability/L01_Poles.lean:8
+msgid "A mass hangs on a spring, with friction. If §0 consists of its position and its velocity, then for some\n"
+"values of the parameters\n"
+"\n"
+"§1\n"
+"\n"
+"The matrix is **Hurwitz** if all its eigenvalues, the poles of the system, have a negative real part. In\n"
+"ControlLib this is called §2.\n"
+"\n"
+"For a 2×2 matrix, you do not need to compute the poles. The ControlLib theorem §3\n"
+"says\n"
+"\n"
+"§4\n"
+"\n"
+"So §5 can replace the goal by two conditions, joined by §6, which means *and*. To prove an *and*, use\n"
+"§7. It splits the goal in two, which you then prove one after the other.\n"
+"\n"
+"Finally, tell §8 how to compute the determinant and the trace of a 2×2 matrix, with the theorems\n"
+"§9 and §10."
+msgstr ""
+
+#: Game/Levels/Stability/L06_Motion.lean:50
+msgid "A mass on a spring with a damper comes to rest exponentially fast."
+msgstr ""
+
+#: Game/Levels/Stability/L01_Poles.lean:31
+msgid "A matrix is *Hurwitz* if all its eigenvalues have a negative real part. From ControlLib."
 msgstr ""
 
 #. §0: $x_k$
@@ -242,7 +320,11 @@ msgstr ""
 msgid "A tank which is connected to nothing cannot be controlled."
 msgstr ""
 
-#. §0: `rw [← isControllable_iff_controllabilityMatrix_rank_eq]`
+#: Game/Levels/Stability/L01_Poles.lean:55
+msgid "All poles of this system have a negative real part."
+msgstr ""
+
+#. §0: `rw [← …]`
 #. §1: `←`
 #. §2: `\\l`
 #: Game/Levels/Controllability/L08_RankOfCart.lean:7
@@ -250,11 +332,8 @@ msgid "An equivalence can be used in both directions. Usually one computes a ran
 "system is controllable. Let us do the opposite: we know that the cart is controllable, so what is the\n"
 "rank of its controllability matrix?\n"
 "\n"
-"To rewrite from right to left, put an arrow in front of the theorem:\n"
-"\n"
-"§0\n"
-"\n"
-"Type §1 as §2."
+"To rewrite from right to left, put an arrow in front of the theorem: §0. Type §1 as §2, and\n"
+"insert the rank test after it, as in the last level."
 msgstr ""
 
 #. §0: `B`
@@ -263,6 +342,11 @@ msgstr ""
 #: Game/Levels/Controllability/L03_Definition.lean:59
 msgid "Are you sure about the order? In the sum, the first input is multiplied by §0, and the second\n"
 "one by §1. Compare this with §2. You can go back with *Retry*."
+msgstr ""
+
+#. §0: `intro h`
+#: Game/Levels/Stability/L03_Pendulum.lean:31
+msgid "Assume the opposite: §0."
 msgstr ""
 
 #. §0: `0`
@@ -274,8 +358,45 @@ msgstr ""
 msgid "Back to the initial state"
 msgstr ""
 
-#: Game.lean:42
+#. §0: $g > 0$
+#. §1: $c$
+#. §2: $$
+#. \\dot x = \\begin{bmatrix} 0 & 1 \\\\ g & -c \\end{bmatrix} x.
+#. $$
+#. §3: `c`
+#. §4: `rw [isHurwitz_fin_two_iff] at h`
+#. §5: `h`
+#. §6: `linarith`
+#. §7: `linarith`
+#. §8: `h`
+#. §9: `obtain ⟨hdet, htr⟩ := h`
+#: Game/Levels/Stability/L03_Pendulum.lean:8
+msgid "Balance a broomstick on your hand. Near the upright position, gravity pushes the stick *away* from the\n"
+"equilibrium. With a gravity term §0 and a friction coefficient §1, the angle and its velocity satisfy\n"
+"\n"
+"§2\n"
+"\n"
+"Can friction alone keep it upright? Show that the matrix is *not* Hurwitz, whatever §3 is.\n"
+"\n"
+"You know how to prove a *not*: assume the opposite, and look for a contradiction. Two things are new.\n"
+"\n"
+"* §4 rewrites the hypothesis §5 instead of the goal.\n"
+"* §6 proves inequalities by combining those in your context. It also finds contradictions: if two\n"
+"  hypotheses cannot both be true, §7 closes the goal.\n"
+"\n"
+"The rewritten §8 is an *and*. You unpack it with §9, which gives you both parts."
+msgstr ""
+
+#: Game/Levels/Stability/L04_PDControl.lean:6
+msgid "Balancing with PD control"
+msgstr ""
+
+#: Game.lean:43
 msgid "Basic linear systems: states, inputs, feedback, matrices"
+msgstr ""
+
+#: Game/Levels/Stability/L09_Certificate.lean:10
+msgid "Boss: stability without poles"
 msgstr ""
 
 #: Game/Levels/Feedback/L09_Stabilization.lean:5
@@ -300,6 +421,11 @@ msgstr ""
 msgid "Compare the entries: §0."
 msgstr ""
 
+#. §0: `ext i j`
+#: Game/Levels/Stability/L07_LyapunovEquation.lean:54
+msgid "Compare the matrices entry by entry: §0."
+msgstr ""
+
 #. §0: `ext i`
 #: Game/Levels/Controllability/L01_Push.lean:31
 msgid "Compare the vectors entry by entry: §0."
@@ -316,6 +442,18 @@ msgid "Compare with the equilibrium level:\n"
 "* a §2 in a *hypothesis* is a gift: you pick the value you need, as in §3."
 msgstr ""
 
+#. §0: `simp [det_fin_two]`
+#: Game/Levels/Stability/L02_SpringDamper.lean:35
+#: Game/Levels/Stability/L04_PDControl.lean:31
+msgid "Compute the determinant: §0."
+msgstr ""
+
+#. §0: `simp [trace_fin_two]`
+#: Game/Levels/Stability/L02_SpringDamper.lean:39
+#: Game/Levels/Stability/L04_PDControl.lean:36
+msgid "Compute the trace: §0."
+msgstr ""
+
 #. §0: `«{h1}»`
 #. §1: `simp [Fin.sum_univ_two] at «{h1}»`
 #: Game/Levels/Controllability/L06_LonelyTank.lean:35
@@ -325,11 +463,11 @@ msgstr ""
 #. §0: $$\\mathcal{C} = \\begin{bmatrix} B & AB & \\cdots & A^{n-1}B \\end{bmatrix}.$$
 #. §1: $\\mathcal{C}$
 #. §2: $n$
-#. §3: `isControllable_iff_controllabilityMatrix_rank_eq`
-#. §4: `P ↔ Q`
-#. §5: `rw`
-#. §6: `P`
-#. §7: `Q`
+#. §3: `P ↔ Q`
+#. §4: `rw`
+#. §5: `P`
+#. §6: `Q`
+#. §7: `rw []`
 #. §8: $\\mathcal{C}$
 #. §9: $n$
 #. §10: $m$
@@ -340,24 +478,33 @@ msgid "Constructing the inputs by hand is hard for large systems. Kalman's rank 
 "\n"
 "§0\n"
 "\n"
-"The system is controllable if and only if §1 has rank §2. This is the ControlLib\n"
-"theorem\n"
+"The system is controllable if and only if §1 has rank §2. This is a ControlLib theorem, which\n"
+"is now in your inventory, under *Theorems* and *Control*. Click on it to read what it says.\n"
 "\n"
-"§3.\n"
+"Its statement is an equivalence, §3, and §4 can replace §5 by §6, just as with an equation.\n"
 "\n"
-"You find it in your inventory. Its statement is an equivalence, §4, and §5 can replace §6 by\n"
-"§7, just as with an equation.\n"
+"The name of the theorem is long, but it describes the statement: *is controllable iff the rank of the\n"
+"controllability matrix equals …* You do not have to type it. Type §7, put the cursor between the\n"
+"brackets, and click on the arrow next to the theorem.\n"
 "\n"
 "An engineer computed the rank of §8 for a system with §9 states and §10 inputs, and it\n"
 "is §11. Conclude."
 msgstr ""
 
-#: Game.lean:4
+#: Game/Levels/Stability.lean:12
+msgid "Continuous-Time Stability"
+msgstr ""
+
+#: Game.lean:5
 msgid "Control Theory Game"
 msgstr ""
 
 #: Game/Levels/Controllability.lean:12
 msgid "Controllability"
+msgstr ""
+
+#: Game/Levels/Stability/L02_SpringDamper.lean:6
+msgid "Every spring, every damper"
 msgstr ""
 
 #. §0: $$x_{k+1} = 2\\, x_k + u_k.$$
@@ -407,13 +554,49 @@ msgid "Feedback changed the dynamics: the pole moved from §0 to §1, and you ch
 "Note that §3 knows nothing about your hypotheses. That is why you had to substitute §4 first."
 msgstr ""
 
+#. §0: `«{h}»`
+#. §1: `rw [isHurwitz_fin_two_iff] at «{h}»`
+#: Game/Levels/Stability/L03_Pendulum.lean:33
+msgid "Find out what §0 says about the matrix: §1."
+msgstr ""
+
+#. §0: `intro h`
+#: Game/Levels/Stability/L05_ExactLimits.lean:23
+msgid "First direction: assume that the matrix is Hurwitz, with §0."
+msgstr ""
+
 #. §0: `intro k`
 #: Game/Levels/Feedback/L08_FreeResponse.lean:28
 msgid "First take an arbitrary time: §0."
 msgstr ""
 
+#. §0: `simp [det_fin_two]`
+#: Game/Levels/Stability/L01_Poles.lean:61
+msgid "First the determinant: §0."
+msgstr ""
+
+#: Game/Levels/Stability/L03_Pendulum.lean:29
+msgid "Friction alone cannot stabilize an inverted pendulum."
+msgstr ""
+
+#: Game/Levels/Stability/L06_Motion.lean:6
+msgid "From poles to motion"
+msgstr ""
+
 #: Game/Levels/Controllability/L03_Definition.lean:6
 msgid "From pushes to a definition"
+msgstr ""
+
+#. §0: `simp`
+#. §1: `simp [det_fin_two, trace_fin_two] at «{h}»`
+#: Game/Levels/Stability/L05_ExactLimits.lean:28
+msgid "Give both theorems to §0: §1."
+msgstr ""
+
+#. §0: `rw []`
+#: Game/Levels/Stability/L06_Motion.lean:54
+msgid "Go from motion to poles, by rewriting with the new theorem. Type §0, put the cursor between\n"
+"the brackets, and insert the theorem from the inventory, with the arrow next to it."
 msgstr ""
 
 #. §0: `«{z}»`
@@ -441,7 +624,7 @@ msgid "If the cart coasts for one step, its velocity can be recovered from the n
 msgstr ""
 
 #. §0: $n$
-#: Game/Levels/Controllability/L07_RankTest.lean:28
+#: Game/Levels/Controllability/L07_RankTest.lean:29
 msgid "If the controllability matrix has rank §0, the system is controllable."
 msgstr ""
 
@@ -484,6 +667,14 @@ msgstr ""
 msgid "If the sensor says that §0, then §1."
 msgstr ""
 
+#. §0: `h`
+#. §1: `apply h`
+#. §2: `h`
+#: Game/Doc/Tactics.lean:101
+msgid "If the theorem §0 concludes what the goal says, then §1 replaces the goal by the assumptions of §2\n"
+"which remain to be proved."
+msgstr ""
+
 #. §0: `v`
 #. §1: `w`
 #. §2: `h : v = w`
@@ -498,20 +689,33 @@ msgid "If two steps of §0 can take a system with two states from the origin to 
 "state, then it is controllable."
 msgstr ""
 
+#. §0: `P`
+#. §1: `Q`
+#. §2: `ContinuousLyapunovEquation A P Q`
+#. §3: `IsHurwitz A`
+#: Game/Levels/Stability/L09_Certificate.lean:34
+msgid "If §0 and §1 are positive definite, and §2 holds, then §3.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
 #. §0: `h : ∃ u, P u`
 #. §1: `obtain ⟨u, hu⟩ := h`
 #. §2: `u`
 #. §3: `hu : P u`
 #. §4: `h : ∃ u v, P u v`
 #. §5: `obtain ⟨u, v, hu⟩ := h`
-#. §6: `⟨`
-#. §7: `⟩`
-#. §8: `\\<`
-#. §9: `\\>`
-#: Game/Doc/Tactics.lean:69
+#. §6: `h : P ∧ Q`
+#. §7: `obtain ⟨hP, hQ⟩ := h`
+#. §8: `⟨`
+#. §9: `⟩`
+#. §10: `\\<`
+#. §11: `\\>`
+#: Game/Doc/Tactics.lean:74
 msgid "If §0, then §1 gives you such a §2, together with §3.\n"
 "For §4, use §5.\n"
-"Type §6 and §7 as §8 and §9."
+"If §6, then §7 gives you both parts.\n"
+"Type §8 and §9 as §10 and §11."
 msgstr ""
 
 #. §0: `h : A = B`
@@ -546,7 +750,7 @@ msgstr ""
 #. §1: `fin_cases i`
 #. §2: `i = 0`
 #. §3: `i = 1`
-#: Game/Doc/Tactics.lean:54
+#: Game/Doc/Tactics.lean:59
 msgid "If §0, then §1 splits the goal in two: one for §2, one for §3."
 msgstr ""
 
@@ -563,12 +767,16 @@ msgid "Introduce the trajectory, the input, the model, the control law and the t
 "§0."
 msgstr ""
 
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:6
+msgid "Is it an energy?"
+msgstr ""
+
 #: Game/Levels/Controllability/L07_RankTest.lean:6
 msgid "Kalman's rank test"
 msgstr ""
 
-#: Game.lean:41
-msgid "Learn Lean by doing control theory: close a feedback loop, stabilize an unstable plant, and find out which systems can be controlled. No experience with Lean needed."
+#: Game.lean:42
+msgid "Learn Lean by doing control theory: close a feedback loop, stabilize an unstable plant, find out which systems can be controlled, and prove stability with poles and Lyapunov certificates. No experience with Lean needed."
 msgstr ""
 
 #. §0: `norm_num`
@@ -581,8 +789,30 @@ msgstr ""
 msgid "Look at the second tank, the coordinate §0. You did this in the previous level."
 msgstr ""
 
+#. §0: `unfold ContinuousLyapunovEquation`
+#: Game/Levels/Stability/L07_LyapunovEquation.lean:52
+msgid "Look inside the definition: §0."
+msgstr ""
+
 #: Game/Levels/Controllability/L05_OneCoordinate.lean:5
 msgid "Looking at one coordinate"
+msgstr ""
+
+#. §0: $$\\dot x(t) = A\\, x(t).$$
+#: Game/Levels/Stability.lean:14
+msgid "Many plants do not move in steps. A mass on a spring or a pendulum moves continuously, and is described\n"
+"by a differential equation:\n"
+"\n"
+"§0\n"
+"\n"
+"Does it come to rest? In this world you will answer this for a mass on a spring, balance a pendulum\n"
+"although you do not know its parameters exactly, and prove stability in two ways: with the **poles**, and\n"
+"with a **Lyapunov certificate**.\n"
+"\n"
+"You will also work differently. The deep theorems, such as the one that connects the poles to the motion,\n"
+"are already proved in [ControlLib](https://github.com/AnandGokhale/ControlLib). Your job is to find the\n"
+"right theorem, to check that its assumptions hold, and to connect it with others. This is how most proofs\n"
+"in Lean are written."
 msgstr ""
 
 #. §0: `![1, 3]`
@@ -607,11 +837,19 @@ msgid "Next we want to show that some systems are **not** controllable. The tric
 "* §5 simplifies the hypothesis §6 instead of the goal."
 msgstr ""
 
-#: Game/Levels/Controllability/L08_RankOfCart.lean:29
+#: Game/Levels/Controllability/L08_RankOfCart.lean:27
 msgid "No determinant and no Gaussian elimination: you reused a theorem which you had proved yourself."
 msgstr ""
 
-#: Game/Levels/Controllability/L07_RankTest.lean:37
+#. §0: `«{hg}»`
+#. §1: `«{hp}»`
+#. §2: `linarith`
+#: Game/Levels/Stability/L04_PDControl.lean:33
+msgid "None of your hypotheses says this directly. But §0 and §1 together do! This is a job for\n"
+"§2."
+msgstr ""
+
+#: Game/Levels/Controllability/L07_RankTest.lean:38
 msgid "Notice that this covers systems of *every* size, with any number of states and inputs."
 msgstr ""
 
@@ -639,6 +877,30 @@ msgid "Now a model of the room. If §0 is the deviation from the setpoint and §
 "For this there is §8, short for *reflexivity*."
 msgstr ""
 
+#. §0: $u = -k_p\\, x_1 - k_d\\, x_2$
+#. §1: $x_1$
+#. §2: $x_2$
+#. §3: $$
+#. \\dot x = \\begin{bmatrix} 0 & 1 \\\\ g - k_p & -k_d \\end{bmatrix} x.
+#. $$
+#. §4: `g`
+#. §5: `hg : g ≤ 10`
+#. §6: `hp : 10 < kp`
+#. §7: `kd`
+#. §8: `hd : 0 < kd`
+#: Game/Levels/Stability/L04_PDControl.lean:8
+msgid "Now a motor acts on the pendulum. We use **PD control**: the torque is §0, where\n"
+"§1 is the angle and §2 its velocity. We neglect the friction. Then the closed loop is\n"
+"\n"
+"§3\n"
+"\n"
+"There is a complication: you do not know §4 exactly, since it depends on the load. The data sheet only\n"
+"guarantees §5. To be safe, you choose a gain with §6, and any §7 with\n"
+"§8.\n"
+"\n"
+"Show that this controller works for **every** load that the data sheet allows."
+msgstr ""
+
 #. §0: `use ![…, …]`
 #. §1: `k = 0`
 #. §2: `A ^ 0 * B`
@@ -649,9 +911,42 @@ msgid "Now supply the inputs of the sum, as §0. The first one belongs to §1, w
 "is multiplied by §2. Which of §3 and §4 is that?"
 msgstr ""
 
+#. §0: `simp [trace_fin_two]`
+#: Game/Levels/Stability/L01_Poles.lean:63
+msgid "Now the trace: §0."
+msgstr ""
+
 #. §0: `induction' «{k}» with k ih`
 #: Game/Levels/Feedback/L08_FreeResponse.lean:30
 msgid "Now use §0."
+msgstr ""
+
+#. §0: `apply`
+#: Game/Levels/Stability/L09_Certificate.lean:55
+msgid "Now work backwards: type §0, and insert Lyapunov's theorem from the inventory."
+msgstr ""
+
+#. §0: `∧`
+#. §1: `↔`
+#. §2: `constructor`
+#. §3: `∧`
+#. §4: `obtain`
+#. §5: `↔`
+#: Game/Levels/Stability/L05_ExactLimits.lean:41
+msgid "Now you know the *exact* region of stable parameters, not only a safe part of it. Outside of it, there is\n"
+"nothing to be found.\n"
+"\n"
+"You have used §0 and §1 in both roles:\n"
+"\n"
+"* in the *goal*, you split them with §2;\n"
+"* in a *hypothesis*, you unpack an §3 with §4, and you rewrite with an §5."
+msgstr ""
+
+#. §0: `«{hdet}»`
+#. §1: `«{hg}»`
+#. §2: `linarith`
+#: Game/Levels/Stability/L03_Pendulum.lean:40
+msgid "Now §0 and §1 contradict each other. Tell Lean to notice: §2."
 msgstr ""
 
 #. §0: `x «{k}»`
@@ -662,6 +957,7 @@ msgstr ""
 
 #. §0: `«{h1}»`
 #: Game/Levels/Controllability/L05_OneCoordinate.lean:30
+#: Game/Levels/Stability/L05_ExactLimits.lean:30
 msgid "Now §0 is precisely the goal."
 msgstr ""
 
@@ -697,6 +993,11 @@ msgid "On the left is the recurrence, and on the right is the sum. Expand the su
 "§3."
 msgstr ""
 
+#. §0: $g \\le 10$
+#: Game/Levels/Stability/L04_PDControl.lean:25
+msgid "One PD controller stabilizes all pendulums with §0."
+msgstr ""
+
 #. §0: `cart_two_pushes`
 #: Game/Levels/Controllability/L02_TwoPushes.lean:51
 msgid "One input, two states, two steps. The first push fixes the position, and the second corrects the\n"
@@ -708,6 +1009,11 @@ msgstr ""
 #. §0: `rw [«{hx}» 0]`
 #: Game/Levels/Feedback/L07_Simulation.lean:27
 msgid "One more step back: §0."
+msgstr ""
+
+#. §0: `simp … at …`
+#: Game/Levels/Stability/L03_Pendulum.lean:37
+msgid "One of the two conditions is impossible. Which one? Simplify it with §0."
 msgstr ""
 
 #. §0: `u`
@@ -741,7 +1047,43 @@ msgstr ""
 msgid "Pole placement"
 msgstr ""
 
-#: Game.lean:40
+#. §0: $k = c = 1$
+#. §1: `IsHurwitz A`
+#. §2: `P`
+#. §3: `Q`
+#. §4: `ContinuousLyapunovEquation A P Q`
+#. §5: `exact`
+#. §6: `apply`
+#. §7: `P`
+#. §8: `Q`
+#. §9: `?P`
+#. §10: `?Q`
+#. §11: `certificate_posDef`
+#. §12: `certificate_equation`
+#. §13: `PosDef.one`
+#: Game/Levels/Stability/L09_Certificate.lean:12
+msgid "Prove that the mass with §0 comes to rest, using **only the certificate**. The theorems about poles\n"
+"of 2×2 matrices are disabled in this level.\n"
+"\n"
+"The key is Lyapunov's theorem, which is now in your inventory. ControlLib calls it *is Hurwitz of continuous\n"
+"Lyapunov equation*, where *of* stands for *follows from*. It concludes §1 from three assumptions:\n"
+"\n"
+"* §2 is positive definite,\n"
+"* §3 is positive definite,\n"
+"* §4 holds.\n"
+"\n"
+"You could collect the three proofs first, and use §5. But with long proofs it is easier to work\n"
+"**backwards**: §6 followed by the name of a theorem says *it suffices to check the assumptions*. The\n"
+"goal is then replaced by one new goal for each of them.\n"
+"\n"
+"Lean does not know yet which §7 and §8 you have in mind, so it shows them as §9 and §10. It fills them in\n"
+"as soon as your proofs reveal them.\n"
+"\n"
+"You need §11 and §12 from the last levels, and §13, which says\n"
+"that the identity matrix is positive definite."
+msgstr ""
+
+#: Game.lean:41
 msgid "Prove that your controller works."
 msgstr ""
 
@@ -749,9 +1091,29 @@ msgstr ""
 msgid "Pushing the cart"
 msgstr ""
 
+#: Game/Levels/Stability/L01_Poles.lean:6
+msgid "Reading the poles"
+msgstr ""
+
+#. §0: `rw [isHurwitz_fin_two_iff]`
+#: Game/Levels/Stability/L01_Poles.lean:57
+msgid "Replace the goal by the two conditions: §0."
+msgstr ""
+
+#. §0: `rw []`
+#: Game/Levels/Controllability/L07_RankTest.lean:32
+msgid "Rewrite the goal with the rank test. Type §0, put the cursor between the brackets, and\n"
+"insert the theorem from the inventory, with the arrow next to it."
+msgstr ""
+
 #. §0: $c \\neq 0$
 #: Game/Levels/Controllability/L09_Actuator.lean:27
 msgid "Scaling the actuator by §0 preserves controllability."
+msgstr ""
+
+#. §0: `intro h`
+#: Game/Levels/Stability/L05_ExactLimits.lean:32
+msgid "Second direction: assume that both parameters are positive, with §0."
 msgstr ""
 
 #. §0: $x_k$
@@ -805,6 +1167,58 @@ msgid "So far we looked at a single step. A whole **trajectory** is a function �
 "§16 by an expression with §17, and then replace §18."
 msgstr ""
 
+#. §0: `sys`
+#. §1: `sys.A`
+#. §2: `sys.B`
+#. §3: `sys.C`
+#. §4: `sys.D`
+#. §5: `sys.zeroInput`
+#. §6: `0`
+#. §7: `0`
+#. §8: $M e^{-\\gamma t}$
+#. §9: $\\gamma > 0$
+#. §10: `0`
+#. §11: `sys.A`
+#: Game/Levels/Stability/L06_Motion.lean:8
+msgid "So far you only made statements about *matrices*. What you want to know is whether the mass comes to rest!\n"
+"\n"
+"In ControlLib, a linear system §0 is an object which bundles its four matrices: §1, §2, §3\n"
+"and §4. With the input switched off, it is called §5.\n"
+"\n"
+"The goal says that this system is *locally exponentially stable* at §6: every solution that starts near\n"
+"§7 decays at least as fast as some §8, with §9. (The word *locally* is there because the definition also covers nonlinear systems. For linear\n"
+"systems it makes no difference: you can scale any solution until it starts near §10.)\n"
+"\n"
+"The bridge between poles and motion is the new theorem in your inventory, under *Theorems* and\n"
+"*Stability*. As its name says, the system is locally exponentially stable if and only if (*iff*) the matrix\n"
+"§11 is Hurwitz. Its proof needs matrix exponentials and a lot of analysis. ControlLib did this work, so you can simply\n"
+"use it."
+msgstr ""
+
+#. §0: `P`
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:44
+msgid "So §0 really defines an energy, and by the last level this energy always decreases. All pieces of the\n"
+"certificate are ready."
+msgstr ""
+
+#. §0: $V(x) = x^\\top P x$
+#. §1: $x \\neq 0$
+#. §2: `P`
+#. §3: `P.PosDef`
+#. §4: `posDef_fin_two_iff`
+#. §5: `!![a, b; b, d].PosDef ↔ 0 < a ∧ 0 < a * d - b * b`
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:8
+msgid "Solving the equation is not enough. An energy §0 must be positive for all §1.\n"
+"Otherwise *decreasing* does not mean *approaching rest*. A symmetric matrix §2 with this property is\n"
+"**positive definite**, written §3.\n"
+"\n"
+"For symmetric 2×2 matrices there is a simple test, the theorem §4:\n"
+"\n"
+"§5\n"
+"\n"
+"You have all the tools for this one."
+msgstr ""
+
 #. §0: $x_k = (1/2)^k x_0$
 #: Game/Levels/Feedback/L09_Stabilization.lean:26
 msgid "Some feedback gain makes every closed-loop trajectory satisfy §0."
@@ -817,12 +1231,46 @@ msgstr ""
 msgid "Some gain §0 moves the pole from §1 to §2."
 msgstr ""
 
+#. §0: `fin_cases «{i}» <;> fin_cases «{j}»`
+#. §1: `<;> norm_num [Matrix.mul_apply]`
+#: Game/Levels/Stability/L07_LyapunovEquation.lean:56
+msgid "Split into the four entries, with §0. You can append\n"
+"§1 to compute all of them at once."
+msgstr ""
+
+#. §0: `constructor`
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:37
+msgid "Split the *and* with §0."
+msgstr ""
+
+#. §0: `constructor`
+#: Game/Levels/Stability/L05_ExactLimits.lean:21
+msgid "Split the equivalence with §0."
+msgstr ""
+
+#. §0: `constructor`
+#: Game/Levels/Stability/L02_SpringDamper.lean:33
+msgid "Split the goal with §0."
+msgstr ""
+
+#: Game/Levels/Stability/L09_Certificate.lean:50
+msgid "Start as in level 6: go from motion to poles, by rewriting with the theorem from the\n"
+"inventory."
+msgstr ""
+
 #: Game/Levels/Feedback/L09_Stabilization.lean:30
 msgid "Start with your design. You already found this gain in the pole placement level."
 msgstr ""
 
+#. §0: `rw [isHurwitz_fin_two_iff]`
+#. §1: `constructor`
+#: Game/Levels/Stability/L04_PDControl.lean:28
+msgid "Start with §0 and §1."
+msgstr ""
+
 #. §0: `intro x hx`
 #: Game/Levels/Feedback/L05_Equilibrium.lean:23
+#: Game/Levels/Stability/L02_SpringDamper.lean:31
 msgid "Start with §0."
 msgstr ""
 
@@ -833,6 +1281,11 @@ msgstr ""
 #. §0: `rw [«{hu}»]`
 #: Game/Levels/Controllability/L03_Definition.lean:62
 msgid "Substitute the formula for the target: §0."
+msgstr ""
+
+#. §0: `rw [«{hA}»]`
+#: Game/Levels/Stability/L09_Certificate.lean:53
+msgid "Substitute the matrix: §0."
 msgstr ""
 
 #. §0: `rw [«{hu}»]`
@@ -930,6 +1383,12 @@ msgstr ""
 msgid "The cart §0, §1 is controllable."
 msgstr ""
 
+#. §0: $P$
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:28
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:33
+msgid "The certificate §0 is positive definite."
+msgstr ""
+
 #: Game/Levels/Feedback/L04_ClosedLoop.lean:5
 msgid "The closed-loop pole"
 msgstr ""
@@ -939,7 +1398,7 @@ msgid "The control law"
 msgstr ""
 
 #. §0: $2$
-#: Game/Levels/Controllability/L08_RankOfCart.lean:21
+#: Game/Levels/Controllability/L08_RankOfCart.lean:18
 msgid "The controllability matrix of the cart has rank §0."
 msgstr ""
 
@@ -976,12 +1435,35 @@ msgid "The definition of §0 starts with §1. You do not see it in the goal, but
 "§2 works anyway."
 msgstr ""
 
+#. §0: $-g$
+#: Game/Levels/Stability/L03_Pendulum.lean:43
+msgid "The determinant is §0, and the damping does not appear in it. So no amount of friction can help: the\n"
+"stick falls more slowly, but it falls.\n"
+"\n"
+"We need feedback."
+msgstr ""
+
+#: Game/Levels/Stability/L01_Poles.lean:34
+msgid "The determinant of a matrix."
+msgstr ""
+
+#: Game/Levels/Stability/L05_ExactLimits.lean:5
+msgid "The exact limits"
+msgstr ""
+
 #. §0: `«{c}»`
 #. §1: `«{c}»⁻¹`
 #. §2: `simp [mulVec_smul, smul_mulVec, «{hc}»]`
 #: Game/Levels/Controllability/L09_Actuator.lean:41
 msgid "The factors §0 and §1 cancel. Use\n"
 "§2."
+msgstr ""
+
+#. §0: `P`
+#. §1: `P`
+#: Game/Levels/Stability/L09_Certificate.lean:57
+msgid "The first assumption is that some §0 is positive definite. By proving this for your certificate, you\n"
+"also tell Lean that this is the §1 you mean."
 msgstr ""
 
 #: Game/Levels/Feedback/L08_FreeResponse.lean:5
@@ -994,8 +1476,88 @@ msgstr ""
 msgid "The free response of §0 is §1."
 msgstr ""
 
+#. §0: `constructor`
+#: Game/Levels/Stability/L01_Poles.lean:59
+msgid "The goal is an *and*. Split it with §0."
+msgstr ""
+
+#. §0: `«{hA}»`
+#. §1: `«{sys}».A`
+#. §2: `rw [«{hA}»]`
+#: Game/Levels/Stability/L06_Motion.lean:57
+msgid "The hypothesis §0 tells you what §1 is. Substitute it: §2."
+msgstr ""
+
+#: Game/Levels/Stability/L09_Certificate.lean:42
+msgid "The identity matrix is positive definite."
+msgstr ""
+
+#: Game/Levels/Stability/L03_Pendulum.lean:6
+msgid "The inverted pendulum"
+msgstr ""
+
+#. §0: $k$
+#. §1: $c$
+#. §2: $$
+#. \\dot x = \\begin{bmatrix} 0 & 1 \\\\ -k & -c \\end{bmatrix} x.
+#. $$
+#. §3: `k`
+#. §4: `c`
+#. §5: `hk : 0 < k`
+#. §6: `hc : 0 < c`
+#. §7: `simp`
+#. §8: `k`
+#: Game/Levels/Stability/L02_SpringDamper.lean:8
+msgid "The last level was about one particular mass. A manufacturer sells thousands of variants, with different\n"
+"springs and dampers. For a unit mass, a spring constant §0 and a damping coefficient §1,\n"
+"\n"
+"§2\n"
+"\n"
+"Show that *all* of them are Hurwitz. You know only that §3 and §4 are positive: these are the hypotheses\n"
+"§5 and §6.\n"
+"\n"
+"Start as in the last level. This time, §7 cannot finish on its own: it does not know that §8 is\n"
+"positive. It simplifies the goal as far as it can, and leaves the rest to you."
+msgstr ""
+
 #: Game/Levels/Controllability/L06_LonelyTank.lean:6
 msgid "The lonely tank"
+msgstr ""
+
+#. §0: $k$
+#. §1: $c$
+#: Game/Levels/Stability/L05_ExactLimits.lean:19
+msgid "The mass on a spring has stable poles exactly when §0 and §1 are positive."
+msgstr ""
+
+#. §0: $k = c = 1$
+#: Game/Levels/Stability/L09_Certificate.lean:47
+msgid "The mass with §0 comes to rest exponentially fast."
+msgstr ""
+
+#. §0: `!![0, 1; -k, -c]`
+#. §1: `0 < k`
+#. §2: `0 < c`
+#: Game/Levels/Stability/L02_SpringDamper.lean:23
+msgid "The mass-spring-damper §0 is Hurwitz if §1 and §2."
+msgstr ""
+
+#. §0: `Q`
+#: Game/Levels/Stability/L09_Certificate.lean:61
+msgid "The matrix §0 is the identity."
+msgstr ""
+
+#. §0: $P$
+#. §1: $k = c = 1$
+#. §2: $Q = I$
+#: Game/Levels/Stability/L07_LyapunovEquation.lean:44
+msgid "The matrix §0 solves the Lyapunov equation for the mass with §1, and §2."
+msgstr ""
+
+#. §0: $P$
+#. §1: $PA + A^\\top P = -I$
+#: Game/Levels/Stability/L07_LyapunovEquation.lean:49
+msgid "The matrix §0 solves the Lyapunov equation §1."
 msgstr ""
 
 #. §0: `c`
@@ -1045,6 +1607,13 @@ msgstr ""
 msgid "The origin is an equilibrium of §0."
 msgstr ""
 
+#. §0: $-1$
+#. §1: $-2$
+#: Game/Levels/Stability/L01_Poles.lean:66
+msgid "The poles are §0 and §1, but you did not have to know that. The theorem from the library turned a\n"
+"question about complex numbers into two short computations."
+msgstr ""
+
 #. §0: $u_0 = z_0$
 #. §1: $u_0 + u_1 = z_1$
 #. §2: `use`
@@ -1089,6 +1658,52 @@ msgid "The system §0 with §1 states is *controllable* if every state can be\n"
 "From ControlLib."
 msgstr ""
 
+#. §0: $V(x) = x^\\top P x$
+#. §1: $P$
+#. §2: $\\dot x = Ax$
+#. §3: $$\\dot V = x^\\top (P A + A^\\top P)\\, x.$$
+#. §4: $P A + A^\\top P = -Q$
+#. §5: $Q$
+#. §6: `ContinuousLyapunovEquation A P Q`
+#. §7: $k = c = 1$
+#. §8: $Q = I$
+#. §9: `1`
+#. §10: $$
+#. P = \\begin{bmatrix} 3/2 & 1/2 \\\\ 1/2 & 1 \\end{bmatrix}.
+#. $$
+#. §11: `unfold ContinuousLyapunovEquation`
+#. §12: `ext i j`
+#. §13: `norm_num`
+#. §14: `simp`
+#. §15: `Matrix.mul_apply`
+#: Game/Levels/Stability/L07_LyapunovEquation.lean:8
+msgid "The test with determinant and trace works for 2×2 matrices only. Lyapunov's method works for every size,\n"
+"and it does not need the poles.\n"
+"\n"
+"The idea is to measure the *energy* §0, with a suitable matrix §1. Along the solutions of\n"
+"§2, it changes at the rate\n"
+"\n"
+"§3\n"
+"\n"
+"If §4 with a positive definite §5, the energy always decreases. This is the **Lyapunov\n"
+"equation**, and ControlLib calls it §6.\n"
+"\n"
+"Take the mass with §7, and §8, which Lean writes as §9. Somebody hands you the matrix\n"
+"\n"
+"§10\n"
+"\n"
+"Check that it solves the equation. Three remarks:\n"
+"\n"
+"* §11 replaces the name by its definition, so that you see the equation.\n"
+"* Two *matrices* are equal if all entries are. An entry has a row and a column, so use §12.\n"
+"* §13 accepts theorems in brackets, just like §14. Here it needs §15, which says\n"
+"  how to compute an entry of a product of matrices."
+msgstr ""
+
+#: Game/Levels/Stability/L01_Poles.lean:37
+msgid "The trace of a matrix: the sum of its diagonal entries."
+msgstr ""
+
 #. §0: `1`
 #. §1: `have h1 := congrFun «{h}» 1`
 #: Game/Levels/Controllability/L05_OneCoordinate.lean:26
@@ -1114,14 +1729,44 @@ msgid "This formula is the reason why poles matter. If §0, then §1 and the sta
 "If §2, it blows up, unless §3."
 msgstr ""
 
+#. §0: $g \\le 10 < k_p$
+#. §1: `linarith`
+#: Game/Levels/Stability/L04_PDControl.lean:41
+msgid "This is a **robust** design: one controller, and a guarantee for every plant within the specification,\n"
+"including those that nobody has tested.\n"
+"\n"
+"The proof is the usual argument, §0. You did not have to spell it out, since §1\n"
+"combines such inequalities for you."
+msgstr ""
+
+#. §0: `norm_num`
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:39
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:41
+msgid "This is about concrete numbers: §0."
+msgstr ""
+
 #. §0: `«{h}»`
-#: Game/Levels/Controllability/L07_RankTest.lean:34
+#: Game/Levels/Controllability/L07_RankTest.lean:35
 msgid "This is precisely §0."
+msgstr ""
+
+#. §0: `exact isHurwitz_springDamper «{hk}» «{hc}»`
+#: Game/Levels/Stability/L06_Motion.lean:59
+msgid "This is your theorem from level 2: §0."
 msgstr ""
 
 #. §0: `simp`
 #: Game/Levels/Controllability/L01_Push.lean:35
 msgid "This looks messy, but it is just the first entry of both sides. Use §0."
+msgstr ""
+
+#: Game/Levels/Stability/L06_Motion.lean:62
+msgid "Three lines, and you know how an actual mass moves! Your part was to connect the pieces:\n"
+"\n"
+"*spring and damper* → *Hurwitz matrix* → *exponential decay*.\n"
+"\n"
+"Be aware of what you proved and what you used. The second arrow is a deep theorem, which others proved. But\n"
+"nobody has to trust them: Lean has checked their proof as strictly as yours."
 msgstr ""
 
 #. §0: `cart_two_pushes`
@@ -1161,8 +1806,10 @@ msgstr ""
 
 #. §0: `ext i`
 #. §1: `i`
-#: Game/Doc/Tactics.lean:51
-msgid "To prove that two vectors are equal, §0 asks you to prove that their §1-th entries are."
+#. §2: `ext i j`
+#: Game/Doc/Tactics.lean:55
+msgid "To prove that two vectors are equal, §0 asks you to prove that their §1-th entries are. For two\n"
+"matrices, use §2."
 msgstr ""
 
 #. §0: `fin_cases «{i}» <;> simp`
@@ -1170,9 +1817,10 @@ msgstr ""
 msgid "Try §0."
 msgstr ""
 
-#. §0: `←`
-#: Game/Levels/Controllability/L08_RankOfCart.lean:24
-msgid "Turn the rank condition back into controllability, using §0."
+#. §0: `rw [← …]`
+#: Game/Levels/Controllability/L08_RankOfCart.lean:21
+msgid "Turn the rank condition back into controllability: §0, with the rank test from the\n"
+"inventory."
 msgstr ""
 
 #: Game/Levels/Feedback/L02_Prediction.lean:5
@@ -1258,6 +1906,10 @@ msgstr ""
 #: Game/Levels/Controllability/L02_TwoPushes.lean:44
 #: Game/Levels/Controllability/L03_Definition.lean:68
 #: Game/Levels/Controllability/L04_CartControllable.lean:24
+#: Game/Levels/Stability/L05_ExactLimits.lean:38
+#: Game/Levels/Stability/L09_Certificate.lean:59
+#: Game/Levels/Stability/L09_Certificate.lean:62
+#: Game/Levels/Stability/L09_Certificate.lean:64
 msgid "Type §0."
 msgstr ""
 
@@ -1265,6 +1917,16 @@ msgstr ""
 #. §1: $a - bK$
 #: Game/Levels/Feedback/L04_ClosedLoop.lean:19
 msgid "Under the feedback §0, the closed-loop pole is §1."
+msgstr ""
+
+#. §0: `obtain ⟨hdet, htr⟩ := «{h}»`
+#: Game/Levels/Stability/L03_Pendulum.lean:35
+msgid "Unpack both conditions: §0."
+msgstr ""
+
+#. §0: `obtain ⟨hk, hc⟩ := «{h}»`
+#: Game/Levels/Stability/L05_ExactLimits.lean:34
+msgid "Unpack the *and*: §0."
 msgstr ""
 
 #. §0: `«{hx}»`
@@ -1275,6 +1937,17 @@ msgstr ""
 #: Game/Levels/Feedback/L09_Stabilization.lean:39
 msgid "Use the model §0, then the control law §1, then the induction hypothesis §2. You can give\n"
 "all three to one §3. Without a time, as in §4, Lean finds the right one by itself."
+msgstr ""
+
+#. §0: `rw [posDef_fin_two_iff]`
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:35
+msgid "Use the test: §0."
+msgstr ""
+
+#. §0: `rw [isHurwitz_fin_two_iff] at «{h}»`
+#: Game/Levels/Stability/L05_ExactLimits.lean:25
+msgid "Use the two conditions, as for the pendulum:\n"
+"§0."
 msgstr ""
 
 #. §0: `exact h`
@@ -1288,10 +1961,17 @@ msgstr ""
 msgid "Use §0, followed by the second theorem, followed by the first one."
 msgstr ""
 
+#. §0: `exact «{hd}»`
+#. §1: `linarith`
+#: Game/Levels/Stability/L04_PDControl.lean:38
+msgid "Use §0, or let §1 find it."
+msgstr ""
+
 #. §0: `induction' «{k}» with k ih`
 #: Game/Levels/Feedback/L09_Stabilization.lean:35
 #: Game/Levels/Controllability/L06_LonelyTank.lean:33
 #: Game/Levels/Controllability/L09_Actuator.lean:34
+#: Game/Levels/Stability/L03_Pendulum.lean:38
 msgid "Use §0."
 msgstr ""
 
@@ -1304,10 +1984,9 @@ msgstr ""
 msgid "Use §0. Type §1 as §2 and §3 as §4."
 msgstr ""
 
-#. §0: `rw [isControllable_iff_controllabilityMatrix_rank_eq]`
-#: Game/Levels/Controllability/L07_RankTest.lean:31
-msgid "Use §0. You can click on the theorem in\n"
-"the inventory instead of typing its name."
+#: Game/Levels/Stability/L02_SpringDamper.lean:37
+#: Game/Levels/Stability/L02_SpringDamper.lean:41
+msgid "What remains is one of your hypotheses."
 msgstr ""
 
 #. §0: `K`
@@ -1317,7 +1996,11 @@ msgstr ""
 msgid "Which §0 solves §1? Type §2, then your value."
 msgstr ""
 
-#: Game.lean:19
+#: Game/Levels/Stability/L02_SpringDamper.lean:28
+msgid "With a spring and a damper, a mass always has stable poles."
+msgstr ""
+
+#: Game.lean:20
 msgid "You completed all the worlds. Thank you for playing!"
 msgstr ""
 
@@ -1328,8 +2011,22 @@ msgid "You have just closed the loop! After the substitution both sides were ide
 "tried §1 for you."
 msgstr ""
 
+#. §0: `isHurwitz_springDamper`
+#: Game/Levels/Stability/L05_ExactLimits.lean:36
+msgid "You have proved this before! Use §0 like a function, followed by the proofs\n"
+"of its two hypotheses."
+msgstr ""
+
+#. §0: `isHurwitz_springDamper`
+#: Game/Levels/Stability/L02_SpringDamper.lean:44
+msgid "You proved infinitely many systems stable at once. Look at which hypothesis was used where: the\n"
+"determinant needs the spring, and the trace needs the damper.\n"
+"\n"
+"The theorem is now in your inventory as §0."
+msgstr ""
+
 #. §0: `exact cart_controllable`
-#: Game/Levels/Controllability/L08_RankOfCart.lean:26
+#: Game/Levels/Controllability/L08_RankOfCart.lean:24
 msgid "You proved this before: §0."
 msgstr ""
 
@@ -1339,6 +2036,24 @@ msgid "You reached the target twice: first with actual pushes, and now with the 
 "\n"
 "This is how larger results are built, on paper and in Lean: prove the pieces once, and then combine\n"
 "them. The new theorem is in your inventory as §0."
+msgstr ""
+
+#. §0: `0 < k`
+#. §1: `0 < c`
+#. §2: `↔`
+#. §3: `P ↔ Q`
+#. §4: `constructor`
+#. §5: `P → Q`
+#. §6: `Q → P`
+#. §7: `isHurwitz_springDamper`
+#: Game/Levels/Stability/L05_ExactLimits.lean:7
+msgid "You showed that §0 and §1 are *sufficient* for the mass on a spring to be stable. But are these\n"
+"conditions also *necessary*? Perhaps some other parameters work as well, and we are too careful.\n"
+"\n"
+"This is an *if and only if*, written §2. To prove §3, use §4 again. It gives you two goals:\n"
+"§5, and §6.\n"
+"\n"
+"You have already proved one direction, so do not prove it again: use §7."
 msgstr ""
 
 #. §0: `ext i`
@@ -1358,13 +2073,14 @@ msgstr ""
 #: Game/Doc/Theorems.lean:10
 #: Game/Doc/Theorems.lean:13
 #: Game/Doc/Theorems.lean:16
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:25
 msgid "§0"
 msgstr ""
 
 #. §0: `have h := proof`
 #. §1: `proof`
 #. §2: `h`
-#: Game/Doc/Tactics.lean:66
+#: Game/Doc/Tactics.lean:71
 msgid "§0 adds the fact shown by §1 to your context, under the name §2."
 msgstr ""
 
@@ -1408,6 +2124,14 @@ msgid "§0 is the product of the matrix §1 with the vector §2. Type §3 as §4
 "In Lean, a vector is a function from indices to numbers. The entries of a vector §8 are §9, §10, …: counting starts at §11."
 msgstr ""
 
+#. §0: `ContinuousLyapunovEquation A P Q`
+#. §1: `P * A + Aᵀ * P = -Q`
+#: Game/Levels/Stability/L07_LyapunovEquation.lean:34
+msgid "§0 means §1.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
 #. §0: `intro x`
 #. §1: `∀`
 #. §2: `→`
@@ -1429,11 +2153,20 @@ msgstr ""
 #. §3: `k + 1`
 #. §4: `ih`
 #. §5: `k`
-#: Game/Doc/Tactics.lean:43
+#: Game/Doc/Tactics.lean:47
 msgid "§0 proves a statement for all times §1. It leaves two goals:\n"
 "\n"
 "* the statement at time §2;\n"
 "* the statement at time §3, where §4 says that it holds at time §5."
+msgstr ""
+
+#. §0: `linarith`
+#. §1: `x * y`
+#: Game/Doc/Tactics.lean:90
+msgid "§0 proves equalities and inequalities by adding up multiples of those in your context. It also\n"
+"closes any goal if your hypotheses contradict each other in this way.\n"
+"\n"
+"It treats products of variables, such as §1, as unknowns."
 msgstr ""
 
 #. §0: `ring`
@@ -1444,8 +2177,13 @@ msgstr ""
 
 #. §0: `norm_num`
 #. §1: `2 - 3 / 2 = 1 / 2`
+#. §2: `norm_num [h]`
+#. §3: `h`
+#. §4: `simp [h]`
 #: Game/Doc/Tactics.lean:40
-msgid "§0 proves statements about concrete numbers, such as §1."
+msgid "§0 proves statements about concrete numbers, such as §1.\n"
+"\n"
+"§2 also uses §3, like §4."
 msgstr ""
 
 #. §0: `simp`
@@ -1458,6 +2196,31 @@ msgid "§0 reduced §1 to §2. That is impossible, so the system cannot be contr
 "all of them do."
 msgstr ""
 
+#. §0: `unfold f`
+#. §1: `f`
+#. §2: `unfold f at h`
+#. §3: `h`
+#: Game/Doc/Tactics.lean:98
+msgid "§0 replaces the name §1 by its definition. §2 does it in the hypothesis §3."
+msgstr ""
+
+#. §0: `sys.zeroInput.LocallyExponentiallyStable 0`
+#. §1: `0`
+#: Game/Levels/Stability/L06_Motion.lean:31
+msgid "§0 says that all solutions without input which start near §1\n"
+"decay exponentially.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
+#. §0: `P.PosDef`
+#. §1: `P`
+#. §2: $x^\\top P x > 0$
+#. §3: $x \\neq 0$
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:20
+msgid "§0 says that §1 is symmetric, and that §2 for all §3."
+msgstr ""
+
 #. §0: `simp`
 #. §1: `simp [h]`
 #. §2: `h`
@@ -1465,10 +2228,52 @@ msgstr ""
 #. §4: `h`
 #. §5: `h`
 #. §6: `False`
-#: Game/Doc/Tactics.lean:57
+#: Game/Doc/Tactics.lean:62
 msgid "§0 simplifies the goal, and closes it if it becomes trivial. It knows how to multiply concrete\n"
 "matrices.\n"
 "\n"
 "* §1 also uses §2, which can be a hypothesis or a theorem.\n"
 "* §3 simplifies the hypothesis §4. If §5 becomes §6, the goal is closed."
+msgstr ""
+
+#. §0: `constructor`
+#. §1: `P ∧ Q`
+#. §2: `P`
+#. §3: `Q`
+#. §4: `P ↔ Q`
+#. §5: `P → Q`
+#. §6: `Q → P`
+#: Game/Doc/Tactics.lean:82
+msgid "§0 splits a goal that consists of two parts:\n"
+"\n"
+"* §1 becomes the goals §2 and §3;\n"
+"* §4 becomes the goals §5 and §6."
+msgstr ""
+
+#. §0: `A.det = A 0 0 * A 1 1 - A 0 1 * A 1 0`
+#. §1: `A`
+#: Game/Levels/Stability/L01_Poles.lean:47
+#: Game/Levels/Stability/L01_Poles.lean:50
+msgid "§0, for a 2×2 matrix §1."
+msgstr ""
+
+#. §0: `IsHurwitz A ↔ 0 < A.det ∧ A.trace < 0`
+#. §1: `A`
+#: Game/Levels/Stability/L01_Poles.lean:40
+msgid "§0, for a 2×2 matrix §1.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
+#. §0: `sys.zeroInput.LocallyExponentiallyStable 0 ↔ IsHurwitz sys.A`
+#: Game/Levels/Stability/L06_Motion.lean:39
+msgid "§0: a linear system is exponentially stable if\n"
+"and only if its matrix is Hurwitz.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
+#. §0: `(M * N) i j = ∑ k, M i k * N k j`
+#: Game/Levels/Stability/L07_LyapunovEquation.lean:41
+msgid "§0: an entry of a product of matrices."
 msgstr ""
