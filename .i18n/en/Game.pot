@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: Game v4.36.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25\n"
+"POT-Creation-Date: 2026-12-26\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
 "Language: en\n"
@@ -69,7 +69,7 @@ msgid "**The loop is closed, and it provably works.**\n"
 "**controllability**, and the subject of the next world."
 msgstr ""
 
-#: Game/Levels/Controllability/L09_Actuator.lean:44
+#: Game/Levels/Controllability/L09_Actuator.lean:45
 msgid "**World complete!** You proved a robustness result for linear systems of every size: controllability\n"
 "does not depend on how strong the actuator is, as long as it does *something*.\n"
 "\n"
@@ -187,6 +187,10 @@ msgstr ""
 msgid "At time §0 this is just algebra."
 msgstr ""
 
+#: Game/Levels/Feedback/L07_Simulation.lean:5
+msgid "Back to the initial state"
+msgstr ""
+
 #: Game.lean:42
 msgid "Basic linear systems: states, inputs, feedback, matrices"
 msgstr ""
@@ -226,7 +230,7 @@ msgstr ""
 #. §1: `intro`
 #. §2: `∀`
 #. §3: `hx 1`
-#: Game/Levels/Feedback/L07_Simulation.lean:28
+#: Game/Levels/Feedback/L07_Simulation.lean:30
 msgid "Compare with the equilibrium level:\n"
 "\n"
 "* a §0 in the *goal* is a challenge: you must handle every value, so you use §1;\n"
@@ -308,7 +312,7 @@ msgstr ""
 #. §0: `x 2`
 #. §1: `x 1`
 #. §2: `rw [«{hx}» 1]`
-#: Game/Levels/Feedback/L07_Simulation.lean:23
+#: Game/Levels/Feedback/L07_Simulation.lean:25
 msgid "Express §0 through §1, with §2."
 msgstr ""
 
@@ -336,8 +340,10 @@ msgstr ""
 
 #. §0: `«{x}»`
 #. §1: `«{h}» «{x}»`
+#. §2: `obtain`
 #: Game/Levels/Controllability/L09_Actuator.lean:32
-msgid "How did the old motor reach §0? Ask §1."
+msgid "How did the old motor reach §0? The fact §1 says that suitable inputs exist. Unpack\n"
+"them with §2, as you did for the lonely tank."
 msgstr ""
 
 #. §0: $n$
@@ -575,7 +581,7 @@ msgid "One input, two states, two steps. The first push fixes the position, and 
 msgstr ""
 
 #. §0: `rw [«{hx}» 0]`
-#: Game/Levels/Feedback/L07_Simulation.lean:25
+#: Game/Levels/Feedback/L07_Simulation.lean:27
 msgid "One more step back: §0."
 msgstr ""
 
@@ -654,7 +660,16 @@ msgstr ""
 #. §7: `x (0 + 1) = a * x 0`
 #. §8: `0 + 1`
 #. §9: `1`
-#. §10: `x 2`
+#. §10: `hx 0`
+#. §11: `hu`
+#. §12: `rw [hx 0]`
+#. §13: `x 1`
+#. §14: `a * x 0`
+#. §15: `x 2`
+#. §16: `x 0`
+#. §17: `x 2`
+#. §18: `x 1`
+#. §19: `x 1`
 #: Game/Levels/Feedback/L07_Simulation.lean:7
 msgid "So far we looked at a single step. A whole **trajectory** is a function §0: it takes a time\n"
 "§1 and returns the state §2. (Lean writes §3, not §4.)\n"
@@ -663,10 +678,12 @@ msgid "So far we looked at a single step. A whole **trajectory** is a function �
 "\n"
 "§5\n"
 "\n"
-"To use it at one particular time, write that time after its name. For instance, §6 says that\n"
-"§7, and Lean knows that §8 is §9.\n"
+"You can pick the time. For instance, §6 is the equation §7, and Lean knows that\n"
+"§8 is §9. Note that §10 is a *fact*, like §11 in the earlier levels, and not a command. To\n"
+"use it, give it to a tactic: §12 replaces §13 by §14.\n"
 "\n"
-"Simulate two steps, going back from §10 to the initial state."
+"The goal expresses §15 through the initial state §16. Work **backwards in time**: first replace\n"
+"§17 by an expression with §18, and then replace §19."
 msgstr ""
 
 #. §0: $u_0 = p$
@@ -706,7 +723,7 @@ msgid "Substitute the control law first."
 msgstr ""
 
 #. §0: `rw [«{hu}»]`
-#: Game/Levels/Controllability/L09_Actuator.lean:38
+#: Game/Levels/Controllability/L09_Actuator.lean:39
 msgid "Substitute the old formula for the target: §0."
 msgstr ""
 
@@ -802,7 +819,7 @@ msgstr ""
 #. §0: `«{c}»`
 #. §1: `«{c}»⁻¹`
 #. §2: `simp [mulVec_smul, smul_mulVec, «{hc}»]`
-#: Game/Levels/Controllability/L09_Actuator.lean:40
+#: Game/Levels/Controllability/L09_Actuator.lean:41
 msgid "The factors §0 and §1 cancel. Use\n"
 "§2."
 msgstr ""
@@ -855,7 +872,7 @@ msgstr ""
 #. §0: `«{c}»`
 #. §1: `«{u}»`
 #. §2: `«{c}»`
-#: Game/Levels/Controllability/L09_Actuator.lean:35
+#: Game/Levels/Controllability/L09_Actuator.lean:36
 msgid "The new motor multiplies everything by §0, so divide the old inputs §1 by §2."
 msgstr ""
 
@@ -1061,12 +1078,8 @@ msgid "Two steps gave §0. The pattern is clear:\n"
 "In the second goal, §8 (the *induction hypothesis*) is the formula at time §9."
 msgstr ""
 
-#: Game/Levels/Feedback/L07_Simulation.lean:5
-msgid "Two steps of simulation"
-msgstr ""
-
 #. §0: $x(t+1) = a\\,x(t)$
-#: Game/Levels/Feedback/L07_Simulation.lean:21
+#: Game/Levels/Feedback/L07_Simulation.lean:23
 msgid "Two steps of the system §0."
 msgstr ""
 
@@ -1106,7 +1119,7 @@ msgstr ""
 #: Game/Levels/Feedback/L09_Stabilization.lean:34
 #: Game/Levels/Controllability/L04_CartControllable.lean:41
 #: Game/Levels/Controllability/L06_LonelyTank.lean:37
-#: Game/Levels/Controllability/L09_Actuator.lean:33
+#: Game/Levels/Controllability/L09_Actuator.lean:34
 msgid "Use §0."
 msgstr ""
 
@@ -1115,7 +1128,7 @@ msgstr ""
 #. §2: `\\-1`
 #. §3: `•`
 #. §4: `\\smul`
-#: Game/Levels/Controllability/L09_Actuator.lean:36
+#: Game/Levels/Controllability/L09_Actuator.lean:37
 msgid "Use §0. Type §1 as §2 and §3 as §4."
 msgstr ""
 

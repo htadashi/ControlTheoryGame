@@ -2,7 +2,7 @@ import Game.Metadata
 
 World "Feedback"
 Level 7
-Title "Two steps of simulation"
+Title "Back to the initial state"
 
 Introduction "
 So far we looked at a single step. A whole **trajectory** is a function `x : ℕ → ℝ`: it takes a time
@@ -12,10 +12,12 @@ The dynamics are now a hypothesis that holds at every time:
 
 `hx : ∀ t, x (t + 1) = a * x t`
 
-To use it at one particular time, write that time after its name. For instance, `hx 0` says that
-`x (0 + 1) = a * x 0`, and Lean knows that `0 + 1` is `1`.
+You can pick the time. For instance, `hx 0` is the equation `x (0 + 1) = a * x 0`, and Lean knows that
+`0 + 1` is `1`. Note that `hx 0` is a *fact*, like `hu` in the earlier levels, and not a command. To
+use it, give it to a tactic: `rw [hx 0]` replaces `x 1` by `a * x 0`.
 
-Simulate two steps, going back from `x 2` to the initial state.
+The goal expresses `x 2` through the initial state `x 0`. Work **backwards in time**: first replace
+`x 2` by an expression with `x 1`, and then replace `x 1`.
 "
 
 /-- Two steps of the system $x(t+1) = a\,x(t)$. -/

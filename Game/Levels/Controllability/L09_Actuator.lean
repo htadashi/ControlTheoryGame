@@ -29,7 +29,8 @@ Statement {n m : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin 
     (hc : c ≠ 0) (h : IsControllable A B) : IsControllable A (c • B) := by
   Hint (hidden := true) "Take an arbitrary target state: `intro x`."
   intro x
-  Hint "How did the old motor reach `{x}`? Ask `{h} {x}`."
+  Hint "How did the old motor reach `{x}`? The fact `{h} {x}` says that suitable inputs exist. Unpack
+  them with `obtain`, as you did for the lonely tank."
   Hint (hidden := true) "Use `obtain ⟨u, hu⟩ := {h} {x}`."
   obtain ⟨u, hu⟩ := h x
   Hint "The new motor multiplies everything by `{c}`, so divide the old inputs `{u}` by `{c}`."
