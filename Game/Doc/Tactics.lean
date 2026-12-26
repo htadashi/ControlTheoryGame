@@ -37,7 +37,11 @@ If the goal is `∃ K, P K`, then `use 5` claims that `K = 5` works, and leaves 
 -/
 TacticDoc use
 
-/-- `norm_num` proves statements about concrete numbers, such as `2 - 3 / 2 = 1 / 2`. -/
+/--
+`norm_num` proves statements about concrete numbers, such as `2 - 3 / 2 = 1 / 2`.
+
+`norm_num [h]` also uses `h`, like `simp [h]`.
+-/
 TacticDoc norm_num
 
 /--
@@ -48,7 +52,8 @@ TacticDoc norm_num
 -/
 TacticDoc induction' insert "induction' $_ with $_ $_"
 
-/-- To prove that two vectors are equal, `ext i` asks you to prove that their `i`-th entries are. -/
+/-- To prove that two vectors are equal, `ext i` asks you to prove that their `i`-th entries are. For two
+matrices, use `ext i j`. -/
 TacticDoc ext
 
 /-- If `i : Fin 2`, then `fin_cases i` splits the goal in two: one for `i = 0`, one for `i = 1`. -/
@@ -69,6 +74,32 @@ TacticDoc «have» insert "have $_ := $"
 /--
 If `h : ∃ u, P u`, then `obtain ⟨u, hu⟩ := h` gives you such a `u`, together with `hu : P u`.
 For `h : ∃ u v, P u v`, use `obtain ⟨u, v, hu⟩ := h`.
+If `h : P ∧ Q`, then `obtain ⟨hP, hQ⟩ := h` gives you both parts.
 Type `⟨` and `⟩` as `\<` and `\>`.
 -/
 TacticDoc obtain insert "obtain ⟨$_, $_⟩ := $"
+
+/--
+`constructor` splits a goal that consists of two parts:
+
+* `P ∧ Q` becomes the goals `P` and `Q`;
+* `P ↔ Q` becomes the goals `P → Q` and `Q → P`.
+-/
+TacticDoc constructor
+
+/--
+`linarith` proves equalities and inequalities by adding up multiples of those in your context. It also
+closes any goal if your hypotheses contradict each other in this way.
+
+It treats products of variables, such as `x * y`, as unknowns.
+-/
+TacticDoc linarith
+
+/-- `unfold f` replaces the name `f` by its definition. `unfold f at h` does it in the hypothesis `h`. -/
+TacticDoc unfold
+
+/--
+If the theorem `h` concludes what the goal says, then `apply h` replaces the goal by the assumptions of `h`
+which remain to be proved.
+-/
+TacticDoc apply

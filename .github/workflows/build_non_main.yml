@@ -24,7 +24,7 @@ jobs:
       - name: download the part of the prebuilt mathlib the game imports
         run: |
           if [ -d .lake/packages/mathlib ]; then
-            lake exe cache get Game/Metadata.lean
+            lake exe cache get $(python3 scripts/mathlib_imports.py)
           fi
       - name: build game
         run: |
