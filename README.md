@@ -37,6 +37,7 @@ https://adam.math.hhu.de/import. Repeat this for every update.
   this version of Mathlib, `lake exe cache get Game` finds nothing, and Mathlib would be compiled from source.
 - **Formulas:** if a `$$` formula spans several lines, put both `$$` on lines of their own. Otherwise the
   game does not render it.
+- **Not equal:** write `x ≠ 0` as code. The game displays `\neq` in formulas incorrectly.
 - **Notation:** discrete-time systems are written $x_{k+1} = A x_k + B u_k$, and time is called `k` in Lean,
   too. Continuous-time systems are written $\dot x = A x + B u$. ControlLib's `IsControllable`
   numbers the inputs backwards: its `u k` is $u_{n-1-k}$.

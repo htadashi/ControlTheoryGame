@@ -6,8 +6,8 @@ Level 8
 Title "Is it an energy?"
 
 Introduction "
-Solving the equation is not enough. An energy $V(x) = x^\\top P x$ must be positive for all $x \\neq 0$.
-Otherwise *decreasing* does not mean *approaching rest*. A symmetric matrix `P` with this property is
+In the last level you checked how $V(x) = x^\\top P x$ *changes*. You have not checked that $V$ is an energy at
+all: it must be positive for all `x ≠ 0`. Otherwise $V$ could decrease forever while the mass runs away. A symmetric matrix `P` with this property is
 **positive definite**, written `P.PosDef`.
 
 For symmetric 2×2 matrices there is a simple test, the theorem `posDef_fin_two_iff`:
@@ -18,7 +18,7 @@ You have all the tools for this one.
 "
 
 /--
-`P.PosDef` says that `P` is symmetric, and that $x^\top P x > 0$ for all $x \neq 0$.
+`P.PosDef` says that `P` is symmetric, and that $x^\top P x > 0$ for all `x ≠ 0`.
 -/
 DefinitionDoc Matrix.PosDef as "PosDef"
 
@@ -42,8 +42,10 @@ Statement certificate_posDef : (!![3/2, 1/2; 1/2, 1] : Matrix (Fin 2) (Fin 2) �
     norm_num
 
 Conclusion "
-So `P` really defines an energy, and by the last level this energy always decreases. All pieces of the
-certificate are ready.
+Now both halves of the certificate are ready:
+
+* $V$ is an energy: it is positive for all `x ≠ 0` (this level);
+* it decreases whenever the system is not at rest: $\\dot V = -\\|x\\|^2$ (the last level).
 "
 
 NewDefinition Matrix.PosDef

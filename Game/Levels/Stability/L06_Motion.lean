@@ -11,8 +11,13 @@ So far you only made statements about *matrices*. What you want to know is wheth
 In ControlLib, a linear system `sys` is an object which bundles its four matrices: `sys.A`, `sys.B`, `sys.C`
 and `sys.D`. With the input switched off, it is called `sys.zeroInput`.
 
-The goal says that this system is *locally exponentially stable* at `0`: every solution that starts near
-`0` decays at least as fast as some $M e^{-\\gamma t}$, with $\\gamma > 0$. (The word *locally* is there because the definition also covers nonlinear systems. For linear
+The goal says that this system is *locally exponentially stable* at `0`. This means that there are constants
+$M, \\gamma > 0$ such that
+
+$$\\|x(t)\\| \\le M\\, \\|x(t_0)\\|\\, e^{-\\gamma (t - t_0)}$$
+
+for *every* solution that starts near `0`, and all $t \\ge t_0$. This is a strong guarantee: the same $M$ and
+$\\gamma$ work for all these solutions, and a smaller initial displacement gives a smaller bound. (The word *locally* is there because the definition also covers nonlinear systems. For linear
 systems it makes no difference: you can scale any solution until it starts near `0`.)
 
 The bridge between poles and motion is the new theorem in your inventory, under *Theorems* and
@@ -29,8 +34,8 @@ From ControlLib.
 DefinitionDoc LinearSystems.ContinuousLTI as "ContinuousLTI"
 
 /--
-`sys.zeroInput.LocallyExponentiallyStable 0` says that all solutions without input which start near `0`
-decay exponentially.
+`sys.zeroInput.LocallyExponentiallyStable 0` says that there are $M, \gamma > 0$ such that all solutions
+without input which start near `0` satisfy $\|x(t)\| \le M \|x(t_0)\| e^{-\gamma (t - t_0)}$ for $t \ge t_0$.
 
 From ControlLib.
 -/
@@ -63,6 +68,9 @@ Conclusion "
 Three lines, and you know how an actual mass moves! Your part was to connect the pieces:
 
 *spring and damper* → *Hurwitz matrix* → *exponential decay*.
+
+The theorem is an *iff*, so it also answers the question from level 3. The matrix of the inverted pendulum is
+not Hurwitz, whatever its friction. So its upright position is not exponentially stable.
 
 Be aware of what you proved and what you used. The second arrow is a deep theorem, which others proved. But
 nobody has to trust them: Lean has checked their proof as strictly as yours.

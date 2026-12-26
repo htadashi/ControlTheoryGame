@@ -25,7 +25,7 @@ TheoremDoc isHurwitz_springDamper as "isHurwitz_springDamper" in "Stability"
 
 open LinearSystems Matrix
 
-/-- With a spring and a damper, a mass always has stable poles. -/
+/-- With a spring and a damper, the matrix is always Hurwitz. -/
 Statement isHurwitz_springDamper {k c : ℝ} (hk : 0 < k) (hc : 0 < c) :
     IsHurwitz !![0, 1; -k, -c] := by
   Hint (hidden := true) "Start with `rw [isHurwitz_fin_two_iff]`."
@@ -42,7 +42,7 @@ Statement isHurwitz_springDamper {k c : ℝ} (hk : 0 < k) (hc : 0 < c) :
     exact hc
 
 Conclusion "
-You proved infinitely many systems stable at once. Look at which hypothesis was used where: the
+You covered infinitely many systems with one proof. Look at which hypothesis was used where: the
 determinant needs the spring, and the trace needs the damper.
 
 The theorem is now in your inventory as `isHurwitz_springDamper`.

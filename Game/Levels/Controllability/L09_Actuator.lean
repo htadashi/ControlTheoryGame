@@ -24,7 +24,7 @@ Two theorems let you move scalars out of matrix products: `mulVec_smul` and `smu
 
 open LinearSystems Matrix
 
-/-- Scaling the actuator by $c \neq 0$ preserves controllability. -/
+/-- Scaling the actuator by `c ≠ 0` preserves controllability. -/
 Statement {n m : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin m) ℝ) (c : ℝ)
     (hc : c ≠ 0) (h : IsControllable A B) : IsControllable A (c • B) := by
   Hint (hidden := true) "Take an arbitrary target state: `intro x`."

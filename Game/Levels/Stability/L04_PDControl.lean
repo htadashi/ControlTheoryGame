@@ -22,7 +22,7 @@ Show that this controller works for **every** load that the data sheet allows.
 
 open LinearSystems Matrix
 
-/-- One PD controller stabilizes all pendulums with $g \le 10$. -/
+/-- One PD controller makes the closed loop Hurwitz for all pendulums with $g \le 10$. -/
 Statement (g kp kd : ℝ) (hg : g ≤ 10) (hp : 10 < kp) (hd : 0 < kd) :
     IsHurwitz !![0, 1; g - kp, -kd] := by
   Hint (hidden := true) "Start with `rw [isHurwitz_fin_two_iff]` and `constructor`."
@@ -39,8 +39,8 @@ Statement (g kp kd : ℝ) (hg : g ≤ 10) (hp : 10 < kp) (hd : 0 < kd) :
     linarith
 
 Conclusion "
-This is a **robust** design: one controller, and a guarantee for every plant within the specification,
-including those that nobody has tested.
+This is a **robust** design: with one controller, the closed loop is Hurwitz for every plant within the
+specification, including those that nobody has tested.
 
 The proof is the usual argument, $g \\le 10 < k_p$. You did not have to spell it out, since `linarith`
 combines such inequalities for you.

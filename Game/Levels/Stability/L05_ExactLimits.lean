@@ -5,7 +5,7 @@ Level 5
 Title "The exact limits"
 
 Introduction "
-You showed that `0 < k` and `0 < c` are *sufficient* for the mass on a spring to be stable. But are these
+You showed that `0 < k` and `0 < c` are *sufficient* for the matrix of the spring to be Hurwitz. But are these
 conditions also *necessary*? Perhaps some other parameters work as well, and we are too careful.
 
 This is an *if and only if*, written `↔`. To prove `P ↔ Q`, use `constructor` again. It gives you two goals:
@@ -16,7 +16,7 @@ You have already proved one direction, so do not prove it again: use `isHurwitz_
 
 open LinearSystems Matrix
 
-/-- The mass on a spring has stable poles exactly when $k$ and $c$ are positive. -/
+/-- The matrix of the mass on a spring is Hurwitz exactly when $k$ and $c$ are positive. -/
 Statement (k c : ℝ) : IsHurwitz !![0, 1; -k, -c] ↔ 0 < k ∧ 0 < c := by
   Hint "Split the equivalence with `constructor`."
   constructor
@@ -39,8 +39,9 @@ Statement (k c : ℝ) : IsHurwitz !![0, 1; -k, -c] ↔ 0 < k ∧ 0 < c := by
     exact isHurwitz_springDamper hk hc
 
 Conclusion "
-Now you know the *exact* region of stable parameters, not only a safe part of it. Outside of it, there is
-nothing to be found.
+You found exactly when the matrix is **Hurwitz**. Read this word precisely! Without a damper, for $k > 0$
+and $c = 0$, the matrix is not Hurwitz. But the mass does not run away: it oscillates forever, with a constant
+amplitude. Such a motion stays bounded, so it is *stable* in a weaker sense. What it cannot do is come to rest.
 
 You have used `∧` and `↔` in both roles:
 

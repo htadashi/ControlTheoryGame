@@ -7,11 +7,14 @@ import ControlLib.LinearSystems.Stability.Continuous.LyapunovEquation
 
 World "Stability"
 Level 9
-Title "Boss: stability without poles"
+Title "Boss: the certificate"
 
 Introduction "
-Prove that the mass with $k = c = 1$ comes to rest, using **only the certificate**. The theorems about poles
-of 2×2 matrices are disabled in this level.
+Prove that the mass with $k = c = 1$ comes to rest, with your **certificate**.
+
+Start with the bridge from level 6, which leads from motion to `IsHurwitz`. This time, do not compute a
+determinant or a trace: the theorems for 2×2 matrices are disabled in this level. Prove the `IsHurwitz`
+condition with your certificate instead.
 
 The key is Lyapunov's theorem, which is now in your inventory. ControlLib calls it *is Hurwitz of continuous
 Lyapunov equation*, where *of* stands for *follows from*. It concludes `IsHurwitz A` from three assumptions:
@@ -65,7 +68,8 @@ Statement {m p : ℕ} (sys : ContinuousLTI (Fin 2) (Fin m) (Fin p) ℝ)
     exact certificate_equation
 
 Conclusion "
-**World complete!** You proved that a system is exponentially stable without ever asking for its poles:
+**World complete!** You proved that a system is exponentially stable without computing its poles, or a determinant,
+or a trace:
 
 *certificate* → *Hurwitz matrix* → *exponential decay*.
 

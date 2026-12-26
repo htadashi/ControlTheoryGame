@@ -14,8 +14,8 @@ $\\dot x = Ax$, it changes at the rate
 
 $$\\dot V = x^\\top (P A + A^\\top P)\\, x.$$
 
-If $P A + A^\\top P = -Q$ with a positive definite $Q$, the energy always decreases. This is the **Lyapunov
-equation**, and ControlLib calls it `ContinuousLyapunovEquation A P Q`.
+If $P A + A^\\top P = -Q$ with a positive definite $Q$, then $\\dot V < 0$ for all `x ≠ 0`. This is the
+**Lyapunov equation**, and ControlLib calls it `ContinuousLyapunovEquation A P Q`.
 
 Take the mass with $k = c = 1$, and $Q = I$, which Lean writes as `1`. Somebody hands you the matrix
 
@@ -60,6 +60,9 @@ Statement certificate_equation :
 Conclusion "
 *Finding* `P` takes some work. *Checking* it is pure arithmetic. That is why such a matrix is called a
 **certificate**: you do not need to know where it comes from, or trust whoever gives it to you.
+
+With the formula for $\\dot V$ above, your equation says that $\\dot V = -\\|x\\|^2$. This is negative everywhere
+except at rest. But that is only half of a certificate. What have you not checked yet about $V$ itself?
 "
 
 NewTactic unfold

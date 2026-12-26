@@ -26,7 +26,7 @@ The rewritten `h` is an *and*. You unpack it with `obtain ⟨hdet, htr⟩ := h`,
 
 open LinearSystems Matrix
 
-/-- Friction alone cannot stabilize an inverted pendulum. -/
+/-- Friction alone cannot make the matrix of an inverted pendulum Hurwitz. -/
 Statement (g c : ℝ) (hg : 0 < g) : ¬ IsHurwitz !![0, 1; g, -c] := by
   Hint (hidden := true) "Assume the opposite: `intro h`."
   intro h
@@ -41,10 +41,10 @@ Statement (g c : ℝ) (hg : 0 < g) : ¬ IsHurwitz !![0, 1; g, -c] := by
   linarith
 
 Conclusion "
-The determinant is $-g$, and the damping does not appear in it. So no amount of friction can help: the
-stick falls more slowly, but it falls.
+The determinant is $-g$, whatever $c$ is. So damping cannot make this matrix Hurwitz.
 
-We need feedback.
+What does that mean for the motion of the stick? You will find out in level 6. But it is already clear that we
+need something else to get a Hurwitz matrix: feedback.
 "
 
 NewTactic linarith

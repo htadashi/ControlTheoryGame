@@ -88,8 +88,9 @@ msgstr ""
 
 #. §0: $n$
 #. §1: `P`
-#: Game/Levels/Stability/L09_Certificate.lean:67
-msgid "**World complete!** You proved that a system is exponentially stable without ever asking for its poles:\n"
+#: Game/Levels/Stability/L09_Certificate.lean:70
+msgid "**World complete!** You proved that a system is exponentially stable without computing its poles, or a determinant,\n"
+"or a trace:\n"
 "\n"
 "*certificate* → *Hurwitz matrix* → *exponential decay*.\n"
 "\n"
@@ -101,9 +102,15 @@ msgid "**World complete!** You proved that a system is exponentially stable with
 msgstr ""
 
 #. §0: `P`
+#. §1: $\\dot V$
+#. §2: $\\dot V = -\\|x\\|^2$
+#. §3: $V$
 #: Game/Levels/Stability/L07_LyapunovEquation.lean:60
 msgid "*Finding* §0 takes some work. *Checking* it is pure arithmetic. That is why such a matrix is called a\n"
-"**certificate**: you do not need to know where it comes from, or trust whoever gives it to you."
+"**certificate**: you do not need to know where it comes from, or trust whoever gives it to you.\n"
+"\n"
+"With the formula for §1 above, your equation says that §2. This is negative everywhere\n"
+"except at rest. But that is only half of a certificate. What have you not checked yet about §3 itself?"
 msgstr ""
 
 #: Game/Levels/Stability/L07_LyapunovEquation.lean:6
@@ -175,7 +182,7 @@ msgstr ""
 #. §3: `sys.B`
 #. §4: `sys.C`
 #. §5: `sys.D`
-#: Game/Levels/Stability/L06_Motion.lean:24
+#: Game/Levels/Stability/L06_Motion.lean:29
 msgid "A linear system §0, §1, with the matrices §2, §3, §4 and §5.\n"
 "\n"
 "From ControlLib."
@@ -215,7 +222,7 @@ msgid "A mass hangs on a spring, with friction. If §0 consists of its position 
 "§9 and §10."
 msgstr ""
 
-#: Game/Levels/Stability/L06_Motion.lean:50
+#: Game/Levels/Stability/L06_Motion.lean:55
 msgid "A mass on a spring with a damper comes to rest exponentially fast."
 msgstr ""
 
@@ -395,12 +402,12 @@ msgstr ""
 msgid "Basic linear systems: states, inputs, feedback, matrices"
 msgstr ""
 
-#: Game/Levels/Stability/L09_Certificate.lean:10
-msgid "Boss: stability without poles"
-msgstr ""
-
 #: Game/Levels/Feedback/L09_Stabilization.lean:5
 msgid "Boss: stabilize the plant"
+msgstr ""
+
+#: Game/Levels/Stability/L09_Certificate.lean:10
+msgid "Boss: the certificate"
 msgstr ""
 
 #: Game/Levels/Controllability/L09_Actuator.lean:6
@@ -576,7 +583,7 @@ msgid "First the determinant: §0."
 msgstr ""
 
 #: Game/Levels/Stability/L03_Pendulum.lean:29
-msgid "Friction alone cannot stabilize an inverted pendulum."
+msgid "Friction alone cannot make the matrix of an inverted pendulum Hurwitz."
 msgstr ""
 
 #: Game/Levels/Stability/L06_Motion.lean:6
@@ -594,7 +601,7 @@ msgid "Give both theorems to §0: §1."
 msgstr ""
 
 #. §0: `rw []`
-#: Game/Levels/Stability/L06_Motion.lean:54
+#: Game/Levels/Stability/L06_Motion.lean:59
 msgid "Go from motion to poles, by rewriting with the new theorem. Type §0, put the cursor between\n"
 "the brackets, and insert the theorem from the inventory, with the arrow next to it."
 msgstr ""
@@ -693,7 +700,7 @@ msgstr ""
 #. §1: `Q`
 #. §2: `ContinuousLyapunovEquation A P Q`
 #. §3: `IsHurwitz A`
-#: Game/Levels/Stability/L09_Certificate.lean:34
+#: Game/Levels/Stability/L09_Certificate.lean:37
 msgid "If §0 and §1 are positive definite, and §2 holds, then §3.\n"
 "\n"
 "From ControlLib."
@@ -752,6 +759,26 @@ msgstr ""
 #. §3: `i = 1`
 #: Game/Doc/Tactics.lean:59
 msgid "If §0, then §1 splits the goal in two: one for §2, one for §3."
+msgstr ""
+
+#. §0: $V(x) = x^\\top P x$
+#. §1: $V$
+#. §2: `x ≠ 0`
+#. §3: $V$
+#. §4: `P`
+#. §5: `P.PosDef`
+#. §6: `posDef_fin_two_iff`
+#. §7: `!![a, b; b, d].PosDef ↔ 0 < a ∧ 0 < a * d - b * b`
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:8
+msgid "In the last level you checked how §0 *changes*. You have not checked that §1 is an energy at\n"
+"all: it must be positive for all §2. Otherwise §3 could decrease forever while the mass runs away. A symmetric matrix §4 with this property is\n"
+"**positive definite**, written §5.\n"
+"\n"
+"For symmetric 2×2 matrices there is a simple test, the theorem §6:\n"
+"\n"
+"§7\n"
+"\n"
+"You have all the tools for this one."
 msgstr ""
 
 #. §0: `B`
@@ -901,6 +928,16 @@ msgid "Now a motor acts on the pendulum. We use **PD control**: the torque is §
 "Show that this controller works for **every** load that the data sheet allows."
 msgstr ""
 
+#. §0: $V$
+#. §1: `x ≠ 0`
+#. §2: $\\dot V = -\\|x\\|^2$
+#: Game/Levels/Stability/L08_PositiveDefinite.lean:44
+msgid "Now both halves of the certificate are ready:\n"
+"\n"
+"* §0 is an energy: it is positive for all §1 (this level);\n"
+"* it decreases whenever the system is not at rest: §2 (the last level)."
+msgstr ""
+
 #. §0: `use ![…, …]`
 #. §1: `k = 0`
 #. §2: `A ^ 0 * B`
@@ -922,24 +959,8 @@ msgid "Now use §0."
 msgstr ""
 
 #. §0: `apply`
-#: Game/Levels/Stability/L09_Certificate.lean:55
+#: Game/Levels/Stability/L09_Certificate.lean:58
 msgid "Now work backwards: type §0, and insert Lyapunov's theorem from the inventory."
-msgstr ""
-
-#. §0: `∧`
-#. §1: `↔`
-#. §2: `constructor`
-#. §3: `∧`
-#. §4: `obtain`
-#. §5: `↔`
-#: Game/Levels/Stability/L05_ExactLimits.lean:41
-msgid "Now you know the *exact* region of stable parameters, not only a safe part of it. Outside of it, there is\n"
-"nothing to be found.\n"
-"\n"
-"You have used §0 and §1 in both roles:\n"
-"\n"
-"* in the *goal*, you split them with §2;\n"
-"* in a *hypothesis*, you unpack an §3 with §4, and you rewrite with an §5."
 msgstr ""
 
 #. §0: `«{hdet}»`
@@ -995,7 +1016,7 @@ msgstr ""
 
 #. §0: $g \\le 10$
 #: Game/Levels/Stability/L04_PDControl.lean:25
-msgid "One PD controller stabilizes all pendulums with §0."
+msgid "One PD controller makes the closed loop Hurwitz for all pendulums with §0."
 msgstr ""
 
 #. §0: `cart_two_pushes`
@@ -1048,38 +1069,43 @@ msgid "Pole placement"
 msgstr ""
 
 #. §0: $k = c = 1$
-#. §1: `IsHurwitz A`
-#. §2: `P`
-#. §3: `Q`
-#. §4: `ContinuousLyapunovEquation A P Q`
-#. §5: `exact`
-#. §6: `apply`
-#. §7: `P`
-#. §8: `Q`
-#. §9: `?P`
-#. §10: `?Q`
-#. §11: `certificate_posDef`
-#. §12: `certificate_equation`
-#. §13: `PosDef.one`
+#. §1: `IsHurwitz`
+#. §2: `IsHurwitz`
+#. §3: `IsHurwitz A`
+#. §4: `P`
+#. §5: `Q`
+#. §6: `ContinuousLyapunovEquation A P Q`
+#. §7: `exact`
+#. §8: `apply`
+#. §9: `P`
+#. §10: `Q`
+#. §11: `?P`
+#. §12: `?Q`
+#. §13: `certificate_posDef`
+#. §14: `certificate_equation`
+#. §15: `PosDef.one`
 #: Game/Levels/Stability/L09_Certificate.lean:12
-msgid "Prove that the mass with §0 comes to rest, using **only the certificate**. The theorems about poles\n"
-"of 2×2 matrices are disabled in this level.\n"
+msgid "Prove that the mass with §0 comes to rest, with your **certificate**.\n"
+"\n"
+"Start with the bridge from level 6, which leads from motion to §1. This time, do not compute a\n"
+"determinant or a trace: the theorems for 2×2 matrices are disabled in this level. Prove the §2\n"
+"condition with your certificate instead.\n"
 "\n"
 "The key is Lyapunov's theorem, which is now in your inventory. ControlLib calls it *is Hurwitz of continuous\n"
-"Lyapunov equation*, where *of* stands for *follows from*. It concludes §1 from three assumptions:\n"
+"Lyapunov equation*, where *of* stands for *follows from*. It concludes §3 from three assumptions:\n"
 "\n"
-"* §2 is positive definite,\n"
-"* §3 is positive definite,\n"
-"* §4 holds.\n"
+"* §4 is positive definite,\n"
+"* §5 is positive definite,\n"
+"* §6 holds.\n"
 "\n"
-"You could collect the three proofs first, and use §5. But with long proofs it is easier to work\n"
-"**backwards**: §6 followed by the name of a theorem says *it suffices to check the assumptions*. The\n"
+"You could collect the three proofs first, and use §7. But with long proofs it is easier to work\n"
+"**backwards**: §8 followed by the name of a theorem says *it suffices to check the assumptions*. The\n"
 "goal is then replaced by one new goal for each of them.\n"
 "\n"
-"Lean does not know yet which §7 and §8 you have in mind, so it shows them as §9 and §10. It fills them in\n"
+"Lean does not know yet which §9 and §10 you have in mind, so it shows them as §11 and §12. It fills them in\n"
 "as soon as your proofs reveal them.\n"
 "\n"
-"You need §11 and §12 from the last levels, and §13, which says\n"
+"You need §13 and §14 from the last levels, and §15, which says\n"
 "that the identity matrix is positive definite."
 msgstr ""
 
@@ -1106,7 +1132,7 @@ msgid "Rewrite the goal with the rank test. Type §0, put the cursor between the
 "insert the theorem from the inventory, with the arrow next to it."
 msgstr ""
 
-#. §0: $c \\neq 0$
+#. §0: `c ≠ 0`
 #: Game/Levels/Controllability/L09_Actuator.lean:27
 msgid "Scaling the actuator by §0 preserves controllability."
 msgstr ""
@@ -1174,49 +1200,33 @@ msgstr ""
 #. §4: `sys.D`
 #. §5: `sys.zeroInput`
 #. §6: `0`
-#. §7: `0`
-#. §8: $M e^{-\\gamma t}$
-#. §9: $\\gamma > 0$
-#. §10: `0`
-#. §11: `sys.A`
+#. §7: $M, \\gamma > 0$
+#. §8: $$\\|x(t)\\| \\le M\\, \\|x(t_0)\\|\\, e^{-\\gamma (t - t_0)}$$
+#. §9: `0`
+#. §10: $t \\ge t_0$
+#. §11: $M$
+#. §12: $\\gamma$
+#. §13: `0`
+#. §14: `sys.A`
 #: Game/Levels/Stability/L06_Motion.lean:8
 msgid "So far you only made statements about *matrices*. What you want to know is whether the mass comes to rest!\n"
 "\n"
 "In ControlLib, a linear system §0 is an object which bundles its four matrices: §1, §2, §3\n"
 "and §4. With the input switched off, it is called §5.\n"
 "\n"
-"The goal says that this system is *locally exponentially stable* at §6: every solution that starts near\n"
-"§7 decays at least as fast as some §8, with §9. (The word *locally* is there because the definition also covers nonlinear systems. For linear\n"
-"systems it makes no difference: you can scale any solution until it starts near §10.)\n"
+"The goal says that this system is *locally exponentially stable* at §6. This means that there are constants\n"
+"§7 such that\n"
+"\n"
+"§8\n"
+"\n"
+"for *every* solution that starts near §9, and all §10. This is a strong guarantee: the same §11 and\n"
+"§12 work for all these solutions, and a smaller initial displacement gives a smaller bound. (The word *locally* is there because the definition also covers nonlinear systems. For linear\n"
+"systems it makes no difference: you can scale any solution until it starts near §13.)\n"
 "\n"
 "The bridge between poles and motion is the new theorem in your inventory, under *Theorems* and\n"
 "*Stability*. As its name says, the system is locally exponentially stable if and only if (*iff*) the matrix\n"
-"§11 is Hurwitz. Its proof needs matrix exponentials and a lot of analysis. ControlLib did this work, so you can simply\n"
+"§14 is Hurwitz. Its proof needs matrix exponentials and a lot of analysis. ControlLib did this work, so you can simply\n"
 "use it."
-msgstr ""
-
-#. §0: `P`
-#: Game/Levels/Stability/L08_PositiveDefinite.lean:44
-msgid "So §0 really defines an energy, and by the last level this energy always decreases. All pieces of the\n"
-"certificate are ready."
-msgstr ""
-
-#. §0: $V(x) = x^\\top P x$
-#. §1: $x \\neq 0$
-#. §2: `P`
-#. §3: `P.PosDef`
-#. §4: `posDef_fin_two_iff`
-#. §5: `!![a, b; b, d].PosDef ↔ 0 < a ∧ 0 < a * d - b * b`
-#: Game/Levels/Stability/L08_PositiveDefinite.lean:8
-msgid "Solving the equation is not enough. An energy §0 must be positive for all §1.\n"
-"Otherwise *decreasing* does not mean *approaching rest*. A symmetric matrix §2 with this property is\n"
-"**positive definite**, written §3.\n"
-"\n"
-"For symmetric 2×2 matrices there is a simple test, the theorem §4:\n"
-"\n"
-"§5\n"
-"\n"
-"You have all the tools for this one."
 msgstr ""
 
 #. §0: $x_k = (1/2)^k x_0$
@@ -1253,7 +1263,7 @@ msgstr ""
 msgid "Split the goal with §0."
 msgstr ""
 
-#: Game/Levels/Stability/L09_Certificate.lean:50
+#: Game/Levels/Stability/L09_Certificate.lean:53
 msgid "Start as in level 6: go from motion to poles, by rewriting with the theorem from the\n"
 "inventory."
 msgstr ""
@@ -1284,7 +1294,7 @@ msgid "Substitute the formula for the target: §0."
 msgstr ""
 
 #. §0: `rw [«{hA}»]`
-#: Game/Levels/Stability/L09_Certificate.lean:53
+#: Game/Levels/Stability/L09_Certificate.lean:56
 msgid "Substitute the matrix: §0."
 msgstr ""
 
@@ -1436,11 +1446,12 @@ msgid "The definition of §0 starts with §1. You do not see it in the goal, but
 msgstr ""
 
 #. §0: $-g$
+#. §1: $c$
 #: Game/Levels/Stability/L03_Pendulum.lean:43
-msgid "The determinant is §0, and the damping does not appear in it. So no amount of friction can help: the\n"
-"stick falls more slowly, but it falls.\n"
+msgid "The determinant is §0, whatever §1 is. So damping cannot make this matrix Hurwitz.\n"
 "\n"
-"We need feedback."
+"What does that mean for the motion of the stick? You will find out in level 6. But it is already clear that we\n"
+"need something else to get a Hurwitz matrix: feedback."
 msgstr ""
 
 #: Game/Levels/Stability/L01_Poles.lean:34
@@ -1461,7 +1472,7 @@ msgstr ""
 
 #. §0: `P`
 #. §1: `P`
-#: Game/Levels/Stability/L09_Certificate.lean:57
+#: Game/Levels/Stability/L09_Certificate.lean:60
 msgid "The first assumption is that some §0 is positive definite. By proving this for your certificate, you\n"
 "also tell Lean that this is the §1 you mean."
 msgstr ""
@@ -1484,11 +1495,11 @@ msgstr ""
 #. §0: `«{hA}»`
 #. §1: `«{sys}».A`
 #. §2: `rw [«{hA}»]`
-#: Game/Levels/Stability/L06_Motion.lean:57
+#: Game/Levels/Stability/L06_Motion.lean:62
 msgid "The hypothesis §0 tells you what §1 is. Substitute it: §2."
 msgstr ""
 
-#: Game/Levels/Stability/L09_Certificate.lean:42
+#: Game/Levels/Stability/L09_Certificate.lean:45
 msgid "The identity matrix is positive definite."
 msgstr ""
 
@@ -1524,14 +1535,8 @@ msgstr ""
 msgid "The lonely tank"
 msgstr ""
 
-#. §0: $k$
-#. §1: $c$
-#: Game/Levels/Stability/L05_ExactLimits.lean:19
-msgid "The mass on a spring has stable poles exactly when §0 and §1 are positive."
-msgstr ""
-
 #. §0: $k = c = 1$
-#: Game/Levels/Stability/L09_Certificate.lean:47
+#: Game/Levels/Stability/L09_Certificate.lean:50
 msgid "The mass with §0 comes to rest exponentially fast."
 msgstr ""
 
@@ -1542,8 +1547,14 @@ msgstr ""
 msgid "The mass-spring-damper §0 is Hurwitz if §1 and §2."
 msgstr ""
 
+#. §0: $k$
+#. §1: $c$
+#: Game/Levels/Stability/L05_ExactLimits.lean:19
+msgid "The matrix of the mass on a spring is Hurwitz exactly when §0 and §1 are positive."
+msgstr ""
+
 #. §0: `Q`
-#: Game/Levels/Stability/L09_Certificate.lean:61
+#: Game/Levels/Stability/L09_Certificate.lean:64
 msgid "The matrix §0 is the identity."
 msgstr ""
 
@@ -1664,18 +1675,20 @@ msgstr ""
 #. §3: $$\\dot V = x^\\top (P A + A^\\top P)\\, x.$$
 #. §4: $P A + A^\\top P = -Q$
 #. §5: $Q$
-#. §6: `ContinuousLyapunovEquation A P Q`
-#. §7: $k = c = 1$
-#. §8: $Q = I$
-#. §9: `1`
-#. §10: $$
+#. §6: $\\dot V < 0$
+#. §7: `x ≠ 0`
+#. §8: `ContinuousLyapunovEquation A P Q`
+#. §9: $k = c = 1$
+#. §10: $Q = I$
+#. §11: `1`
+#. §12: $$
 #. P = \\begin{bmatrix} 3/2 & 1/2 \\\\ 1/2 & 1 \\end{bmatrix}.
 #. $$
-#. §11: `unfold ContinuousLyapunovEquation`
-#. §12: `ext i j`
-#. §13: `norm_num`
-#. §14: `simp`
-#. §15: `Matrix.mul_apply`
+#. §13: `unfold ContinuousLyapunovEquation`
+#. §14: `ext i j`
+#. §15: `norm_num`
+#. §16: `simp`
+#. §17: `Matrix.mul_apply`
 #: Game/Levels/Stability/L07_LyapunovEquation.lean:8
 msgid "The test with determinant and trace works for 2×2 matrices only. Lyapunov's method works for every size,\n"
 "and it does not need the poles.\n"
@@ -1685,18 +1698,18 @@ msgid "The test with determinant and trace works for 2×2 matrices only. Lyapuno
 "\n"
 "§3\n"
 "\n"
-"If §4 with a positive definite §5, the energy always decreases. This is the **Lyapunov\n"
-"equation**, and ControlLib calls it §6.\n"
+"If §4 with a positive definite §5, then §6 for all §7. This is the\n"
+"**Lyapunov equation**, and ControlLib calls it §8.\n"
 "\n"
-"Take the mass with §7, and §8, which Lean writes as §9. Somebody hands you the matrix\n"
+"Take the mass with §9, and §10, which Lean writes as §11. Somebody hands you the matrix\n"
 "\n"
-"§10\n"
+"§12\n"
 "\n"
 "Check that it solves the equation. Three remarks:\n"
 "\n"
-"* §11 replaces the name by its definition, so that you see the equation.\n"
-"* Two *matrices* are equal if all entries are. An entry has a row and a column, so use §12.\n"
-"* §13 accepts theorems in brackets, just like §14. Here it needs §15, which says\n"
+"* §13 replaces the name by its definition, so that you see the equation.\n"
+"* Two *matrices* are equal if all entries are. An entry has a row and a column, so use §14.\n"
+"* §15 accepts theorems in brackets, just like §16. Here it needs §17, which says\n"
 "  how to compute an entry of a product of matrices."
 msgstr ""
 
@@ -1732,8 +1745,8 @@ msgstr ""
 #. §0: $g \\le 10 < k_p$
 #. §1: `linarith`
 #: Game/Levels/Stability/L04_PDControl.lean:41
-msgid "This is a **robust** design: one controller, and a guarantee for every plant within the specification,\n"
-"including those that nobody has tested.\n"
+msgid "This is a **robust** design: with one controller, the closed loop is Hurwitz for every plant within the\n"
+"specification, including those that nobody has tested.\n"
 "\n"
 "The proof is the usual argument, §0. You did not have to spell it out, since §1\n"
 "combines such inequalities for you."
@@ -1751,7 +1764,7 @@ msgid "This is precisely §0."
 msgstr ""
 
 #. §0: `exact isHurwitz_springDamper «{hk}» «{hc}»`
-#: Game/Levels/Stability/L06_Motion.lean:59
+#: Game/Levels/Stability/L06_Motion.lean:64
 msgid "This is your theorem from level 2: §0."
 msgstr ""
 
@@ -1760,10 +1773,13 @@ msgstr ""
 msgid "This looks messy, but it is just the first entry of both sides. Use §0."
 msgstr ""
 
-#: Game/Levels/Stability/L06_Motion.lean:62
+#: Game/Levels/Stability/L06_Motion.lean:67
 msgid "Three lines, and you know how an actual mass moves! Your part was to connect the pieces:\n"
 "\n"
 "*spring and damper* → *Hurwitz matrix* → *exponential decay*.\n"
+"\n"
+"The theorem is an *iff*, so it also answers the question from level 3. The matrix of the inverted pendulum is\n"
+"not Hurwitz, whatever its friction. So its upright position is not exponentially stable.\n"
 "\n"
 "Be aware of what you proved and what you used. The second arrow is a deep theorem, which others proved. But\n"
 "nobody has to trust them: Lean has checked their proof as strictly as yours."
@@ -1907,9 +1923,9 @@ msgstr ""
 #: Game/Levels/Controllability/L03_Definition.lean:68
 #: Game/Levels/Controllability/L04_CartControllable.lean:24
 #: Game/Levels/Stability/L05_ExactLimits.lean:38
-#: Game/Levels/Stability/L09_Certificate.lean:59
 #: Game/Levels/Stability/L09_Certificate.lean:62
-#: Game/Levels/Stability/L09_Certificate.lean:64
+#: Game/Levels/Stability/L09_Certificate.lean:65
+#: Game/Levels/Stability/L09_Certificate.lean:67
 msgid "Type §0."
 msgstr ""
 
@@ -1997,11 +2013,38 @@ msgid "Which §0 solves §1? Type §2, then your value."
 msgstr ""
 
 #: Game/Levels/Stability/L02_SpringDamper.lean:28
-msgid "With a spring and a damper, a mass always has stable poles."
+msgid "With a spring and a damper, the matrix is always Hurwitz."
 msgstr ""
 
 #: Game.lean:20
 msgid "You completed all the worlds. Thank you for playing!"
+msgstr ""
+
+#. §0: `isHurwitz_springDamper`
+#: Game/Levels/Stability/L02_SpringDamper.lean:44
+msgid "You covered infinitely many systems with one proof. Look at which hypothesis was used where: the\n"
+"determinant needs the spring, and the trace needs the damper.\n"
+"\n"
+"The theorem is now in your inventory as §0."
+msgstr ""
+
+#. §0: $k > 0$
+#. §1: $c = 0$
+#. §2: `∧`
+#. §3: `↔`
+#. §4: `constructor`
+#. §5: `∧`
+#. §6: `obtain`
+#. §7: `↔`
+#: Game/Levels/Stability/L05_ExactLimits.lean:41
+msgid "You found exactly when the matrix is **Hurwitz**. Read this word precisely! Without a damper, for §0\n"
+"and §1, the matrix is not Hurwitz. But the mass does not run away: it oscillates forever, with a constant\n"
+"amplitude. Such a motion stays bounded, so it is *stable* in a weaker sense. What it cannot do is come to rest.\n"
+"\n"
+"You have used §2 and §3 in both roles:\n"
+"\n"
+"* in the *goal*, you split them with §4;\n"
+"* in a *hypothesis*, you unpack an §5 with §6, and you rewrite with an §7."
 msgstr ""
 
 #. §0: `rw`
@@ -2015,14 +2058,6 @@ msgstr ""
 #: Game/Levels/Stability/L05_ExactLimits.lean:36
 msgid "You have proved this before! Use §0 like a function, followed by the proofs\n"
 "of its two hypotheses."
-msgstr ""
-
-#. §0: `isHurwitz_springDamper`
-#: Game/Levels/Stability/L02_SpringDamper.lean:44
-msgid "You proved infinitely many systems stable at once. Look at which hypothesis was used where: the\n"
-"determinant needs the spring, and the trace needs the damper.\n"
-"\n"
-"The theorem is now in your inventory as §0."
 msgstr ""
 
 #. §0: `exact cart_controllable`
@@ -2047,7 +2082,7 @@ msgstr ""
 #. §6: `Q → P`
 #. §7: `isHurwitz_springDamper`
 #: Game/Levels/Stability/L05_ExactLimits.lean:7
-msgid "You showed that §0 and §1 are *sufficient* for the mass on a spring to be stable. But are these\n"
+msgid "You showed that §0 and §1 are *sufficient* for the matrix of the spring to be Hurwitz. But are these\n"
 "conditions also *necessary*? Perhaps some other parameters work as well, and we are too careful.\n"
 "\n"
 "This is an *if and only if*, written §2. To prove §3, use §4 again. It gives you two goals:\n"
@@ -2205,10 +2240,13 @@ msgid "§0 replaces the name §1 by its definition. §2 does it in the hypothesi
 msgstr ""
 
 #. §0: `sys.zeroInput.LocallyExponentiallyStable 0`
-#. §1: `0`
-#: Game/Levels/Stability/L06_Motion.lean:31
-msgid "§0 says that all solutions without input which start near §1\n"
-"decay exponentially.\n"
+#. §1: $M, \\gamma > 0$
+#. §2: `0`
+#. §3: $\\|x(t)\\| \\le M \\|x(t_0)\\| e^{-\\gamma (t - t_0)}$
+#. §4: $t \\ge t_0$
+#: Game/Levels/Stability/L06_Motion.lean:36
+msgid "§0 says that there are §1 such that all solutions\n"
+"without input which start near §2 satisfy §3 for §4.\n"
 "\n"
 "From ControlLib."
 msgstr ""
@@ -2216,7 +2254,7 @@ msgstr ""
 #. §0: `P.PosDef`
 #. §1: `P`
 #. §2: $x^\\top P x > 0$
-#. §3: $x \\neq 0$
+#. §3: `x ≠ 0`
 #: Game/Levels/Stability/L08_PositiveDefinite.lean:20
 msgid "§0 says that §1 is symmetric, and that §2 for all §3."
 msgstr ""
@@ -2266,7 +2304,7 @@ msgid "§0, for a 2×2 matrix §1.\n"
 msgstr ""
 
 #. §0: `sys.zeroInput.LocallyExponentiallyStable 0 ↔ IsHurwitz sys.A`
-#: Game/Levels/Stability/L06_Motion.lean:39
+#: Game/Levels/Stability/L06_Motion.lean:44
 msgid "§0: a linear system is exponentially stable if\n"
 "and only if its matrix is Hurwitz.\n"
 "\n"
