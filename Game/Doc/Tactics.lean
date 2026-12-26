@@ -41,7 +41,7 @@ TacticDoc use
 TacticDoc norm_num
 
 /--
-`induction' t with k ih` proves a statement for all times `t : ℕ`. It leaves two goals:
+`induction' k with k ih` proves a statement for all times `k : ℕ`. It leaves two goals:
 
 * the statement at time `0`;
 * the statement at time `k + 1`, where `ih` says that it holds at time `k`.

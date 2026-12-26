@@ -5,8 +5,13 @@ Level 2
 Title "Two identical predictions"
 
 Introduction "
-Now a model of the room. Measuring `x` as the deviation from the setpoint, the next deviation is
-`a * x + b * u`, where `u` is the heating power.
+Now a model of the room. If $x_k$ is the deviation from the setpoint and $u_k$ is the heating power, the
+next deviation is
+
+$$x_{k+1} = a \\, x_k + b \\, u_k.$$
+
+For now we look at a single step. So we simply write `x` and `u` in Lean for the current values $x_k$ and
+$u_k$, and the next deviation is `a * x + b * u`.
 
 Two engineers use the same model with the same data. Do they predict the same thing? Of course, but
 you have no hypothesis to quote this time. The two sides are simply *identical*.

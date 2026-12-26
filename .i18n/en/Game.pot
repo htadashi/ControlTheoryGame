@@ -49,12 +49,12 @@ msgid "**Kalman's rank test.** §0, where §1 is\n"
 msgstr ""
 
 #. §0: `a ^ 0 = 1`
-#: Game/Levels/Feedback/L08_FreeResponse.lean:28
+#: Game/Levels/Feedback/L08_FreeResponse.lean:29
 msgid "**Start.** Since §0, this is just algebra."
 msgstr ""
 
 #. §0: `rw [«{hx}»]`
-#: Game/Levels/Feedback/L08_FreeResponse.lean:30
+#: Game/Levels/Feedback/L08_FreeResponse.lean:31
 msgid "**Step.** Move one step back in time with §0."
 msgstr ""
 
@@ -83,7 +83,7 @@ msgid "*For every* is what distinguishes a proof from a simulation. A simulation
 "§0 handles all of them."
 msgstr ""
 
-#. §0: $$x(t+1) = A\\, x(t) + B\\, u(t).$$
+#. §0: $$x_{k+1} = A\\, x_k + B\\, u_k.$$
 #: Game/Levels/Controllability.lean:14
 msgid "A cart has two states, position and velocity, but only one input: a push. Can you bring it to *any*\n"
 "position with *any* velocity, using pushes alone?\n"
@@ -133,19 +133,20 @@ msgid "A design problem is an *existence* statement, and the design you come up 
 "gain would have left you with a goal that cannot be proved."
 msgstr ""
 
-#. §0: $x$
-#. §1: $u$
-#. §2: $$x(t+1) = a \\, x(t) + b \\, u(t).$$
-#. §3: $x$
-#. §4: $u$
-#. §5: $|a| > 1$
+#. §0: $x_k$
+#. §1: $u_k$
+#. §2: $k = 0, 1, 2, \\ldots$
+#. §3: $$x_{k+1} = a \\, x_k + b \\, u_k.$$
+#. §4: $x_k$
+#. §5: $u_k$
+#. §6: $|a| > 1$
 #: Game/Levels/Feedback.lean:14
-msgid "A plant with one state §0 and one input §1 evolves in discrete time:\n"
+msgid "A plant with one state §0 and one input §1 evolves in discrete time §2:\n"
 "\n"
-"§2\n"
+"§3\n"
 "\n"
-"Think of §3 as how far a room is from its desired temperature, and of §4 as the heating power.\n"
-"If §5, the plant is unstable: left alone, a small error grows.\n"
+"Think of §4 as how far a room is from its desired temperature, and of §5 as the heating power.\n"
+"If §6, the plant is unstable: left alone, a small error grows.\n"
 "\n"
 "By the end of this world you will have designed a controller that tames such a plant, and a computer\n"
 "will have checked that it works **for every initial state and at every time**. That is more than any\n"
@@ -217,7 +218,7 @@ msgid "Closing the Loop"
 msgstr ""
 
 #. §0: `ext i`
-#: Game/Levels/Controllability/L04_CartControllable.lean:48
+#: Game/Levels/Controllability/L04_CartControllable.lean:49
 msgid "Compare the entries, starting with §0."
 msgstr ""
 
@@ -281,10 +282,10 @@ msgstr ""
 msgid "Controllability"
 msgstr ""
 
-#. §0: $$x(t+1) = 2\\, x(t) + u(t).$$
+#. §0: $$x_{k+1} = 2\\, x_k + u_k.$$
 #. §1: $K$
-#. §2: $u(t) = -K x(t)$
-#. §3: $$x(t) = \\left(\\tfrac12\\right)^t x(0).$$
+#. §2: $u_k = -K x_k$
+#. §3: $$x_k = \\left(\\tfrac12\\right)^k x_0.$$
 #. §4: `∃`
 #. §5: `use`
 #. §6: `∀`
@@ -327,14 +328,14 @@ msgid "Feedback changed the dynamics: the pole moved from §0 to §1, and you ch
 "Note that §3 knows nothing about your hypotheses. That is why you had to substitute §4 first."
 msgstr ""
 
-#. §0: `intro t`
-#: Game/Levels/Feedback/L08_FreeResponse.lean:24
+#. §0: `intro k`
+#: Game/Levels/Feedback/L08_FreeResponse.lean:25
 msgid "First take an arbitrary time: §0."
 msgstr ""
 
 #. §0: `x «{k}»`
 #. §1: `«{ih}»`
-#: Game/Levels/Feedback/L08_FreeResponse.lean:32
+#: Game/Levels/Feedback/L08_FreeResponse.lean:33
 msgid "Here is §0, and §1 tells you what it is."
 msgstr ""
 
@@ -351,7 +352,7 @@ msgstr ""
 msgid "If the controllability matrix has rank §0, the system is controllable."
 msgstr ""
 
-#. §0: `x⁺ = a * x`
+#. §0: $x_{k+1} = a x_k$
 #. §1: `∀ x : ℝ, x = 0 → a * x = 0`
 #. §2: `x`
 #. §3: `x = 0`
@@ -447,7 +448,7 @@ msgstr ""
 msgid "If §0, then §1 splits the goal in two: one for §2, one for §3."
 msgstr ""
 
-#. §0: `intro x u hx hu t`
+#. §0: `intro x u hx hu k`
 #: Game/Levels/Feedback/L09_Stabilization.lean:31
 msgid "Introduce the trajectory, the input, the model, the control law and the time:\n"
 "§0."
@@ -467,9 +468,8 @@ msgid "Let Lean check your design with §0."
 msgstr ""
 
 #. §0: $p + v$
-#. §1: $u$
 #: Game/Levels/Controllability/L02_Push.lean:32
-msgid "Look at the first entry, §0: it does not contain §1. In one step, you cannot choose the\n"
+msgid "Look at the first entry, §0: it does not contain the push. In one step, you cannot choose the\n"
 "position. Will two steps be enough?"
 msgstr ""
 
@@ -508,29 +508,39 @@ msgstr ""
 msgid "Notice that this covers systems of *every* size, with any number of states and inputs."
 msgstr ""
 
-#. §0: `x`
-#. §1: `a * x + b * u`
-#. §2: `u`
-#. §3: `rfl`
+#. §0: $x_k$
+#. §1: $u_k$
+#. §2: $$x_{k+1} = a \\, x_k + b \\, u_k.$$
+#. §3: `x`
+#. §4: `u`
+#. §5: $x_k$
+#. §6: $u_k$
+#. §7: `a * x + b * u`
+#. §8: `rfl`
 #: Game/Levels/Feedback/L02_Prediction.lean:7
-msgid "Now a model of the room. Measuring §0 as the deviation from the setpoint, the next deviation is\n"
-"§1, where §2 is the heating power.\n"
+msgid "Now a model of the room. If §0 is the deviation from the setpoint and §1 is the heating power, the\n"
+"next deviation is\n"
+"\n"
+"§2\n"
+"\n"
+"For now we look at a single step. So we simply write §3 and §4 in Lean for the current values §5 and\n"
+"§6, and the next deviation is §7.\n"
 "\n"
 "Two engineers use the same model with the same data. Do they predict the same thing? Of course, but\n"
 "you have no hypothesis to quote this time. The two sides are simply *identical*.\n"
 "\n"
-"For this there is §3, short for *reflexivity*."
+"For this there is §8, short for *reflexivity*."
 msgstr ""
 
-#. §0: `induction' «{t}» with k ih`
-#: Game/Levels/Feedback/L08_FreeResponse.lean:26
+#. §0: `induction' «{k}» with k ih`
+#: Game/Levels/Feedback/L08_FreeResponse.lean:27
 msgid "Now use §0."
 msgstr ""
 
 #. §0: `u`
 #. §1: $$
-#. x^+ = \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix} x
-#. + \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} u.
+#. x_{k+1} = \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix} x_k
+#. + \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} u_k.
 #. $$
 #. §2: `!![0; 1]`
 #. §3: `![u]`
@@ -554,8 +564,8 @@ msgstr ""
 msgid "Now §0 is precisely the goal."
 msgstr ""
 
-#. §0: `x`
-#. §1: $$x^+ = a x + b u = a x - b K x = (a - bK)\\, x.$$
+#. §0: $x_k$
+#. §1: $$x_{k+1} = a x_k + b u_k = a x_k - b K x_k = (a - bK)\\, x_k.$$
 #. §2: $a - bK$
 #. §3: `rfl`
 #. §4: `ring`
@@ -585,7 +595,7 @@ msgstr ""
 msgid "One more step back: §0."
 msgstr ""
 
-#. §0: $u$
+#. §0: `u`
 #: Game/Levels/Controllability/L02_Push.lean:24
 msgid "One step of the cart with a push §0."
 msgstr ""
@@ -633,57 +643,55 @@ msgstr ""
 msgid "Scaling the actuator by §0 preserves controllability."
 msgstr ""
 
-#. §0: `u`
-#. §1: `x`
-#. §2: `u = -K * x`
-#. §3: `K`
-#. §4: `hu : u = -K * x`
-#. §5: `rw [hu]`
-#. §6: `u`
-#. §7: `hu`
-#. §8: `-K * x`
+#. §0: $x_k$
+#. §1: $u_k = -K x_k$
+#. §2: $K$
+#. §3: `hu : u = -K * x`
+#. §4: `rw [hu]`
+#. §5: `u`
+#. §6: `hu`
+#. §7: `-K * x`
 #: Game/Levels/Feedback/L03_ControlLaw.lean:7
-msgid "So far nobody decides what §0 is. Let us use **proportional state feedback**: measure §1, and apply\n"
-"the input §2, where §3 is the feedback gain.\n"
+msgid "So far nobody decides what the input is. Let us use **proportional state feedback**: measure §0, and\n"
+"apply the input §1, where §2 is the feedback gain.\n"
 "\n"
-"The control law is a hypothesis, §4. To use it, *substitute* it into the goal.\n"
-"The tactic §5 (for *rewrite*) replaces §6, the left-hand side of §7, by §8."
+"The control law is a hypothesis, §3. To use it, *substitute* it into the goal.\n"
+"The tactic §4 (for *rewrite*) replaces §5, the left-hand side of §6, by §7."
 msgstr ""
 
 #. §0: `x : ℕ → ℝ`
-#. §1: `t`
-#. §2: `x t`
-#. §3: `x t`
-#. §4: `x(t)`
-#. §5: `hx : ∀ t, x (t + 1) = a * x t`
-#. §6: `hx 0`
-#. §7: `x (0 + 1) = a * x 0`
-#. §8: `0 + 1`
-#. §9: `1`
-#. §10: `hx 0`
-#. §11: `hu`
-#. §12: `rw [hx 0]`
-#. §13: `x 1`
-#. §14: `a * x 0`
-#. §15: `x 2`
-#. §16: `x 0`
-#. §17: `x 2`
+#. §1: `k`
+#. §2: `x k`
+#. §3: $x_k$
+#. §4: `hx : ∀ k, x (k + 1) = a * x k`
+#. §5: `hx 0`
+#. §6: `x (0 + 1) = a * x 0`
+#. §7: `0 + 1`
+#. §8: `1`
+#. §9: `hx 0`
+#. §10: `hu`
+#. §11: `rw [hx 0]`
+#. §12: `x 1`
+#. §13: `a * x 0`
+#. §14: `x 2`
+#. §15: `x 0`
+#. §16: `x 2`
+#. §17: `x 1`
 #. §18: `x 1`
-#. §19: `x 1`
 #: Game/Levels/Feedback/L07_Simulation.lean:7
 msgid "So far we looked at a single step. A whole **trajectory** is a function §0: it takes a time\n"
-"§1 and returns the state §2. (Lean writes §3, not §4.)\n"
+"§1 and returns the state at that time. Lean writes §2 for §3.\n"
 "\n"
 "The dynamics are now a hypothesis that holds at every time:\n"
 "\n"
-"§5\n"
+"§4\n"
 "\n"
-"You can pick the time. For instance, §6 is the equation §7, and Lean knows that\n"
-"§8 is §9. Note that §10 is a *fact*, like §11 in the earlier levels, and not a command. To\n"
-"use it, give it to a tactic: §12 replaces §13 by §14.\n"
+"You can pick the time. For instance, §5 is the equation §6, and Lean knows that\n"
+"§7 is §8. Note that §9 is a *fact*, like §10 in the earlier levels, and not a command. To\n"
+"use it, give it to a tactic: §11 replaces §12 by §13.\n"
 "\n"
-"The goal expresses §15 through the initial state §16. Work **backwards in time**: first replace\n"
-"§17 by an expression with §18, and then replace §19."
+"The goal expresses §14 through the initial state §15. Work **backwards in time**: first replace\n"
+"§16 by an expression with §17, and then replace §18."
 msgstr ""
 
 #. §0: $u_0 = p$
@@ -692,7 +700,7 @@ msgstr ""
 msgid "Solve §0 and §1."
 msgstr ""
 
-#. §0: $x(t) = (1/2)^t x(0)$
+#. §0: $x_k = (1/2)^k x_0$
 #: Game/Levels/Feedback/L09_Stabilization.lean:25
 msgid "Some feedback gain makes every closed-loop trajectory satisfy §0."
 msgstr ""
@@ -706,7 +714,7 @@ msgstr ""
 
 #. §0: `simp`
 #. §1: `Fin.sum_univ_two`
-#: Game/Levels/Controllability/L04_CartControllable.lean:50
+#: Game/Levels/Controllability/L04_CartControllable.lean:51
 msgid "Split into the two entries and simplify, as before. This time, §0 also needs the theorem\n"
 "§1 to expand the sum."
 msgstr ""
@@ -739,14 +747,14 @@ msgstr ""
 msgid "Substitute §0 into the goal, then do the algebra."
 msgstr ""
 
-#. §0: $u = -Kx$
+#. §0: $u_k = -K x_k$
 #: Game/Levels/Feedback/L03_ControlLaw.lean:15
 msgid "Substituting the control law §0 into the model."
 msgstr ""
 
 #. §0: `«{x}» 0`
 #. §1: `«{x}» 1`
-#: Game/Levels/Controllability/L04_CartControllable.lean:44
+#: Game/Levels/Controllability/L04_CartControllable.lean:45
 msgid "Supply the pushes from the previous level, the last one first. The position is §0 and the\n"
 "velocity is §1."
 msgstr ""
@@ -757,7 +765,7 @@ msgid "Suppose the system were controllable: §0."
 msgstr ""
 
 #. §0: `intro x`
-#: Game/Levels/Controllability/L04_CartControllable.lean:42
+#: Game/Levels/Controllability/L04_CartControllable.lean:43
 #: Game/Levels/Controllability/L09_Actuator.lean:30
 msgid "Take an arbitrary target state: §0."
 msgstr ""
@@ -793,12 +801,12 @@ msgstr ""
 msgid "The cart is controllable"
 msgstr ""
 
-#: Game/Levels/Controllability/L04_CartControllable.lean:39
+#: Game/Levels/Controllability/L04_CartControllable.lean:40
 msgid "The cart is controllable."
 msgstr ""
 
-#. §0: $p^+ = p + v$
-#. §1: $v^+ = v + u$
+#. §0: $p_{k+1} = p_k + v_k$
+#. §1: $v_{k+1} = v_k + u_k$
 #: Game/Doc/Theorems.lean:25
 msgid "The cart §0, §1 is controllable."
 msgstr ""
@@ -835,9 +843,9 @@ msgstr ""
 msgid "The free response"
 msgstr ""
 
-#. §0: $x(t+1) = a\\,x(t)$
-#. §1: $x(t) = a^t x(0)$
-#: Game/Levels/Feedback/L08_FreeResponse.lean:22
+#. §0: $x_{k+1} = a\\,x_k$
+#. §1: $x_k = a^k x_0$
+#: Game/Levels/Feedback/L08_FreeResponse.lean:23
 msgid "The free response of §0 is §1."
 msgstr ""
 
@@ -887,7 +895,7 @@ msgstr ""
 msgid "The origin is an equilibrium"
 msgstr ""
 
-#. §0: $x^+ = a x$
+#. §0: $x_{k+1} = a x_k$
 #: Game/Levels/Feedback/L05_Equilibrium.lean:21
 msgid "The origin is an equilibrium of §0."
 msgstr ""
@@ -897,12 +905,12 @@ msgid "The rank of a matrix: the dimension of the space spanned by its columns."
 msgstr ""
 
 #. §0: `ring`
-#: Game/Levels/Feedback/L08_FreeResponse.lean:34
+#: Game/Levels/Feedback/L08_FreeResponse.lean:35
 #: Game/Levels/Feedback/L09_Stabilization.lean:40
 msgid "The rest is algebra: §0."
 msgstr ""
 
-#: Game/Levels/Feedback/L02_Prediction.lean:17
+#: Game/Levels/Feedback/L02_Prediction.lean:22
 msgid "The same model gives the same prediction."
 msgstr ""
 
@@ -910,13 +918,13 @@ msgstr ""
 msgid "The second entry works the same way."
 msgstr ""
 
-#. §0: $x(t+1) = A x(t) + B u(t)$
+#. §0: $x_{k+1} = A x_k + B u_k$
 #. §1: $n$
 #. §2: $n$
 #. §3: `IsControllable A B`
 #. §4: `∀ x, ∃ u, x = ∑ k, (A ^ k * B) *ᵥ u k`
 #. §5: `u k`
-#. §6: `k`
+#. §6: $u_{n-1-k}$
 #. §7: `u 0`
 #: Game/Doc/Definitions.lean:12
 msgid "The system §0 with §1 states is *controllable* if every state can be\n"
@@ -924,7 +932,7 @@ msgid "The system §0 with §1 states is *controllable* if every state can be\n"
 "\n"
 "§3 means §4.\n"
 "\n"
-"Here §5 is the input applied §6 steps *before the end*, so §7 is the last input.\n"
+"Careful: the inputs are numbered backwards. Here §5 is the input §6, so §7 is the last one.\n"
 "\n"
 "From ControlLib."
 msgstr ""
@@ -950,10 +958,10 @@ msgid "There are only two entries: §0."
 msgstr ""
 
 #. §0: $|a| < 1$
-#. §1: $a^t \\to 0$
+#. §1: $a^k \\to 0$
 #. §2: $|a| > 1$
-#. §3: $x(0) = 0$
-#: Game/Levels/Feedback/L08_FreeResponse.lean:37
+#. §3: $x_0 = 0$
+#: Game/Levels/Feedback/L08_FreeResponse.lean:38
 msgid "This formula is the reason why poles matter. If §0, then §1 and the state decays.\n"
 "If §2, it blows up, unless §3."
 msgstr ""
@@ -964,7 +972,7 @@ msgid "This is precisely §0."
 msgstr ""
 
 #. §0: `cart_controllable`
-#: Game/Levels/Controllability/L04_CartControllable.lean:55
+#: Game/Levels/Controllability/L04_CartControllable.lean:56
 msgid "This is the textbook definition, not a simplified version for this game, and you proved it by\n"
 "constructing the inputs explicitly.\n"
 "\n"
@@ -976,9 +984,9 @@ msgstr ""
 msgid "This looks messy, but it is just the first entry of the product. Use §0."
 msgstr ""
 
-#. §0: $$x(t+1) = 2\\, x(t) + u(t)$$
+#. §0: $$x_{k+1} = 2\\, x_k + u_k$$
 #. §1: $2$
-#. §2: $u = -Kx$
+#. §2: $u_k = -K x_k$
 #. §3: $2 - K$
 #. §4: $1/2$
 #. §5: `∃ K : ℝ, 2 - K = 1 / 2`
@@ -1060,16 +1068,18 @@ msgstr ""
 msgid "Two pushes take the cart from rest to any state."
 msgstr ""
 
-#. §0: $a^2 x(0)$
-#. §1: $$x(t) = a^t x(0).$$
+#. §0: $x_2 = a^2 x_0$
+#. §1: $$x_k = a^k x_0.$$
 #. §2: `0`
 #. §3: `k`
 #. §4: `k + 1`
-#. §5: `intro t`
-#. §6: `induction' t with k ih`
+#. §5: `intro k`
+#. §6: `induction' k with k ih`
 #. §7: `'`
-#. §8: `ih`
+#. §8: `with`
 #. §9: `k`
+#. §10: `ih`
+#. §11: `k`
 #: Game/Levels/Feedback/L08_FreeResponse.lean:7
 msgid "Two steps gave §0. The pattern is clear:\n"
 "\n"
@@ -1082,10 +1092,11 @@ msgid "Two steps gave §0. The pattern is clear:\n"
 "* **Step**: if it holds at time §3, then it holds at time §4.\n"
 "\n"
 "After §5, the tactic §6 creates these two goals. Do not forget the §7.\n"
-"In the second goal, §8 (the *induction hypothesis*) is the formula at time §9."
+"The names after §8 are for the second goal: §9 is the time, and §10 (the *induction hypothesis*) is\n"
+"the formula at time §11."
 msgstr ""
 
-#. §0: $x(t+1) = a\\,x(t)$
+#. §0: $x_{k+1} = a\\,x_k$
 #: Game/Levels/Feedback/L07_Simulation.lean:23
 msgid "Two steps of the system §0."
 msgstr ""
@@ -1097,13 +1108,13 @@ msgstr ""
 
 #. §0: `exact «{h}»`
 #: Game/Levels/Feedback/L01_Setpoint.lean:20
-#: Game/Levels/Feedback/L02_Prediction.lean:19
+#: Game/Levels/Feedback/L02_Prediction.lean:24
 #: Game/Levels/Controllability/L03_TwoPushes.lean:25
-#: Game/Levels/Controllability/L04_CartControllable.lean:46
+#: Game/Levels/Controllability/L04_CartControllable.lean:47
 msgid "Type §0."
 msgstr ""
 
-#. §0: $u = -Kx$
+#. §0: $u_k = -K x_k$
 #. §1: $a - bK$
 #: Game/Levels/Feedback/L04_ClosedLoop.lean:19
 msgid "Under the feedback §0, the closed-loop pole is §1."
@@ -1118,13 +1129,13 @@ msgstr ""
 
 #. §0: `exact h`
 #. §1: `rfl`
-#: Game/Levels/Feedback/L02_Prediction.lean:22
+#: Game/Levels/Feedback/L02_Prediction.lean:27
 msgid "Use §0 when a hypothesis is the goal, and §1 when both sides of the goal are the same."
 msgstr ""
 
-#. §0: `induction' «{t}» with k ih`
+#. §0: `induction' «{k}» with k ih`
 #: Game/Levels/Feedback/L09_Stabilization.lean:34
-#: Game/Levels/Controllability/L04_CartControllable.lean:52
+#: Game/Levels/Controllability/L04_CartControllable.lean:53
 #: Game/Levels/Controllability/L06_LonelyTank.lean:37
 #: Game/Levels/Controllability/L09_Actuator.lean:34
 msgid "Use §0."
@@ -1145,62 +1156,68 @@ msgid "Use §0. You can click on the theorem in\n"
 "the inventory instead of typing its name."
 msgstr ""
 
-#. §0: $n$
-#. §1: $x(t+1) = Ax(t) + Bu(t)$
-#. §2: $$x = \\sum_{k=0}^{n-1} A^k B\\, u_k,$$
-#. §3: $u_k$
-#. §4: $k$
-#. §5: $u_0$
-#. §6: $(A, B)$
-#. §7: $x$
-#. §8: `IsControllable A B`
-#. §9: `∀ x, ∃ u, x = ∑ k, (A ^ k * B) *ᵥ u k`
-#. §10: `∀`
-#. §11: `intro x`
-#. §12: `∀`
-#. §13: `x`
-#. §14: `x 0`
-#. §15: `x 1`
-#. §16: `![![last push], ![first push]]`
-#. §17: `simp`
-#. §18: `∑ k`
-#. §19: `k = 0`
-#. §20: `k = 1`
-#. §21: `Fin.sum_univ_two`
-#. §22: `∑ k : Fin 2, f k = f 0 + f 1`
-#. §23: `Fin 2`
-#. §24: `0`
-#. §25: `1`
-#. §26: `simp`
-#. §27: `rw`
-#. §28: `simp [Fin.sum_univ_two]`
+#. §0: $x_0 = 0$
+#. §1: $n$
+#. §2: $x_{k+1} = A x_k + B u_k$
+#. §3: $$x_n = \\sum_{k=0}^{n-1} A^k B\\, u_{n-1-k}.$$
+#. §4: $(A, B)$
+#. §5: `IsControllable A B`
+#. §6: `∀ x, ∃ u, x = ∑ k, (A ^ k * B) *ᵥ u k`
+#. §7: `u k`
+#. §8: $u_{n-1-k}$
+#. §9: `u 0`
+#. §10: $u_1$
+#. §11: `u 1`
+#. §12: $u_0$
+#. §13: `∀`
+#. §14: `intro x`
+#. §15: `∀`
+#. §16: `x`
+#. §17: `x 0`
+#. §18: `x 1`
+#. §19: `![![last push], ![first push]]`
+#. §20: $u_1$
+#. §21: $u_0$
+#. §22: `simp`
+#. §23: `∑ k`
+#. §24: `k = 0`
+#. §25: `k = 1`
+#. §26: `Fin.sum_univ_two`
+#. §27: `∑ k : Fin 2, f k = f 0 + f 1`
+#. §28: `Fin 2`
+#. §29: `0`
+#. §30: `1`
+#. §31: `simp`
+#. §32: `rw`
+#. §33: `simp [Fin.sum_univ_two]`
 #: Game/Levels/Controllability/L04_CartControllable.lean:8
-msgid "What you just did has a name. Starting from the origin, §0 steps of §1 lead to\n"
+msgid "What you just did has a name. Starting from §0, §1 steps of §2 lead to\n"
 "\n"
-"§2\n"
+"§3\n"
 "\n"
-"where §3 is the input applied §4 steps *before the end*. So §5 is the **last** input.\n"
+"The pair §4 is **controllable** if every state can be reached in this way. In ControlLib,\n"
+"§5 means\n"
 "\n"
-"The pair §6 is **controllable** if every §7 can be written in this way. In ControlLib,\n"
-"§8 means\n"
+"§6.\n"
 "\n"
-"§9.\n"
+"**Careful:** ControlLib numbers the inputs *backwards*, to make this sum simpler. Its §7 is our\n"
+"§8. For the cart, §9 is the last push §10, and §11 is the first push §12.\n"
 "\n"
-"It starts with §10, so you can use §11, even though the §12 is hidden inside the definition.\n"
+"It starts with §13, so you can use §14, even though the §15 is hidden inside the definition.\n"
 "\n"
-"For the cart, the target §13 has the entries §14 (position) and §15 (velocity). The input\n"
-"sequence has two vectors with one entry each: §16.\n"
+"For the cart, the target §16 has the entries §17 (position) and §18 (velocity). The input\n"
+"sequence has two vectors with one entry each: §19, that is, §20 and then §21.\n"
 "\n"
-"**A new fact for §17.** The definition contains a sum §18, which you have not met in Lean yet. For\n"
-"two steps, it is just the term for §19 plus the term for §20. This is a theorem in Lean's\n"
-"library, called §21:\n"
+"**A new fact for §22.** The definition contains a sum §23, which you have not met in Lean yet. For\n"
+"two steps, it is just the term for §24 plus the term for §25. This is a theorem in Lean's\n"
+"library, called §26:\n"
 "\n"
-"§22\n"
+"§27\n"
 "\n"
-"Here §23 is the set of indices §24 and §25. You find the theorem in your inventory, under\n"
+"Here §28 is the set of indices §29 and §30. You find the theorem in your inventory, under\n"
 "*Theorems*.\n"
 "\n"
-"To give §26 an extra fact, put it in brackets, as you did with §27: §28."
+"To give §31 an extra fact, put it in brackets, as you did with §32: §33."
 msgstr ""
 
 #. §0: `K`
@@ -1303,8 +1320,8 @@ msgid "§0 moves the first thing after §1, or the assumption before a §2, into
 "To prove §5, use §6 to assume §7; you then have to find a contradiction."
 msgstr ""
 
-#. §0: `induction' t with k ih`
-#. §1: `t : ℕ`
+#. §0: `induction' k with k ih`
+#. §1: `k : ℕ`
 #. §2: `0`
 #. §3: `k + 1`
 #. §4: `ih`

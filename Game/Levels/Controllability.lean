@@ -17,7 +17,7 @@ position with *any* velocity, using pushes alone?
 
 Now the state is a vector and the model uses matrices:
 
-$$x(t+1) = A\\, x(t) + B\\, u(t).$$
+$$x_{k+1} = A\\, x_k + B\\, u_k.$$
 
 In this world you will steer a cart, find a tank that no pump can fill, and use Kalman's rank test.
 The definition of controllability and the rank test come from

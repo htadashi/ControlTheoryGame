@@ -7,9 +7,9 @@ Title "Pole placement"
 Introduction "
 Time to design something. The plant
 
-$$x(t+1) = 2\\, x(t) + u(t)$$
+$$x_{k+1} = 2\\, x_k + u_k$$
 
-is unstable: its pole is $2$, so the deviation doubles at every step. With $u = -Kx$, the pole
+is unstable: its pole is $2$, so the deviation doubles at every step. With $u_k = -K x_k$, the pole
 becomes $2 - K$. We want it at $1/2$, so that the deviation *halves* instead.
 
 The goal `∃ K : ℝ, 2 - K = 1 / 2` says that a suitable gain exists. To prove it, supply one: work out

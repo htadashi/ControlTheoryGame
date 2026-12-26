@@ -6,21 +6,22 @@ Level 4
 Title "The cart is controllable"
 
 Introduction "
-What you just did has a name. Starting from the origin, $n$ steps of $x(t+1) = Ax(t) + Bu(t)$ lead to
+What you just did has a name. Starting from $x_0 = 0$, $n$ steps of $x_{k+1} = A x_k + B u_k$ lead to
 
-$$x = \\sum_{k=0}^{n-1} A^k B\\, u_k,$$
+$$x_n = \\sum_{k=0}^{n-1} A^k B\\, u_{n-1-k}.$$
 
-where $u_k$ is the input applied $k$ steps *before the end*. So $u_0$ is the **last** input.
-
-The pair $(A, B)$ is **controllable** if every $x$ can be written in this way. In ControlLib,
+The pair $(A, B)$ is **controllable** if every state can be reached in this way. In ControlLib,
 `IsControllable A B` means
 
 `∀ x, ∃ u, x = ∑ k, (A ^ k * B) *ᵥ u k`.
 
+**Careful:** ControlLib numbers the inputs *backwards*, to make this sum simpler. Its `u k` is our
+$u_{n-1-k}$. For the cart, `u 0` is the last push $u_1$, and `u 1` is the first push $u_0$.
+
 It starts with `∀`, so you can use `intro x`, even though the `∀` is hidden inside the definition.
 
 For the cart, the target `x` has the entries `x 0` (position) and `x 1` (velocity). The input
-sequence has two vectors with one entry each: `![![last push], ![first push]]`.
+sequence has two vectors with one entry each: `![![last push], ![first push]]`, that is, $u_1$ and then $u_0$.
 
 **A new fact for `simp`.** The definition contains a sum `∑ k`, which you have not met in Lean yet. For
 two steps, it is just the term for `k = 0` plus the term for `k = 1`. This is a theorem in Lean's

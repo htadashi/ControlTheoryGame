@@ -5,9 +5,9 @@ Level 4
 Title "The closed-loop pole"
 
 Introduction "
-On paper, you would now collect the terms in `x`:
+On paper, you would now collect the terms in $x_k$:
 
-$$x^+ = a x + b u = a x - b K x = (a - bK)\\, x.$$
+$$x_{k+1} = a x_k + b u_k = a x_k - b K x_k = (a - bK)\\, x_k.$$
 
 The number $a - bK$ is the **closed-loop pole**.
 
@@ -16,7 +16,7 @@ identical, so `rfl` will not do. The tactic `ring` does the algebra: expanding, 
 reordering.
 "
 
-/-- Under the feedback $u = -Kx$, the closed-loop pole is $a - bK$. -/
+/-- Under the feedback $u_k = -K x_k$, the closed-loop pole is $a - bK$. -/
 Statement (a b K x u : ℝ) (hu : u = -K * x) : a * x + b * u = (a - b * K) * x := by
   Hint "Substitute the control law first."
   rw [hu]

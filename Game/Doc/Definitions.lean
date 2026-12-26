@@ -10,12 +10,12 @@ The entries of a vector `x` are `x 0`, `x 1`, …: counting starts at `0`.
 DefinitionDoc Matrix.mulVec as "*ᵥ" insert "*ᵥ"
 
 /--
-The system $x(t+1) = A x(t) + B u(t)$ with $n$ states is *controllable* if every state can be
+The system $x_{k+1} = A x_k + B u_k$ with $n$ states is *controllable* if every state can be
 reached from the origin in $n$ steps:
 
 `IsControllable A B` means `∀ x, ∃ u, x = ∑ k, (A ^ k * B) *ᵥ u k`.
 
-Here `u k` is the input applied `k` steps *before the end*, so `u 0` is the last input.
+Careful: the inputs are numbered backwards. Here `u k` is the input $u_{n-1-k}$, so `u 0` is the last one.
 
 From ControlLib.
 -/

@@ -32,3 +32,5 @@ https://adam.math.hhu.de/import. Repeat this for every update.
   in `Game/Metadata.lean`. The comment there explains why.
 - **Formulas:** if a `$$` formula spans several lines, put both `$$` on lines of their own. Otherwise the
   game does not render it.
+- **Notation:** discrete-time systems are written $x_{k+1} = A x_k + B u_k$, and time is called `k` in Lean,
+  too. ControlLib's `IsControllable` numbers the inputs backwards: its `u k` is $u_{n-1-k}$.

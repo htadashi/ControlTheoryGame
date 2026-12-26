@@ -22,5 +22,5 @@ From ControlLib.
 TheoremDoc LinearSystems.isControllable_iff_controllabilityMatrix_rank_eq as
   "isControllable_iff_controllabilityMatrix_rank_eq" in "Control"
 
-/-- The cart $p^+ = p + v$, $v^+ = v + u$ is controllable. -/
+/-- The cart $p_{k+1} = p_k + v_k$, $v_{k+1} = v_k + u_k$ is controllable. -/
 TheoremDoc cart_controllable as "cart_controllable" in "Control"

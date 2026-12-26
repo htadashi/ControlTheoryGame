@@ -6,7 +6,7 @@ Title "The origin is an equilibrium"
 
 Introduction "
 If the deviation is zero and nobody heats, it should stay zero. In other words, the origin is an
-**equilibrium** of `x⁺ = a * x`.
+**equilibrium** of $x_{k+1} = a x_k$.
 
 We write this as
 
@@ -18,7 +18,7 @@ To prove something for every `x`, take an arbitrary one: `intro x`. To prove an 
 the first part and give it a name: `intro hx`. You can do both at once with `intro x hx`.
 "
 
-/-- The origin is an equilibrium of $x^+ = a x$. -/
+/-- The origin is an equilibrium of $x_{k+1} = a x_k$. -/
 Statement (a : ℝ) : ∀ x : ℝ, x = 0 → a * x = 0 := by
   Hint "Start with `intro x hx`."
   intro x hx
