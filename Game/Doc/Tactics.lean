@@ -68,6 +68,7 @@ TacticDoc «have» insert "have $_ := $"
 
 /--
 If `h : ∃ u, P u`, then `obtain ⟨u, hu⟩ := h` gives you such a `u`, together with `hu : P u`.
+For `h : ∃ u v, P u v`, use `obtain ⟨u, v, hu⟩ := h`.
 Type `⟨` and `⟩` as `\<` and `\>`.
 -/
 TacticDoc obtain insert "obtain ⟨$_, $_⟩ := $"

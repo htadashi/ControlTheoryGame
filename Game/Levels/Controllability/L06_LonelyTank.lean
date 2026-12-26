@@ -16,13 +16,9 @@ $$
 No pumping strategy can fill the second tank, so this system is not controllable. The symbol `¬` means
 *not*. To prove `¬ P`, assume `P` with `intro h`, and derive a contradiction.
 
-So suppose the system were controllable. Then `h ![0, 1]` would provide inputs which fill only the
-second tank. Unpack them with
-
-`obtain ⟨u, hu⟩ := h ![0, 1]`
-
-to get the inputs `u`, and the equation `hu` which they satisfy. (Type `⟨` and `⟩` as `\\<` and
-`\\>`.) Then look at the coordinate of the second tank.
+So suppose the system were controllable. Then there would be inputs which fill only the second tank, that
+is, which reach the state `![0, 1]`. Unpack them with `obtain`, and look at the coordinate of the second
+tank.
 "
 
 open LinearSystems Matrix
@@ -46,5 +42,4 @@ Testing thousands of input sequences would only have shown that *those* fail. Yo
 all of them do.
 "
 
-NewTactic obtain
 TheoremTab "Vectors"

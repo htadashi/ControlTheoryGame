@@ -1,6 +1,6 @@
-import Game.Levels.Controllability.L01_Cart
-import Game.Levels.Controllability.L02_Push
-import Game.Levels.Controllability.L03_TwoPushes
+import Game.Levels.Controllability.L01_Push
+import Game.Levels.Controllability.L02_TwoPushes
+import Game.Levels.Controllability.L03_Definition
 import Game.Levels.Controllability.L04_CartControllable
 import Game.Levels.Controllability.L05_OneCoordinate
 import Game.Levels.Controllability.L06_LonelyTank

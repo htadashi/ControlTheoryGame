@@ -41,7 +41,7 @@ msgstr ""
 
 #. §0: `IsControllable A B ↔ (controllabilityMatrix A B).rank = n`
 #. §1: `n`
-#: Game/Doc/Theorems.lean:16
+#: Game/Doc/Theorems.lean:19
 msgid "**Kalman's rank test.** §0, where §1 is\n"
 "the number of states.\n"
 "\n"
@@ -97,35 +97,37 @@ msgid "A cart has two states, position and velocity, but only one input: a push.
 "[ControlLib](https://github.com/AnandGokhale/ControlLib), a library of formalized control theory."
 msgstr ""
 
-#. §0: $p$
-#. §1: $v$
-#. §2: $p + v$
-#. §3: $$
-#. \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix} \\begin{bmatrix} p \\\\ v \\end{bmatrix}
-#. = \\begin{bmatrix} p + v \\\\ v \\end{bmatrix}.
+#. §0: $x_k = (p_k, v_k)$
+#. §1: $u_k$
+#. §2: $$
+#. x_{k+1} = \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix} x_k
+#. + \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} u_k.
 #. $$
-#. §4: `!![1, 1; 0, 1]`
+#. §3: `!![1, 1; 0, 1]`
+#. §4: `!![0; 1]`
 #. §5: `![p, v]`
 #. §6: `*ᵥ`
-#. §7: `ext i`
-#. §8: `i`
-#. §9: `fin_cases i`
-#. §10: `i = 0`
-#. §11: `i = 1`
-#. §12: `simp`
-#: Game/Levels/Controllability/L01_Cart.lean:7
-msgid "A cart rolls without friction, with position §0 and velocity §1. After one time unit, the position\n"
-"is §2, and the velocity is unchanged:\n"
+#. §7: `![u]`
+#. §8: `ext i`
+#. §9: `i`
+#. §10: `fin_cases i`
+#. §11: `i = 0`
+#. §12: `i = 1`
+#. §13: `simp`
+#: Game/Levels/Controllability/L01_Push.lean:7
+msgid "A cart rolls without friction. Its state is §0, the position and the velocity. In one\n"
+"time step, the velocity is added to the position, and a push §1 is added to the velocity:\n"
 "\n"
-"§3\n"
+"§2\n"
 "\n"
-"In Lean, the matrix is §4, the vector is §5, and their product is written §6.\n"
+"In Lean, these matrices are §3 and §4. A vector is written §5, and the\n"
+"product of a matrix with a vector §6. The input is a vector, too, with a single entry: §7.\n"
 "\n"
-"Two vectors are equal if their entries are. So:\n"
+"Check that one step does what we just described. Two vectors are equal if their entries are. So:\n"
 "\n"
-"1. §7 asks you to compare the entries number §8;\n"
-"2. §9 splits this into the cases §10 and §11 (Lean counts from 0);\n"
-"3. §12 computes the matrix product, once for each case."
+"1. §8 asks you to compare the entries number §9;\n"
+"2. §10 splits this into the cases §11 and §12 (Lean counts from 0);\n"
+"3. §13 computes the matrix products, once for each case."
 msgstr ""
 
 #: Game/Levels/Feedback/L06_PolePlacement.lean:28
@@ -160,11 +162,65 @@ msgstr ""
 msgid "A rank without elimination"
 msgstr ""
 
-#: Game/Levels/Controllability/L01_Cart.lean:5
-msgid "A rolling cart"
+#. §0: $n$
+#. §1: $n$
+#. §2: $x_{k+1} = A x_k + B u_k$
+#. §3: $x_0 = 0$
+#. §4: $$x_n = B\\, u_{n-1} + A B\\, u_{n-2} + \\cdots + A^{n-1} B\\, u_0.$$
+#. §5: `IsControllable A B`
+#. §6: `∀ x, ∃ u, x = ∑ k, (A ^ k * B) *ᵥ u k`
+#. §7: `z`
+#. §8: `h`
+#. §9: `h z`
+#. §10: `z`
+#. §11: `obtain ⟨u₀, u₁, hu⟩ := h z`
+#. §12: `u₀`
+#. §13: `u₁`
+#. §14: `hu`
+#. §15: `⟨`
+#. §16: `⟩`
+#. §17: `₀`
+#. §18: `₁`
+#. §19: `\\<`
+#. §20: `\\>`
+#. §21: `\\0`
+#. §22: `\\1`
+#. §23: `simp`
+#. §24: `∑ k`
+#. §25: `k = 0`
+#. §26: `k = 1`
+#. §27: `Fin.sum_univ_two`
+#. §28: `rw`
+#. §29: `simp`
+#. §30: `simp [Fin.sum_univ_two]`
+#: Game/Levels/Controllability/L03_Definition.lean:8
+msgid "A system is called **controllable** if its inputs can take it from the origin to every state. For §0\n"
+"states, we allow §1 steps. Unrolling the recurrence §2 from §3 gives\n"
+"\n"
+"§4\n"
+"\n"
+"ControlLib takes this sum as its definition. There, §5 means\n"
+"\n"
+"§6.\n"
+"\n"
+"No recurrence is in sight! Does this really say what we want? Let us check it for two states: if two\n"
+"steps of the recurrence can reach every §7, then the system is controllable in the sense of ControlLib.\n"
+"\n"
+"You need two new tools.\n"
+"\n"
+"* **Using an existence statement.** The hypothesis §8 says that inputs exist for *every* target, so\n"
+"  §9 says that they exist for §10. To get hold of them, unpack this fact with\n"
+"\n"
+"  §11\n"
+"\n"
+"  which gives you §12, §13, and the equation §14 which they satisfy. Type §15, §16, §17 and §18 as\n"
+"  §19, §20, §21 and §22.\n"
+"* **Giving facts to §23.** The definition contains a sum §24. For two steps, it is the term for\n"
+"  §25 plus the term for §26. This is a theorem in Lean's library, called §27. Put\n"
+"  it in brackets, as you did with §28, and §29 will use it: §30."
 msgstr ""
 
-#: Game/Levels/Controllability/L06_LonelyTank.lean:30
+#: Game/Levels/Controllability/L06_LonelyTank.lean:26
 msgid "A tank which is connected to nothing cannot be controlled."
 msgstr ""
 
@@ -181,6 +237,14 @@ msgid "An equivalence can be used in both directions. Usually one computes a ran
 "§0\n"
 "\n"
 "Type §1 as §2."
+msgstr ""
+
+#. §0: `B`
+#. §1: `A * B`
+#. §2: `«{hu}»`
+#: Game/Levels/Controllability/L03_Definition.lean:59
+msgid "Are you sure about the order? In the sum, the first input is multiplied by §0, and the second\n"
+"one by §1. Compare this with §2. You can go back with *Retry*."
 msgstr ""
 
 #. §0: `0`
@@ -204,8 +268,13 @@ msgstr ""
 msgid "Boss: the replacement motor"
 msgstr ""
 
-#: Game/Levels/Controllability/L03_TwoPushes.lean:27
-msgid "Check the two entries as in the previous level."
+#. §0: `add_comm`
+#. §1: `a + b = b + a`
+#. §2: `simp`
+#. §3: `Fin.sum_univ_two`
+#: Game/Levels/Controllability/L03_Definition.lean:64
+msgid "Both sides now contain the same two terms, but in opposite order. The theorem §0 says that\n"
+"§1. Give it to §2, together with §3."
 msgstr ""
 
 #. §0: `simp at «{h1}»`
@@ -218,12 +287,12 @@ msgid "Closing the Loop"
 msgstr ""
 
 #. §0: `ext i`
-#: Game/Levels/Controllability/L04_CartControllable.lean:49
-msgid "Compare the entries, starting with §0."
+#: Game/Levels/Controllability/L02_TwoPushes.lean:41
+msgid "Compare the entries: §0."
 msgstr ""
 
 #. §0: `ext i`
-#: Game/Levels/Controllability/L01_Cart.lean:29
+#: Game/Levels/Controllability/L01_Push.lean:31
 msgid "Compare the vectors entry by entry: §0."
 msgstr ""
 
@@ -240,7 +309,7 @@ msgstr ""
 
 #. §0: `«{h1}»`
 #. §1: `simp [Fin.sum_univ_two] at «{h1}»`
-#: Game/Levels/Controllability/L06_LonelyTank.lean:39
+#: Game/Levels/Controllability/L06_LonelyTank.lean:35
 msgid "Compute what §0 says, with §1."
 msgstr ""
 
@@ -333,10 +402,22 @@ msgstr ""
 msgid "First take an arbitrary time: §0."
 msgstr ""
 
+#: Game/Levels/Controllability/L03_Definition.lean:6
+msgid "From pushes to a definition"
+msgstr ""
+
 #. §0: `x «{k}»`
 #. §1: `«{ih}»`
 #: Game/Levels/Feedback/L08_FreeResponse.lean:33
 msgid "Here is §0, and §1 tells you what it is."
+msgstr ""
+
+#. §0: `«{z}»`
+#. §1: `«{h}» «{z}»`
+#. §2: `obtain ⟨u₀, u₁, hu⟩ := «{h}» «{z}»`
+#: Game/Levels/Controllability/L03_Definition.lean:50
+msgid "How can the recurrence reach §0? Unpack §1 with\n"
+"§2."
 msgstr ""
 
 #. §0: `«{x}»`
@@ -345,6 +426,10 @@ msgstr ""
 #: Game/Levels/Controllability/L09_Actuator.lean:32
 msgid "How did the old motor reach §0? The fact §1 says that suitable inputs exist. Unpack\n"
 "them with §2, as you did for the lonely tank."
+msgstr ""
+
+#: Game/Levels/Controllability/L03_Definition.lean:43
+msgid "If a system with two states can reach every state in two steps, then it is controllable."
 msgstr ""
 
 #. §0: $n$
@@ -399,17 +484,26 @@ msgstr ""
 msgid "If the vectors §0 and §1 are equal, as §2 says, then §3."
 msgstr ""
 
+#. §0: $x_{k+1} = A x_k + B u_k$
+#: Game/Levels/Controllability/L03_Definition.lean:35
+msgid "If two steps of §0 can take a system with two states from the origin to every\n"
+"state, then it is controllable."
+msgstr ""
+
 #. §0: `h : ∃ u, P u`
 #. §1: `obtain ⟨u, hu⟩ := h`
 #. §2: `u`
 #. §3: `hu : P u`
-#. §4: `⟨`
-#. §5: `⟩`
-#. §6: `\\<`
-#. §7: `\\>`
+#. §4: `h : ∃ u v, P u v`
+#. §5: `obtain ⟨u, v, hu⟩ := h`
+#. §6: `⟨`
+#. §7: `⟩`
+#. §8: `\\<`
+#. §9: `\\>`
 #: Game/Doc/Tactics.lean:69
 msgid "If §0, then §1 gives you such a §2, together with §3.\n"
-"Type §4 and §5 as §6 and §7."
+"For §4, use §5.\n"
+"Type §6 and §7 as §8 and §9."
 msgstr ""
 
 #. §0: `h : A = B`
@@ -448,6 +542,13 @@ msgstr ""
 msgid "If §0, then §1 splits the goal in two: one for §2, one for §3."
 msgstr ""
 
+#. §0: `B`
+#. §1: `use ![«{u₁}», «{u₀}»]`
+#: Game/Levels/Controllability/L03_Definition.lean:55
+msgid "In the recurrence, the *last* input is multiplied by §0 alone. So type\n"
+"§1."
+msgstr ""
+
 #. §0: `intro x u hx hu k`
 #: Game/Levels/Feedback/L09_Stabilization.lean:31
 msgid "Introduce the trajectory, the input, the model, the control law and the time:\n"
@@ -467,14 +568,8 @@ msgstr ""
 msgid "Let Lean check your design with §0."
 msgstr ""
 
-#. §0: $p + v$
-#: Game/Levels/Controllability/L02_Push.lean:32
-msgid "Look at the first entry, §0: it does not contain the push. In one step, you cannot choose the\n"
-"position. Will two steps be enough?"
-msgstr ""
-
 #. §0: `1`
-#: Game/Levels/Controllability/L06_LonelyTank.lean:36
+#: Game/Levels/Controllability/L06_LonelyTank.lean:32
 msgid "Look at the second tank, the coordinate §0. You did this in the previous level."
 msgstr ""
 
@@ -532,31 +627,19 @@ msgid "Now a model of the room. If §0 is the deviation from the setpoint and §
 "For this there is §8, short for *reflexivity*."
 msgstr ""
 
+#. §0: `use ![…, …]`
+#. §1: `k = 0`
+#. §2: `A ^ 0 * B`
+#. §3: `«{u₀}»`
+#. §4: `«{u₁}»`
+#: Game/Levels/Controllability/L03_Definition.lean:53
+msgid "Now supply the inputs of the sum, as §0. The first one belongs to §1, where it\n"
+"is multiplied by §2. Which of §3 and §4 is that?"
+msgstr ""
+
 #. §0: `induction' «{k}» with k ih`
 #: Game/Levels/Feedback/L08_FreeResponse.lean:27
 msgid "Now use §0."
-msgstr ""
-
-#. §0: `u`
-#. §1: $$
-#. x_{k+1} = \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix} x_k
-#. + \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} u_k.
-#. $$
-#. §2: `!![0; 1]`
-#. §3: `![u]`
-#. §4: `simp`
-#. §5: `fin_cases i <;> simp`
-#. §6: `<;>`
-#: Game/Levels/Controllability/L02_Push.lean:7
-msgid "Now you may push the cart. A push §0 is added to the velocity, but does not change the position right\n"
-"away:\n"
-"\n"
-"§1\n"
-"\n"
-"In Lean, the input matrix is §2, and the input is a vector with one entry, §3.\n"
-"\n"
-"Last time you typed §4 once per entry. You can write §5 instead: the symbol\n"
-"§6 runs the second tactic on *every* goal that the first one creates."
 msgstr ""
 
 #. §0: `«{h1}»`
@@ -585,9 +668,12 @@ msgstr ""
 msgid "On target"
 msgstr ""
 
-#: Game/Levels/Controllability/L03_TwoPushes.lean:31
+#. §0: `cart_two_pushes`
+#: Game/Levels/Controllability/L02_TwoPushes.lean:46
 msgid "One input, two states, two steps. The first push fixes the position, and the second corrects the\n"
-"velocity."
+"velocity.\n"
+"\n"
+"This result is now in your inventory as §0. You will need it again soon."
 msgstr ""
 
 #. §0: `rw [«{hx}» 0]`
@@ -596,12 +682,8 @@ msgid "One more step back: §0."
 msgstr ""
 
 #. §0: `u`
-#: Game/Levels/Controllability/L02_Push.lean:24
-msgid "One step of the cart with a push §0."
-msgstr ""
-
-#: Game/Levels/Controllability/L01_Cart.lean:27
-msgid "One step of the rolling cart."
+#: Game/Levels/Controllability/L01_Push.lean:28
+msgid "One step of the cart, with a push §0."
 msgstr ""
 
 #. §0: `ring`
@@ -634,7 +716,7 @@ msgstr ""
 msgid "Prove that your controller works."
 msgstr ""
 
-#: Game/Levels/Controllability/L02_Push.lean:5
+#: Game/Levels/Controllability/L01_Push.lean:5
 msgid "Pushing the cart"
 msgstr ""
 
@@ -694,12 +776,6 @@ msgid "So far we looked at a single step. A whole **trajectory** is a function �
 "§16 by an expression with §17, and then replace §18."
 msgstr ""
 
-#. §0: $u_0 = p$
-#. §1: $u_0 + u_1 = v$
-#: Game/Levels/Controllability/L03_TwoPushes.lean:24
-msgid "Solve §0 and §1."
-msgstr ""
-
 #. §0: $x_k = (1/2)^k x_0$
 #: Game/Levels/Feedback/L09_Stabilization.lean:25
 msgid "Some feedback gain makes every closed-loop trajectory satisfy §0."
@@ -712,20 +788,8 @@ msgstr ""
 msgid "Some gain §0 moves the pole from §1 to §2."
 msgstr ""
 
-#. §0: `simp`
-#. §1: `Fin.sum_univ_two`
-#: Game/Levels/Controllability/L04_CartControllable.lean:51
-msgid "Split into the two entries and simplify, as before. This time, §0 also needs the theorem\n"
-"§1 to expand the sum."
-msgstr ""
-
 #: Game/Levels/Feedback/L09_Stabilization.lean:29
 msgid "Start with your design. You already found this gain in the pole placement level."
-msgstr ""
-
-#. §0: `ext i`
-#: Game/Levels/Controllability/L02_Push.lean:27
-msgid "Start with §0, as before."
 msgstr ""
 
 #. §0: `intro x hx`
@@ -735,6 +799,11 @@ msgstr ""
 
 #: Game/Levels/Feedback/L04_ClosedLoop.lean:21
 msgid "Substitute the control law first."
+msgstr ""
+
+#. §0: `rw [«{hu}»]`
+#: Game/Levels/Controllability/L03_Definition.lean:62
+msgid "Substitute the formula for the target: §0."
 msgstr ""
 
 #. §0: `rw [«{hu}»]`
@@ -752,20 +821,13 @@ msgstr ""
 msgid "Substituting the control law §0 into the model."
 msgstr ""
 
-#. §0: `«{x}» 0`
-#. §1: `«{x}» 1`
-#: Game/Levels/Controllability/L04_CartControllable.lean:45
-msgid "Supply the pushes from the previous level, the last one first. The position is §0 and the\n"
-"velocity is §1."
-msgstr ""
-
 #. §0: `intro h`
-#: Game/Levels/Controllability/L06_LonelyTank.lean:32
+#: Game/Levels/Controllability/L06_LonelyTank.lean:28
 msgid "Suppose the system were controllable: §0."
 msgstr ""
 
-#. §0: `intro x`
-#: Game/Levels/Controllability/L04_CartControllable.lean:43
+#. §0: `intro z`
+#: Game/Levels/Controllability/L02_TwoPushes.lean:36
 #: Game/Levels/Controllability/L09_Actuator.lean:30
 msgid "Take an arbitrary target state: §0."
 msgstr ""
@@ -777,37 +839,53 @@ msgid "That was your first proof. It works like a requirement check: the goal is
 "Your tools are listed in the inventory. Click on one to see what it does."
 msgstr ""
 
-#. §0: `u₀`
-#. §1: `![0, u₀]`
-#. §2: `u₁`
-#. §3: `p`
-#. §4: `v`
-#. §5: $u_0$
-#. §6: $u_0 + u_1$
-#. §7: `use …, …`
-#: Game/Levels/Controllability/L03_TwoPushes.lean:7
-msgid "The cart is at rest at the origin. A first push §0 brings it to the state §1: it moves, but\n"
-"is still at the origin. Then comes a second push §2.\n"
-"\n"
-"Show that two pushes suffice to reach **any** position §3 with **any** velocity §4.\n"
-"\n"
-"Find the pushes on paper first. After the second step, the position is §5 and the velocity\n"
-"is §6.\n"
-"\n"
-"Supply both values at once, separated by a comma: §7."
-msgstr ""
-
 #: Game/Levels/Controllability/L04_CartControllable.lean:6
 msgid "The cart is controllable"
 msgstr ""
 
-#: Game/Levels/Controllability/L04_CartControllable.lean:40
+#: Game/Levels/Controllability/L04_CartControllable.lean:20
 msgid "The cart is controllable."
+msgstr ""
+
+#. §0: $x_0 = 0$
+#. §1: $$x_1 = A\\, x_0 + B\\, u_0, \\qquad x_2 = A\\, x_1 + B\\, u_1.$$
+#. §2: `z`
+#. §3: `∀ z, ∃ u₀ u₁, z = A *ᵥ (A *ᵥ 0 + B *ᵥ u₀) + B *ᵥ u₁`
+#. §4: `A`
+#. §5: `B`
+#. §6: $u_0$
+#. §7: $u_0 + u_1$
+#. §8: `z`
+#. §9: `z 0`
+#. §10: `z 1`
+#. §11: `use ![…], ![…]`
+#. §12: `simp`
+#. §13: `fin_cases i <;> simp`
+#. §14: `<;>`
+#: Game/Levels/Controllability/L02_TwoPushes.lean:7
+msgid "The cart starts at rest at the origin, §0. You may push it twice:\n"
+"\n"
+"§1\n"
+"\n"
+"Can you reach **every** state §2 in this way? Substitute the first equation into the second, and you\n"
+"get the goal:\n"
+"\n"
+"§3\n"
+"\n"
+"where §4 and §5 are the matrices of the cart.\n"
+"\n"
+"Find the pushes on paper first. After two steps, the position is §6 and the velocity is\n"
+"§7. The target §8 has the entries §9 (position) and §10 (velocity).\n"
+"\n"
+"Supply both inputs at once, separated by a comma: §11.\n"
+"\n"
+"**A shortcut.** Last time you typed §12 once per entry. You can write §13 instead:\n"
+"the symbol §14 runs the second tactic on *every* goal that the first one creates."
 msgstr ""
 
 #. §0: $p_{k+1} = p_k + v_k$
 #. §1: $v_{k+1} = v_k + u_k$
-#: Game/Doc/Theorems.lean:25
+#: Game/Doc/Theorems.lean:28
 msgid "The cart §0, §1 is controllable."
 msgstr ""
 
@@ -829,6 +907,32 @@ msgstr ""
 msgid "The controllability matrix §0.\n"
 "\n"
 "From ControlLib."
+msgstr ""
+
+#. §0: `u 0`
+#. §1: $B$
+#. §2: $u_1$
+#. §3: `u 1`
+#. §4: $u_0$
+#. §5: $n$
+#. §6: $n$
+#. §7: `u k`
+#. §8: $u_{n-1-k}$
+#: Game/Levels/Controllability/L03_Definition.lean:69
+msgid "The definition does say what we want. You also found out how to read it: ControlLib numbers the\n"
+"inputs **backwards**. Its §0 is multiplied by §1 alone, so it is the *last* input, §2, and its\n"
+"§3 is the *first* one, §4.\n"
+"\n"
+"The same is true for §5 states and §6 steps, where §7 is the input §8. The converse holds\n"
+"as well: a controllable system can reach every state through the recurrence."
+msgstr ""
+
+#. §0: `IsControllable`
+#. §1: `∀`
+#. §2: `intro z`
+#: Game/Levels/Controllability/L03_Definition.lean:47
+msgid "The definition of §0 starts with §1. You do not see it in the goal, but\n"
+"§2 works anyway."
 msgstr ""
 
 #. §0: `«{c}»`
@@ -900,6 +1004,13 @@ msgstr ""
 msgid "The origin is an equilibrium of §0."
 msgstr ""
 
+#. §0: $u_0 = z_0$
+#. §1: $u_0 + u_1 = z_1$
+#. §2: `use`
+#: Game/Levels/Controllability/L02_TwoPushes.lean:38
+msgid "The pushes must satisfy §0 and §1. Supply them with §2."
+msgstr ""
+
 #: Game/Doc/Definitions.lean:31
 msgid "The rank of a matrix: the dimension of the space spanned by its columns."
 msgstr ""
@@ -914,7 +1025,7 @@ msgstr ""
 msgid "The same model gives the same prediction."
 msgstr ""
 
-#: Game/Levels/Controllability/L01_Cart.lean:35
+#: Game/Levels/Controllability/L01_Push.lean:37
 msgid "The second entry works the same way."
 msgstr ""
 
@@ -948,12 +1059,12 @@ msgid "The velocity is the entry number §0. Use §1."
 msgstr ""
 
 #. §0: `obtain ⟨u, hu⟩ := «{h}» ![0, 1]`
-#: Game/Levels/Controllability/L06_LonelyTank.lean:34
+#: Game/Levels/Controllability/L06_LonelyTank.lean:30
 msgid "Then some inputs would fill only the second tank: §0."
 msgstr ""
 
 #. §0: `fin_cases «{i}»`
-#: Game/Levels/Controllability/L01_Cart.lean:31
+#: Game/Levels/Controllability/L01_Push.lean:33
 msgid "There are only two entries: §0."
 msgstr ""
 
@@ -971,17 +1082,21 @@ msgstr ""
 msgid "This is precisely §0."
 msgstr ""
 
-#. §0: `cart_controllable`
-#: Game/Levels/Controllability/L04_CartControllable.lean:56
-msgid "This is the textbook definition, not a simplified version for this game, and you proved it by\n"
-"constructing the inputs explicitly.\n"
-"\n"
-"The result is now in your inventory as §0. You will need it again soon."
+#. §0: `simp`
+#: Game/Levels/Controllability/L01_Push.lean:35
+msgid "This looks messy, but it is just the first entry of both sides. Use §0."
 msgstr ""
 
-#. §0: `simp`
-#: Game/Levels/Controllability/L01_Cart.lean:33
-msgid "This looks messy, but it is just the first entry of the product. Use §0."
+#. §0: `cart_two_pushes`
+#. §1: `isControllable_of_two_steps`
+#: Game/Levels/Controllability/L04_CartControllable.lean:8
+msgid "Time to collect the reward. You have proved two theorems:\n"
+"\n"
+"* §0: two pushes take the cart from the origin to any state;\n"
+"* §1: if two steps can reach every state, then the system is controllable.\n"
+"\n"
+"The second one is an *if … then* statement. You use it like a function: write a proof of the *if* part\n"
+"after its name, and you get a proof of the *then* part."
 msgstr ""
 
 #. §0: $$x_{k+1} = 2\\, x_k + u_k$$
@@ -1014,7 +1129,7 @@ msgid "To prove that two vectors are equal, §0 asks you to prove that their §1
 msgstr ""
 
 #. §0: `fin_cases «{i}» <;> simp`
-#: Game/Levels/Controllability/L02_Push.lean:29
+#: Game/Levels/Controllability/L02_TwoPushes.lean:43
 msgid "Try §0."
 msgstr ""
 
@@ -1035,14 +1150,8 @@ msgstr ""
 #. §2: `¬ P`
 #. §3: `P`
 #. §4: `intro h`
-#. §5: `h ![0, 1]`
-#. §6: `obtain ⟨u, hu⟩ := h ![0, 1]`
-#. §7: `u`
-#. §8: `hu`
-#. §9: `⟨`
-#. §10: `⟩`
-#. §11: `\\<`
-#. §12: `\\>`
+#. §5: `![0, 1]`
+#. §6: `obtain`
 #: Game/Levels/Controllability/L06_LonelyTank.lean:8
 msgid "Two leaking tanks stand side by side. A pump feeds the first one, and no pipe leads to the second:\n"
 "\n"
@@ -1051,21 +1160,18 @@ msgid "Two leaking tanks stand side by side. A pump feeds the first one, and no 
 "No pumping strategy can fill the second tank, so this system is not controllable. The symbol §1 means\n"
 "*not*. To prove §2, assume §3 with §4, and derive a contradiction.\n"
 "\n"
-"So suppose the system were controllable. Then §5 would provide inputs which fill only the\n"
-"second tank. Unpack them with\n"
-"\n"
-"§6\n"
-"\n"
-"to get the inputs §7, and the equation §8 which they satisfy. (Type §9 and §10 as §11 and\n"
-"§12.) Then look at the coordinate of the second tank."
+"So suppose the system were controllable. Then there would be inputs which fill only the second tank, that\n"
+"is, which reach the state §5. Unpack them with §6, and look at the coordinate of the second\n"
+"tank."
 msgstr ""
 
-#: Game/Levels/Controllability/L03_TwoPushes.lean:5
+#: Game/Levels/Controllability/L02_TwoPushes.lean:5
 msgid "Two pushes"
 msgstr ""
 
-#: Game/Levels/Controllability/L03_TwoPushes.lean:21
-msgid "Two pushes take the cart from rest to any state."
+#: Game/Levels/Controllability/L02_TwoPushes.lean:28
+#: Game/Levels/Controllability/L02_TwoPushes.lean:33
+msgid "Two pushes take the cart from the origin to any state."
 msgstr ""
 
 #. §0: $x_2 = a^2 x_0$
@@ -1109,8 +1215,9 @@ msgstr ""
 #. §0: `exact «{h}»`
 #: Game/Levels/Feedback/L01_Setpoint.lean:20
 #: Game/Levels/Feedback/L02_Prediction.lean:24
-#: Game/Levels/Controllability/L03_TwoPushes.lean:25
-#: Game/Levels/Controllability/L04_CartControllable.lean:47
+#: Game/Levels/Controllability/L02_TwoPushes.lean:39
+#: Game/Levels/Controllability/L03_Definition.lean:66
+#: Game/Levels/Controllability/L04_CartControllable.lean:24
 msgid "Type §0."
 msgstr ""
 
@@ -1133,10 +1240,14 @@ msgstr ""
 msgid "Use §0 when a hypothesis is the goal, and §1 when both sides of the goal are the same."
 msgstr ""
 
+#. §0: `exact`
+#: Game/Levels/Controllability/L04_CartControllable.lean:23
+msgid "Use §0, followed by the second theorem, followed by the first one."
+msgstr ""
+
 #. §0: `induction' «{k}» with k ih`
 #: Game/Levels/Feedback/L09_Stabilization.lean:34
-#: Game/Levels/Controllability/L04_CartControllable.lean:53
-#: Game/Levels/Controllability/L06_LonelyTank.lean:37
+#: Game/Levels/Controllability/L06_LonelyTank.lean:33
 #: Game/Levels/Controllability/L09_Actuator.lean:34
 msgid "Use §0."
 msgstr ""
@@ -1154,70 +1265,6 @@ msgstr ""
 #: Game/Levels/Controllability/L07_RankTest.lean:31
 msgid "Use §0. You can click on the theorem in\n"
 "the inventory instead of typing its name."
-msgstr ""
-
-#. §0: $x_0 = 0$
-#. §1: $n$
-#. §2: $x_{k+1} = A x_k + B u_k$
-#. §3: $$x_n = \\sum_{k=0}^{n-1} A^k B\\, u_{n-1-k}.$$
-#. §4: $(A, B)$
-#. §5: `IsControllable A B`
-#. §6: `∀ x, ∃ u, x = ∑ k, (A ^ k * B) *ᵥ u k`
-#. §7: `u k`
-#. §8: $u_{n-1-k}$
-#. §9: `u 0`
-#. §10: $u_1$
-#. §11: `u 1`
-#. §12: $u_0$
-#. §13: `∀ x`
-#. §14: `intro x`
-#. §15: `∀`
-#. §16: `x`
-#. §17: `x 0`
-#. §18: `x 1`
-#. §19: `![![last push], ![first push]]`
-#. §20: $u_1$
-#. §21: $u_0$
-#. §22: `simp`
-#. §23: `∑ k`
-#. §24: `k = 0`
-#. §25: `k = 1`
-#. §26: `Fin.sum_univ_two`
-#. §27: `∑ k : Fin 2, f k = f 0 + f 1`
-#. §28: `Fin 2`
-#. §29: `0`
-#. §30: `1`
-#. §31: `simp`
-#. §32: `rw`
-#. §33: `simp [Fin.sum_univ_two]`
-#: Game/Levels/Controllability/L04_CartControllable.lean:8
-msgid "What you just did has a name. Starting from §0, §1 steps of §2 lead to\n"
-"\n"
-"§3\n"
-"\n"
-"The pair §4 is **controllable** if every state can be reached in this way. In ControlLib,\n"
-"§5 means\n"
-"\n"
-"§6.\n"
-"\n"
-"**Careful:** ControlLib numbers the inputs *backwards*, to make this sum simpler. Its §7 is our\n"
-"§8. For the cart, §9 is the last push §10, and §11 is the first push §12.\n"
-"\n"
-"The definition starts with §13, so you can use §14, even though you do not see the §15 in the goal.\n"
-"\n"
-"For the cart, the target §16 has the entries §17 (position) and §18 (velocity). The input\n"
-"sequence has two vectors with one entry each: §19, that is, §20 and then §21.\n"
-"\n"
-"**A new fact for §22.** The definition contains a sum §23, which you have not met in Lean yet. For\n"
-"two steps, it is just the term for §24 plus the term for §25. This is a theorem in Lean's\n"
-"library, called §26:\n"
-"\n"
-"§27\n"
-"\n"
-"Here §28 is the set of indices §29 and §30. You find the theorem in your inventory, under\n"
-"*Theorems*.\n"
-"\n"
-"To give §31 an extra fact, put it in brackets, as you did with §32: §33."
 msgstr ""
 
 #. §0: `K`
@@ -1243,18 +1290,31 @@ msgstr ""
 msgid "You proved this before: §0."
 msgstr ""
 
+#. §0: `cart_controllable`
+#: Game/Levels/Controllability/L04_CartControllable.lean:27
+msgid "You reached the target twice: first with actual pushes, and now with the definition that researchers use.\n"
+"\n"
+"This is how larger results are built, on paper and in Lean: prove the pieces once, and then combine\n"
+"them. The new theorem is in your inventory as §0."
+msgstr ""
+
 #. §0: `ext i`
 #. §1: `fin_cases i`
 #. §2: `simp`
-#: Game/Levels/Controllability/L01_Cart.lean:38
-msgid "You will often use §0, §1 and §2 together, to check an equation between\n"
-"concrete vectors."
+#. §3: $p + v$
+#: Game/Levels/Controllability/L01_Push.lean:40
+msgid "You will often use §0, §1 and §2 together, to check an equation between concrete\n"
+"vectors.\n"
+"\n"
+"Look at the first entry, §3: it does not contain the push. In one step, you cannot choose the\n"
+"position. Will two steps be enough?"
 msgstr ""
 
 #. §0: `∑ k : Fin 2, f k = f 0 + f 1`
 #: Game/Doc/Theorems.lean:7
 #: Game/Doc/Theorems.lean:10
 #: Game/Doc/Theorems.lean:13
+#: Game/Doc/Theorems.lean:16
 msgid "§0"
 msgstr ""
 
@@ -1348,7 +1408,7 @@ msgstr ""
 #. §0: `simp`
 #. §1: `h1`
 #. §2: `1 = 0`
-#: Game/Levels/Controllability/L06_LonelyTank.lean:42
+#: Game/Levels/Controllability/L06_LonelyTank.lean:38
 msgid "§0 reduced §1 to §2. That is impossible, so the system cannot be controllable.\n"
 "\n"
 "Testing thousands of input sequences would only have shown that *those* fail. You proved that\n"

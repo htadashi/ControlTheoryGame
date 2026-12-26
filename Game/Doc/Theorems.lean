@@ -7,6 +7,9 @@ TheoremDoc congrFun as "congrFun" in "Vectors"
 /-- `∑ k : Fin 2, f k = f 0 + f 1` -/
 TheoremDoc Fin.sum_univ_two as "Fin.sum_univ_two" in "Vectors"
 
+/-- `a + b = b + a` -/
+TheoremDoc add_comm as "add_comm" in "Vectors"
+
 /-- `M *ᵥ (c • x) = c • (M *ᵥ x)` -/
 TheoremDoc Matrix.mulVec_smul as "mulVec_smul" in "Vectors"
 
