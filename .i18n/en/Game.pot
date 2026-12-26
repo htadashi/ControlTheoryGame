@@ -1169,7 +1169,7 @@ msgstr ""
 #. §10: $u_1$
 #. §11: `u 1`
 #. §12: $u_0$
-#. §13: `∀`
+#. §13: `∀ x`
 #. §14: `intro x`
 #. §15: `∀`
 #. §16: `x`
@@ -1203,7 +1203,7 @@ msgid "What you just did has a name. Starting from §0, §1 steps of §2 lead to
 "**Careful:** ControlLib numbers the inputs *backwards*, to make this sum simpler. Its §7 is our\n"
 "§8. For the cart, §9 is the last push §10, and §11 is the first push §12.\n"
 "\n"
-"It starts with §13, so you can use §14, even though the §15 is hidden inside the definition.\n"
+"The definition starts with §13, so you can use §14, even though you do not see the §15 in the goal.\n"
 "\n"
 "For the cart, the target §16 has the entries §17 (position) and §18 (velocity). The input\n"
 "sequence has two vectors with one entry each: §19, that is, §20 and then §21.\n"

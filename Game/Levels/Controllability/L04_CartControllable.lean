@@ -18,7 +18,7 @@ The pair $(A, B)$ is **controllable** if every state can be reached in this way.
 **Careful:** ControlLib numbers the inputs *backwards*, to make this sum simpler. Its `u k` is our
 $u_{n-1-k}$. For the cart, `u 0` is the last push $u_1$, and `u 1` is the first push $u_0$.
 
-It starts with `∀`, so you can use `intro x`, even though the `∀` is hidden inside the definition.
+The definition starts with `∀ x`, so you can use `intro x`, even though you do not see the `∀` in the goal.
 
 For the cart, the target `x` has the entries `x 0` (position) and `x 1` (velocity). The input
 sequence has two vectors with one entry each: `![![last push], ![first push]]`, that is, $u_1$ and then $u_0$.
