@@ -22,7 +22,16 @@ It starts with `∀`, so you can use `intro x`, even though the `∀` is hidden 
 For the cart, the target `x` has the entries `x 0` (position) and `x 1` (velocity). The input
 sequence has two vectors with one entry each: `![![last push], ![first push]]`.
 
-At the end, tell `simp` how to expand a sum with two terms: `simp [Fin.sum_univ_two]`.
+**A new fact for `simp`.** The definition contains a sum `∑ k`, which you have not met in Lean yet. For
+two steps, it is just the term for `k = 0` plus the term for `k = 1`. This is a theorem in Lean's
+library, called `Fin.sum_univ_two`:
+
+`∑ k : Fin 2, f k = f 0 + f 1`
+
+Here `Fin 2` is the set of indices `0` and `1`. You find the theorem in your inventory, under
+*Theorems*.
+
+To give `simp` an extra fact, put it in brackets, as you did with `rw`: `simp [Fin.sum_univ_two]`.
 "
 
 open LinearSystems Matrix
@@ -38,6 +47,8 @@ Statement cart_controllable :
   use ![![x 1 - x 0], ![x 0]]
   Hint (hidden := true) "Compare the entries, starting with `ext i`."
   ext i
+  Hint "Split into the two entries and simplify, as before. This time, `simp` also needs the theorem
+  `Fin.sum_univ_two` to expand the sum."
   Hint (hidden := true) "Use `fin_cases {i} <;> simp [Fin.sum_univ_two]`."
   fin_cases i <;> simp [Fin.sum_univ_two]
 

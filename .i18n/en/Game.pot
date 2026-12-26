@@ -217,7 +217,7 @@ msgid "Closing the Loop"
 msgstr ""
 
 #. §0: `ext i`
-#: Game/Levels/Controllability/L04_CartControllable.lean:39
+#: Game/Levels/Controllability/L04_CartControllable.lean:48
 msgid "Compare the entries, starting with §0."
 msgstr ""
 
@@ -704,6 +704,13 @@ msgstr ""
 msgid "Some gain §0 moves the pole from §1 to §2."
 msgstr ""
 
+#. §0: `simp`
+#. §1: `Fin.sum_univ_two`
+#: Game/Levels/Controllability/L04_CartControllable.lean:50
+msgid "Split into the two entries and simplify, as before. This time, §0 also needs the theorem\n"
+"§1 to expand the sum."
+msgstr ""
+
 #: Game/Levels/Feedback/L09_Stabilization.lean:29
 msgid "Start with your design. You already found this gain in the pole placement level."
 msgstr ""
@@ -739,7 +746,7 @@ msgstr ""
 
 #. §0: `«{x}» 0`
 #. §1: `«{x}» 1`
-#: Game/Levels/Controllability/L04_CartControllable.lean:35
+#: Game/Levels/Controllability/L04_CartControllable.lean:44
 msgid "Supply the pushes from the previous level, the last one first. The position is §0 and the\n"
 "velocity is §1."
 msgstr ""
@@ -750,7 +757,7 @@ msgid "Suppose the system were controllable: §0."
 msgstr ""
 
 #. §0: `intro x`
-#: Game/Levels/Controllability/L04_CartControllable.lean:33
+#: Game/Levels/Controllability/L04_CartControllable.lean:42
 #: Game/Levels/Controllability/L09_Actuator.lean:30
 msgid "Take an arbitrary target state: §0."
 msgstr ""
@@ -786,7 +793,7 @@ msgstr ""
 msgid "The cart is controllable"
 msgstr ""
 
-#: Game/Levels/Controllability/L04_CartControllable.lean:30
+#: Game/Levels/Controllability/L04_CartControllable.lean:39
 msgid "The cart is controllable."
 msgstr ""
 
@@ -957,7 +964,7 @@ msgid "This is precisely §0."
 msgstr ""
 
 #. §0: `cart_controllable`
-#: Game/Levels/Controllability/L04_CartControllable.lean:44
+#: Game/Levels/Controllability/L04_CartControllable.lean:55
 msgid "This is the textbook definition, not a simplified version for this game, and you proved it by\n"
 "constructing the inputs explicitly.\n"
 "\n"
@@ -1092,7 +1099,7 @@ msgstr ""
 #: Game/Levels/Feedback/L01_Setpoint.lean:20
 #: Game/Levels/Feedback/L02_Prediction.lean:19
 #: Game/Levels/Controllability/L03_TwoPushes.lean:25
-#: Game/Levels/Controllability/L04_CartControllable.lean:37
+#: Game/Levels/Controllability/L04_CartControllable.lean:46
 msgid "Type §0."
 msgstr ""
 
@@ -1117,7 +1124,7 @@ msgstr ""
 
 #. §0: `induction' «{t}» with k ih`
 #: Game/Levels/Feedback/L09_Stabilization.lean:34
-#: Game/Levels/Controllability/L04_CartControllable.lean:41
+#: Game/Levels/Controllability/L04_CartControllable.lean:52
 #: Game/Levels/Controllability/L06_LonelyTank.lean:37
 #: Game/Levels/Controllability/L09_Actuator.lean:34
 msgid "Use §0."
@@ -1156,7 +1163,17 @@ msgstr ""
 #. §15: `x 1`
 #. §16: `![![last push], ![first push]]`
 #. §17: `simp`
-#. §18: `simp [Fin.sum_univ_two]`
+#. §18: `∑ k`
+#. §19: `k = 0`
+#. §20: `k = 1`
+#. §21: `Fin.sum_univ_two`
+#. §22: `∑ k : Fin 2, f k = f 0 + f 1`
+#. §23: `Fin 2`
+#. §24: `0`
+#. §25: `1`
+#. §26: `simp`
+#. §27: `rw`
+#. §28: `simp [Fin.sum_univ_two]`
 #: Game/Levels/Controllability/L04_CartControllable.lean:8
 msgid "What you just did has a name. Starting from the origin, §0 steps of §1 lead to\n"
 "\n"
@@ -1174,7 +1191,16 @@ msgid "What you just did has a name. Starting from the origin, §0 steps of §1 
 "For the cart, the target §13 has the entries §14 (position) and §15 (velocity). The input\n"
 "sequence has two vectors with one entry each: §16.\n"
 "\n"
-"At the end, tell §17 how to expand a sum with two terms: §18."
+"**A new fact for §17.** The definition contains a sum §18, which you have not met in Lean yet. For\n"
+"two steps, it is just the term for §19 plus the term for §20. This is a theorem in Lean's\n"
+"library, called §21:\n"
+"\n"
+"§22\n"
+"\n"
+"Here §23 is the set of indices §24 and §25. You find the theorem in your inventory, under\n"
+"*Theorems*.\n"
+"\n"
+"To give §26 an extra fact, put it in brackets, as you did with §27: §28."
 msgstr ""
 
 #. §0: `K`
