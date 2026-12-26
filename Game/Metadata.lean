@@ -9,6 +9,8 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 -- Tactics used by the levels
 import Mathlib.Tactic.Cases
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Have
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 

@@ -68,7 +68,11 @@ matrices.
 -/
 TacticDoc simp insert "simp [$,]"
 
-/-- `have h := proof` adds the fact shown by `proof` to your context, under the name `h`. -/
+/--
+`have h := proof` adds the fact shown by `proof` to your context, under the name `h`.
+
+`have h : P` states an intermediate result `P`. You prove it first, and then it is in your context as `h`.
+-/
 TacticDoc «have» insert "have $_ := $"
 
 /--
@@ -103,3 +107,9 @@ If the theorem `h` concludes what the goal says, then `apply h` replaces the goa
 which remain to be proved.
 -/
 TacticDoc apply
+
+/--
+`nlinarith` is like `linarith`, but it also multiplies your hypotheses with each other. You can give it further facts, as
+in `nlinarith [norm_nonneg x, sq_nonneg y]`.
+-/
+TacticDoc nlinarith

@@ -10,14 +10,14 @@ msgstr "Project-Id-Version: Game v4.36.0\n"
 "X-Poedit-Basepath: ../..\n"
 "X-Poedit-SearchPath-0: ."
 
-#: Game.lean:24
+#: Game.lean:25
 msgid "# Control Theory Game\n"
 "\n"
 "**Repository:** [htadashi/ControlTheoryGame](https://github.com/htadashi/ControlTheoryGame)\n"
 "\n"
 "## Credits\n"
 "\n"
-"* The definitions of controllability and stability, the rank test, and the theorems about stability come from\n"
+"* The definitions of controllability, stability and contraction, and the main theorems about them, come from\n"
 "  [ControlLib](https://github.com/AnandGokhale/ControlLib), by Anand Gokhale, George J. Pappas and\n"
 "  Francesco Bullo (Apache 2.0 license).\n"
 "* The way Lean is introduced along with the subject is inspired by the\n"
@@ -26,7 +26,7 @@ msgid "# Control Theory Game\n"
 "  [Mathlib](https://github.com/leanprover-community/mathlib4)."
 msgstr ""
 
-#: Game.lean:7
+#: Game.lean:8
 msgid "# Welcome to the Control Theory Game!\n"
 "\n"
 "Engineers trust controllers to fly aircraft and to run power plants. Simulations and tests show that a\n"
@@ -71,6 +71,19 @@ msgid "**The loop is closed, and it provably works.**\n"
 "We could place the pole because the input acted directly on the only state. What if there are more\n"
 "states than inputs? Can the input then still steer all of them? That is the question of\n"
 "**controllability**, and the subject of the next world."
+msgstr ""
+
+#. §0: `isHurwitz_springDamper`
+#. §1: `IsContractingOn`
+#: Game/Levels/Contraction/L08_AnyForce.lean:64
+msgid "**World complete!** Two masses with the same spring, the same damper and the same wind will move in the same way after a\n"
+"while, wherever they started. You showed this without knowing the wind.\n"
+"\n"
+"The proof joins two worlds: your theorem §0, and contraction theory from ControlLib.\n"
+"\n"
+"You have also seen how a theory grows from a definition. From §1 you derived that motions are unique and,\n"
+"if the rate is positive, that they approach the equilibrium and that there is only one. None of this is written in the\n"
+"definition, and it holds for *every* system that satisfies it, not only for one example."
 msgstr ""
 
 #. §0: $B$
@@ -164,6 +177,16 @@ msgid "A cart rolls without friction. Its state is §0, the position and the vel
 "3. §13 computes the matrix products, once for each case."
 msgstr ""
 
+#. §0: $\\dot x = F(t, x, u)$
+#. §1: $y = h(t, x, u)$
+#: Game/Levels/Contraction/L01_Reading.lean:30
+msgid "A continuous-time system §0, §1. From ControlLib."
+msgstr ""
+
+#: Game/Levels/Contraction/L07_OnlyOne.lean:34
+msgid "A contracting system with a positive rate has at most one equilibrium."
+msgstr ""
+
 #. §0: `use 3 / 2`
 #. §1: `2 - 3 / 2 = 1 / 2`
 #. §2: `norm_num`
@@ -174,6 +197,38 @@ msgid "A design problem is an *existence* statement, and its proof has two parts
 "* §2 *proved* that the gain meets the specification.\n"
 "\n"
 "Lean accepts any choice in the first part. But a wrong gain leaves you with a goal that cannot be proved."
+msgstr ""
+
+#. §0: `q`
+#. §1: `r`
+#. §2: `h1`
+#. §3: `q`
+#. §4: `r`
+#. §5: `0`
+#. §6: `1`
+#. §7: `1`
+#. §8: `h2`
+#. §9: $e^{-c (1 - 0)}$
+#. §10: `1`
+#. §11: `h3`
+#. §12: `‖q - r‖`
+#. §13: `0`
+#. §14: `0 < 1`
+#. §15: `zero_lt_one`
+#: Game/Levels/Contraction/L07_OnlyOne.lean:7
+msgid "A light switch has two equilibria, *on* and *off*. Can a contracting system have two equilibria §0 and §1, if its rate\n"
+"is positive?\n"
+"\n"
+"No. Both are constant motions, so their distance would have to shrink. But it stays the same! The only way out is that\n"
+"the distance is zero.\n"
+"\n"
+"This time, plan the proof with three intermediate results:\n"
+"\n"
+"1. §2: compare the constant motion at §3 with the equilibrium §4, on the interval from §5 to §6, at time §7;\n"
+"2. §8: the factor §9 is smaller than §10;\n"
+"3. §11: therefore, the distance §12 is at most §13.\n"
+"\n"
+"For the interval, you need a proof of §14. This is the theorem §15."
 msgstr ""
 
 #. §0: $\\dot x = Ax + Bu$
@@ -265,6 +320,10 @@ msgid "A simulation checks the initial states that you try. Your proof covers al
 "took an *arbitrary* state: you used nothing about §1 except the assumption §2."
 msgstr ""
 
+#: Game/Levels/Contraction/L02_SmallerRegion.lean:6
+msgid "A smaller region"
+msgstr ""
+
 #. §0: $n$
 #. §1: $n$
 #. §2: $x_{k+1} = A x_k + B u_k$
@@ -323,12 +382,50 @@ msgid "A system is called **controllable** if its inputs can take it from the or
 "  it in brackets, as you did with §28, and §29 will use it: §30."
 msgstr ""
 
+#. §0: $C$
+#. §1: $D$
+#: Game/Levels/Contraction/L02_SmallerRegion.lean:27
+msgid "A system that is contracting on §0 is contracting on every smaller region §1."
+msgstr ""
+
+#. §0: $c$
+#. §1: $r$
+#: Game/Levels/Contraction/L05_LocalTest.lean:56
+msgid "A system that passes the test with the rate §0 is contracting with every smaller rate §1."
+msgstr ""
+
 #: Game/Levels/Controllability/L06_LonelyTank.lean:26
 msgid "A tank which is connected to nothing cannot be controlled."
 msgstr ""
 
+#: Game/Levels/Contraction/L05_LocalTest.lean:6
+msgid "A test without solving"
+msgstr ""
+
+#. §0: `rw [norm_le_zero_iff, sub_eq_zero] at «{h3}»`
+#: Game/Levels/Contraction/L07_OnlyOne.lean:56
+msgid "A vector of length zero is zero. Use §0."
+msgstr ""
+
 #: Game/Levels/Stability/L01_Poles.lean:55
 msgid "All poles of this system have a negative real part."
+msgstr ""
+
+#. §0: `«{h1}»`
+#. §1: `sub_eq_zero`
+#: Game/Levels/Contraction/L03_SameFuture.lean:41
+msgid "Almost! Rewrite §0 with §1."
+msgstr ""
+
+#. §0: `hloc.weaken hr`
+#. §1: `weaken`
+#. §2: `hloc`
+#. §3: `exact (hloc.weaken hr).isContractingOn`
+#: Game/Levels/Contraction/L05_LocalTest.lean:67
+msgid "An engineer rarely needs the best rate, but one that is good enough. Your corollary provides it.\n"
+"\n"
+"The dot is worth remembering. §0 means: take the theorem §1 that belongs to the statement which §2\n"
+"proves. In one line, your proof is §3."
 msgstr ""
 
 #. §0: `rw [← …]`
@@ -351,6 +448,13 @@ msgid "Are you sure about the order? In the sum, the first input is multiplied b
 "one by §1. Compare this with §2. You can go back with *Retry*."
 msgstr ""
 
+#. §0: `nlinarith`
+#. §1: `nlinarith [norm_nonneg (q - r)]`
+#: Game/Levels/Contraction/L07_OnlyOne.lean:53
+msgid "As in level 4, §0 needs to know that a length is not negative:\n"
+"§1."
+msgstr ""
+
 #. §0: `intro h`
 #: Game/Levels/Stability/L03_Pendulum.lean:31
 msgid "Assume the opposite: §0."
@@ -363,6 +467,44 @@ msgstr ""
 
 #: Game/Levels/Feedback/L07_Simulation.lean:5
 msgid "Back to the initial state"
+msgstr ""
+
+#. §0: $w(t)$
+#. §1: $$
+#. \\dot x = \\begin{bmatrix} 0 & 1 \\\\ -k & -d \\end{bmatrix} x + w(t).
+#. $$
+#. §2: $\\|x\\|$
+#. §3: $x^\\top P x$
+#. §4: $\\sqrt{x^\\top P x}$
+#. §5: `weightedEuclidean hP`
+#. §6: `hP`
+#. §7: `P`
+#. §8: `P`
+#. §9: `exists_isContractingOn_of_isHurwitz`
+#. §10: `A`
+#. §11: `_`
+#. §12: `w`
+#. §13: `hs`
+#: Game/Levels/Contraction/L08_AnyForce.lean:9
+msgid "Back to the mass on a spring with a damper. Now the wind pushes it, with an arbitrary force §0:\n"
+"\n"
+"§1\n"
+"\n"
+"There may be no equilibrium at all, so *exponentially stable* makes no sense here. But we can still ask whether the mass\n"
+"forgets its initial state. Show that the system is **contracting**, whatever the wind does.\n"
+"\n"
+"There is one subtlety: in the usual length §2, the distance can grow for a moment. We need a better distance, and you\n"
+"know it already! The energy of a Lyapunov certificate is §3, and its square root\n"
+"§4 is a length. ControlLib calls it §5. Here §6 is the proof that §7 is positive definite.\n"
+"\n"
+"ControlLib has a theorem which finds such a §8: §9. It is in your inventory, and it\n"
+"wants\n"
+"\n"
+"* the matrix §10, but Lean can find it, so you write §11,\n"
+"* the external force, §12,\n"
+"* the differential equation, §13.\n"
+"\n"
+"What remains to be proved is that the matrix is Hurwitz."
 msgstr ""
 
 #. §0: $g > 0$
@@ -398,7 +540,7 @@ msgstr ""
 msgid "Balancing with PD control"
 msgstr ""
 
-#: Game.lean:43
+#: Game.lean:44
 msgid "Basic linear systems: states, inputs, feedback, matrices"
 msgstr ""
 
@@ -414,6 +556,16 @@ msgstr ""
 msgid "Boss: the replacement motor"
 msgstr ""
 
+#: Game/Levels/Contraction/L08_AnyForce.lean:7
+msgid "Boss: under any force"
+msgstr ""
+
+#. §0: `«{h1}»`
+#. §1: `rw [«{h0}»] at «{h1}»`
+#: Game/Levels/Contraction/L03_SameFuture.lean:37
+msgid "Both motions start at the same state. Use this in §0: §1."
+msgstr ""
+
 #. §0: `simp at «{h1}»`
 #: Game/Levels/Controllability/L05_OneCoordinate.lean:28
 msgid "Clean it up with §0."
@@ -421,6 +573,13 @@ msgstr ""
 
 #: Game/Levels/Feedback.lean:12
 msgid "Closing the Loop"
+msgstr ""
+
+#. §0: `«{h1}»`
+#. §1: `«{h2}»`
+#. §2: `nlinarith [norm_nonneg (x a - y a)]`
+#: Game/Levels/Contraction/L04_NeverApart.lean:52
+msgid "Combine §0 and §1: §2."
 msgstr ""
 
 #. §0: `ext i`
@@ -447,6 +606,13 @@ msgid "Compare with the equilibrium level:\n"
 "\n"
 "* a §0 in the *goal* is a challenge: you must handle every value, so you use §1;\n"
 "* a §2 in a *hypothesis* is a gift: you pick the value you need, as in §3."
+msgstr ""
+
+#. §0: `intro a b hab x y hx hy hxD hyD`
+#. §1: `∀ t ∈ …`
+#: Game/Levels/Contraction/L02_SmallerRegion.lean:34
+msgid "Compare with the last level. The names are up to you, for example\n"
+"§0. Leave the last §1 in the goal."
 msgstr ""
 
 #. §0: `simp [det_fin_two]`
@@ -502,12 +668,20 @@ msgstr ""
 msgid "Continuous-Time Stability"
 msgstr ""
 
-#: Game.lean:5
+#: Game/Levels/Contraction.lean:11
+msgid "Contraction"
+msgstr ""
+
+#: Game.lean:6
 msgid "Control Theory Game"
 msgstr ""
 
 #: Game/Levels/Controllability.lean:12
 msgid "Controllability"
+msgstr ""
+
+#: Game/Levels/Contraction/L06_Equilibrium.lean:5
+msgid "Drawn to the equilibrium"
 msgstr ""
 
 #: Game/Levels/Stability/L02_SpringDamper.lean:6
@@ -567,6 +741,11 @@ msgstr ""
 msgid "Find out what §0 says about the matrix: §1."
 msgstr ""
 
+#. §0: `have h1 := «{hloc}».weaken «{hr}»`
+#: Game/Levels/Contraction/L05_LocalTest.lean:61
+msgid "First change the rate: §0."
+msgstr ""
+
 #. §0: `intro h`
 #: Game/Levels/Stability/L05_ExactLimits.lean:23
 msgid "First direction: assume that the matrix is Hurwitz, with §0."
@@ -582,6 +761,14 @@ msgstr ""
 msgid "First the determinant: §0."
 msgstr ""
 
+#. §0: `c`
+#: Game/Levels/Contraction/L06_Equilibrium.lean:59
+msgid "For a positive rate §0, this is global exponential stability of the equilibrium, for *nonlinear* systems. You needed\n"
+"no Lyapunov function and no eigenvalues.\n"
+"\n"
+"The corollary is one line long, because the idea is in the statement: an equilibrium is a constant motion."
+msgstr ""
+
 #: Game/Levels/Stability/L03_Pendulum.lean:29
 msgid "Friction alone cannot make the matrix of an inverted pendulum Hurwitz."
 msgstr ""
@@ -592,6 +779,12 @@ msgstr ""
 
 #: Game/Levels/Controllability/L03_Definition.lean:6
 msgid "From pushes to a definition"
+msgstr ""
+
+#. §0: `«{t}»`
+#. §1: `have h1 := contraction_bound «{hcon}» «{hab}» «{hx}» «{hy}» «{t}» «{ht}»`
+#: Game/Levels/Contraction/L03_SameFuture.lean:35
+msgid "Get the inequality at time §0: §1."
 msgstr ""
 
 #. §0: `simp`
@@ -620,6 +813,37 @@ msgstr ""
 #: Game/Levels/Controllability/L09_Actuator.lean:32
 msgid "How did the old motor reach §0? The fact §1 says that suitable inputs exist. Unpack\n"
 "them with §2, as you did for the lonely tank."
+msgstr ""
+
+#. §0: $\\dot x = f(x)$
+#. §1: $$(f(x) - f(y))\\,(x - y) \\le -c\\,(x - y)^2 \\quad \\text{for all } x, y.$$
+#. §2: `IsInfinitesimallyContractingOn`
+#. §3: `isContractingOn`
+#. §4: `weaken`
+#. §5: `c`
+#. §6: `hloc`
+#. §7: `hloc.weaken hr`
+#. §8: `hloc.isContractingOn`
+#: Game/Levels/Contraction/L05_LocalTest.lean:8
+msgid "How do you find out that a system is contracting? The definition talks about all motions, and you usually cannot\n"
+"compute them.\n"
+"\n"
+"There is a test that uses only the right-hand side of the differential equation. For one state, §0, it\n"
+"reads\n"
+"\n"
+"§1\n"
+"\n"
+"It says that at each moment, the velocities push the two states towards each other. For several states there is a\n"
+"similar condition. ControlLib calls it §2, and has two theorems about it:\n"
+"\n"
+"* §3: the test implies that the system is contracting. This is the main theorem of the theory.\n"
+"* §4: if the test holds with the rate §5, it also holds with any smaller rate.\n"
+"\n"
+"The full names of the theorems are very long. But Lean has a short form: the hypothesis §6 says that the system\n"
+"passes the test, so you can write §7 and §8. Lean then looks for these theorems among\n"
+"those about the test.\n"
+"\n"
+"Combine the two theorems into a new one."
 msgstr ""
 
 #: Game/Levels/Controllability/L03_Definition.lean:43
@@ -668,6 +892,10 @@ msgid "If the goal is §0, then §1 claims that §2 works, and leaves §3 to pro
 "§4 supplies two values in a row."
 msgstr ""
 
+#: Game/Levels/Contraction/L04_NeverApart.lean:34
+msgid "If the rate is not negative, two motions never move further apart than at the start."
+msgstr ""
+
 #. §0: $x = r$
 #. §1: $x = r$
 #: Game/Levels/Feedback/L01_Setpoint.lean:18
@@ -677,7 +905,7 @@ msgstr ""
 #. §0: `h`
 #. §1: `apply h`
 #. §2: `h`
-#: Game/Doc/Tactics.lean:101
+#: Game/Doc/Tactics.lean:105
 msgid "If the theorem §0 concludes what the goal says, then §1 replaces the goal by the assumptions of §2\n"
 "which remain to be proved."
 msgstr ""
@@ -706,6 +934,17 @@ msgid "If §0 and §1 are positive definite, and §2 holds, then §3.\n"
 "From ControlLib."
 msgstr ""
 
+#. §0: `hloc : s.IsInfinitesimallyContractingOn u C c`
+#. §1: `hr : r ≤ c`
+#. §2: `hloc.weaken hr`
+#. §3: `r`
+#: Game/Levels/Contraction/L05_LocalTest.lean:46
+msgid "If §0 and §1, then §2 says that the condition also\n"
+"holds with the rate §3.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
 #. §0: `h : ∃ u, P u`
 #. §1: `obtain ⟨u, hu⟩ := h`
 #. §2: `u`
@@ -718,11 +957,20 @@ msgstr ""
 #. §9: `⟩`
 #. §10: `\\<`
 #. §11: `\\>`
-#: Game/Doc/Tactics.lean:74
+#: Game/Doc/Tactics.lean:78
 msgid "If §0, then §1 gives you such a §2, together with §3.\n"
 "For §4, use §5.\n"
 "If §6, then §7 gives you both parts.\n"
 "Type §8 and §9 as §10 and §11."
+msgstr ""
+
+#. §0: `hP : P.PosDef`
+#. §1: `VectorNorm.weightedEuclidean hP x`
+#. §2: $\\sqrt{x^\\top P x}$
+#: Game/Levels/Contraction/L08_AnyForce.lean:43
+msgid "If §0, then §1 is the weighted length §2.\n"
+"\n"
+"From ControlLib."
 msgstr ""
 
 #. §0: `h : A = B`
@@ -753,12 +1001,62 @@ msgid "If §0, then §1 replaces every §2 in the goal by §3.\n"
 "§14 also works when §15 is an equivalence §16. After rewriting, it tries §17."
 msgstr ""
 
+#. §0: `hq : ∀ t, s.vectorField u t q = 0`
+#. §1: `isTrajectoryOn_const hq`
+#. §2: `fun _ => q`
+#: Game/Levels/Contraction/L06_Equilibrium.lean:30
+msgid "If §0, then §1 says that the constant function §2 is\n"
+"a motion of the system.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
+#. §0: `hloc : s.IsInfinitesimallyContractingOn u C c`
+#. §1: `hloc.isContractingOn`
+#. §2: `s`
+#. §3: `s.IsContractingOn u C (fun x y => ‖x - y‖) c`
+#: Game/Levels/Contraction/L05_LocalTest.lean:38
+msgid "If §0, then §1 says that §2 is contracting:\n"
+"§3.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
 #. §0: `i : Fin 2`
 #. §1: `fin_cases i`
 #. §2: `i = 0`
 #. §3: `i = 1`
 #: Game/Doc/Tactics.lean:59
 msgid "If §0, then §1 splits the goal in two: one for §2, one for §3."
+msgstr ""
+
+#. §0: `hcon : s.IsContractingOn u univ (fun x y => ‖x - y‖) c`
+#. §1: `hab : a < b`
+#. §2: `hx`
+#. §3: `hy`
+#. §4: `x`
+#. §5: `y`
+#. §6: `Icc a b`
+#. §7: `contraction_bound hcon hab hx hy`
+#. §8: `∀ t ∈ Icc a b, ‖x t - y t‖ ≤ Real.exp (-c * (t - a)) * ‖x a - y a‖`
+#: Game/Levels/Contraction/L01_Reading.lean:72
+msgid "If §0, §1, and §2, §3 say that §4 and §5 are\n"
+"motions on §6, then §7 says\n"
+"\n"
+"§8"
+msgstr ""
+
+#. §0: `q`
+#. §1: `equilibrium_bound hcon hab hx hq`
+#. §2: `∀ t ∈ Icc a b, ‖x t - q‖ ≤ Real.exp (-c * (t - a)) * ‖x a - q‖`
+#: Game/Levels/Contraction/L06_Equilibrium.lean:38
+msgid "In a contracting system, if §0 is an equilibrium, then §1 says\n"
+"\n"
+"§2"
+msgstr ""
+
+#: Game/Levels/Contraction/L03_SameFuture.lean:27
+msgid "In a contracting system, two motions with the same initial state are equal."
 msgstr ""
 
 #. §0: $V(x) = x^\\top P x$
@@ -788,6 +1086,12 @@ msgid "In the recurrence, the *last* input is multiplied by §0 alone. So type\n
 "§1."
 msgstr ""
 
+#. §0: `contraction_bound hcon hab hx hy`
+#: Game/Levels/Contraction/L06_Equilibrium.lean:54
+msgid "In §0, the last argument says that the second function is a motion. What do you\n"
+"put there? Do not forget the parentheses around it."
+msgstr ""
+
 #. §0: `intro x u hx hu k`
 #: Game/Levels/Feedback/L09_Stabilization.lean:32
 msgid "Introduce the trajectory, the input, the model, the control law and the time:\n"
@@ -798,17 +1102,104 @@ msgstr ""
 msgid "Is it an energy?"
 msgstr ""
 
+#. §0: `0`
+#. §1: `0`
+#. §2: `t`
+#. §3: `contraction_bound`
+#. §4: `have h1 := contraction_bound hcon hab hx hy t ht`
+#. §5: `sub_eq_zero`
+#. §6: `x - y = 0 ↔ x = y`
+#: Game/Levels/Contraction/L03_SameFuture.lean:7
+msgid "Is the future of a system determined by its present state? For general differential equations this is delicate: two\n"
+"different motions may start at the same point.\n"
+"\n"
+"For contracting systems, it is simple. If two motions start together, their distance is §0 at the start, and it can\n"
+"only be a multiple of §1 later.\n"
+"\n"
+"Turn this into a proof. Take a time §2 in the interval, and get the inequality at this time from\n"
+"§3. As before, use it like a function:\n"
+"\n"
+"§4\n"
+"\n"
+"The theorem §5 will be useful at the end. It says §6."
+msgstr ""
+
 #: Game/Levels/Controllability/L07_RankTest.lean:6
 msgid "Kalman's rank test"
 msgstr ""
 
-#: Game.lean:42
-msgid "Learn Lean by doing control theory: close a feedback loop, stabilize an unstable plant, find out which systems can be controlled, and prove stability with poles and Lyapunov certificates. No experience with Lean needed."
+#: Game.lean:43
+msgid "Learn Lean by doing control theory: close a feedback loop, stabilize an unstable plant, find out which systems can be controlled, prove stability with poles and Lyapunov certificates, and develop contraction theory from its definition. No experience with Lean needed."
 msgstr ""
 
 #. §0: `norm_num`
 #: Game/Levels/Feedback/L06_PolePlacement.lean:25
 msgid "Let Lean check your design with §0."
+msgstr ""
+
+#. §0: `s.IsContractingOn u C d c`
+#. §1: `s`
+#. §2: `u`
+#. §3: `C`
+#. §4: `d`
+#. §5: `c`
+#. §6: `∀ t₀, ∀ t₁ > t₀`
+#. §7: `∀ x y : ℝ → E`
+#. §8: `x`
+#. §9: `y`
+#. §10: `s.IsTrajectoryOn u x …`
+#. §11: `∀ t ∈ …, x t ∈ C`
+#. §12: `C`
+#. §13: `d (x t) (y t) ≤ …`
+#. §14: $e^{-c (t - t_0)}$
+#. §15: `c`
+#. §16: `∀`
+#. §17: `→`
+#. §18: `hcon`
+#. §19: `Icc a b`
+#. §20: `t₀`
+#. §21: `a`
+#. §22: `t₁`
+#. §23: `b`
+#. §24: $\\|x - y\\|$
+#. §25: `fun x y => ‖x - y‖`
+#. §26: `univ`
+#. §27: `(by simp)`
+#. §28: `hcon`
+#. §29: `a`
+#. §30: `b`
+#. §31: `hab`
+#. §32: `x`
+#. §33: `y`
+#. §34: `hx`
+#. §35: `hy`
+#. §36: `(by simp)`
+#. §37: `(by simp)`
+#: Game/Levels/Contraction/L01_Reading.lean:8
+msgid "Let us read the definition of §0. It depends on a system §1, an input §2, a region §3,\n"
+"a distance §4 and a rate §5. It says:\n"
+"\n"
+"* §6: on every time interval,\n"
+"* §7: for any two motions §8 and §9,\n"
+"* §10: *if* both follow the system, with the same input,\n"
+"* §11: and *if* both stay in the region §12,\n"
+"* §13: *then* their distance is at most §14 times the distance at the start.\n"
+"\n"
+"If the rate §15 is positive, this factor goes to zero: all motions approach each other.\n"
+"\n"
+"A chain of §16 and §17 works like a **function**. If §18 is a proof that the system is contracting, give it the\n"
+"interval, the motions, and a proof of each *if*. You get back the inequality!\n"
+"\n"
+"In this level the interval is §19, so §20 is §21 and §22 is §23. The distance is §24, which Lean\n"
+"writes as §25. The region is §26, the whole state space, so the two conditions about the region\n"
+"are trivial. You prove them on the spot, by writing §27.\n"
+"\n"
+"So §28 wants, in this order: §29, §30, §31, §32, §33, §34, §35, §36 and §37."
+msgstr ""
+
+#. §0: `unfold ContinuousSystem.IsContractingOn`
+#: Game/Levels/Contraction/L02_SmallerRegion.lean:32
+msgid "Look at the goal: §0."
 msgstr ""
 
 #. §0: `1`
@@ -840,6 +1231,10 @@ msgid "Many plants do not move in steps. A mass on a spring or a pendulum moves 
 "are already proved in [ControlLib](https://github.com/AnandGokhale/ControlLib). Your job is to find the\n"
 "right theorem, to check that its assumptions hold, and to connect it with others. This is how most proofs\n"
 "in Lean are written."
+msgstr ""
+
+#: Game/Levels/Contraction/L04_NeverApart.lean:5
+msgid "Never further apart"
 msgstr ""
 
 #. §0: `![1, 3]`
@@ -874,6 +1269,33 @@ msgstr ""
 #: Game/Levels/Stability/L04_PDControl.lean:33
 msgid "None of your hypotheses says this directly. But §0 and §1 together do! This is a job for\n"
 "§2."
+msgstr ""
+
+#. §0: `C`
+#. §1: `C`
+#. §2: `D`
+#. §3: `unfold ContinuousSystem.IsContractingOn`
+#. §4: `intro`
+#. §5: `hD : D ⊆ C`
+#. §6: `D`
+#. §7: `C`
+#. §8: `D`
+#. §9: `C`
+#. §10: `C`
+#. §11: `apply hD`
+#. §12: `D`
+#: Game/Levels/Contraction/L02_SmallerRegion.lean:8
+msgid "Nonlinear systems are often contracting only in a part of the state space, the region §0. Suppose that you know\n"
+"this for a region §1, but you operate the system in a smaller region §2. Is it contracting there, too?\n"
+"\n"
+"It should be. This is your first theorem *about* the definition. Now the definition is also in the *goal*, so\n"
+"you have to build the function yourself:\n"
+"\n"
+"* §3 shows what you have to prove;\n"
+"* §4 takes everything before the inequality into your context.\n"
+"\n"
+"The hypothesis §5 says that §6 is a *subset* of §7. This is again an *if … then*: if a point is in §8,\n"
+"then it is in §9. So if the goal is to be in §10, then §11 leaves you to show that you are in §12."
 msgstr ""
 
 #: Game/Levels/Controllability/L07_RankTest.lean:38
@@ -938,6 +1360,11 @@ msgid "Now both halves of the certificate are ready:\n"
 "* it decreases whenever the system is not at rest: §2 (the last level)."
 msgstr ""
 
+#. §0: `have h2 : Real.exp (-c * («{t}» - a)) ≤ 1`
+#: Game/Levels/Contraction/L04_NeverApart.lean:44
+msgid "Now state the intermediate result: §0."
+msgstr ""
+
 #. §0: `use ![…, …]`
 #. §1: `k = 0`
 #. §2: `A ^ 0 * B`
@@ -948,14 +1375,49 @@ msgid "Now supply the inputs of the sum, as §0. The first one belongs to §1, w
 "is multiplied by §2. Which of §3 and §4 is that?"
 msgstr ""
 
+#. §0: `have h3 : ‖q - r‖ ≤ 0`
+#: Game/Levels/Contraction/L07_OnlyOne.lean:51
+msgid "Now the third result: §0."
+msgstr ""
+
 #. §0: `simp [trace_fin_two]`
 #: Game/Levels/Stability/L01_Poles.lean:63
 msgid "Now the trace: §0."
 msgstr ""
 
+#. §0: `«{h1}»`
+#: Game/Levels/Contraction/L05_LocalTest.lean:63
+msgid "Now use the main theorem on §0."
+msgstr ""
+
 #. §0: `induction' «{k}» with k ih`
 #: Game/Levels/Feedback/L08_FreeResponse.lean:30
 msgid "Now use §0."
+msgstr ""
+
+#. §0: `q`
+#. §1: `s.vectorField u t`
+#. §2: `hq : ∀ t, s.vectorField u t q = 0`
+#. §3: `q`
+#. §4: `fun _ => q`
+#. §5: `q`
+#. §6: `isTrajectoryOn_const`
+#. §7: `isTrajectoryOn_const hq`
+#. §8: `x`
+#. §9: `contraction_bound`
+#: Game/Levels/Contraction/L06_Equilibrium.lean:7
+msgid "Now we get back to stability. An **equilibrium** is a state §0 where the right-hand side of the differential equation\n"
+"is zero at all times. In ControlLib, the right-hand side is §1, so this means\n"
+"\n"
+"§2\n"
+"\n"
+"Contraction compares two motions, but §3 is only a point. The trick: a system that starts in an equilibrium stays\n"
+"there. This is a motion as well, a very boring one! Its function is §4, which returns §5 at every time.\n"
+"\n"
+"ControlLib knows this fact. The theorem is called §6, and §7 says that this\n"
+"constant function is a motion.\n"
+"\n"
+"So compare §8 with the constant motion, using §9."
 msgstr ""
 
 #. §0: `apply`
@@ -1012,6 +1474,12 @@ msgid "On the left is the recurrence, and on the right is the sum. Expand the su
 "§0. After simplification, both sides have the same two terms, but in opposite orders.\n"
 "The theorem §1, which says that §2, takes care of that. Give both theorems to\n"
 "§3."
+msgstr ""
+
+#. §0: `y a - y a`
+#. §1: `simp at «{h1}»`
+#: Game/Levels/Contraction/L03_SameFuture.lean:39
+msgid "On the right you now see §0. Clean up with §1."
 msgstr ""
 
 #. §0: $g \\le 10$
@@ -1109,12 +1577,16 @@ msgid "Prove that the mass with §0 comes to rest, with your **certificate**.\n"
 "that the identity matrix is positive definite."
 msgstr ""
 
-#: Game.lean:41
+#: Game.lean:42
 msgid "Prove that your controller works."
 msgstr ""
 
 #: Game/Levels/Controllability/L01_Push.lean:5
 msgid "Pushing the cart"
+msgstr ""
+
+#: Game/Levels/Contraction/L01_Reading.lean:6
+msgid "Reading a definition"
 msgstr ""
 
 #: Game/Levels/Stability/L01_Poles.lean:6
@@ -1132,6 +1604,10 @@ msgid "Rewrite the goal with the rank test. Type §0, put the cursor between the
 "insert the theorem from the inventory, with the arrow next to it."
 msgstr ""
 
+#: Game/Levels/Contraction/L03_SameFuture.lean:5
+msgid "Same start, same future"
+msgstr ""
+
 #. §0: `c ≠ 0`
 #: Game/Levels/Controllability/L09_Actuator.lean:27
 msgid "Scaling the actuator by §0 preserves controllability."
@@ -1140,6 +1616,23 @@ msgstr ""
 #. §0: `intro h`
 #: Game/Levels/Stability/L05_ExactLimits.lean:32
 msgid "Second direction: assume that both parameters are positive, with §0."
+msgstr ""
+
+#. §0: `D`
+#. §1: `C`
+#. §2: `D`
+#. §3: `apply «{hD}»`
+#: Game/Levels/Contraction/L02_SmallerRegion.lean:42
+msgid "Since §0 is a subset of §1, it suffices to be in §2: §3."
+msgstr ""
+
+#. §0: `have`
+#: Game/Levels/Contraction/L07_OnlyOne.lean:61
+msgid "So a light switch cannot be contracting with a positive rate, and neither can any other system with several\n"
+"equilibria. You did not have to look\n"
+"at a single differential equation to see this.\n"
+"\n"
+"This was your longest proof so far. Look back at its structure: the three §0 steps are precisely the plan."
 msgstr ""
 
 #. §0: $x_k$
@@ -1229,6 +1722,37 @@ msgid "So far you only made statements about *matrices*. What you want to know i
 "use it."
 msgstr ""
 
+#. §0: `Icc t₀ t₁`
+#. §1: $[t_0, t_1]$
+#. §2: ```
+#. def IsContractingOn s u C d c :=
+#.   ∀ t₀, ∀ t₁ > t₀,
+#.   ∀ x y : ℝ → E,
+#.   s.IsTrajectoryOn u x (Icc t₀ t₁) →
+#.   s.IsTrajectoryOn u y (Icc t₀ t₁) →
+#.   (∀ t ∈ Icc t₀ t₁, x t ∈ C) →
+#.   (∀ t ∈ Icc t₀ t₁, y t ∈ C) →
+#.   ∀ t ∈ Icc t₀ t₁,
+#.     d (x t) (y t) ≤
+#.       exp (-c * (t - t₀))
+#.         * d (x t₀) (y t₀)
+#. ```
+#: Game/Levels/Contraction.lean:13
+msgid "So far, stability was about *one* special motion: the state of rest. **Contraction theory** compares any *two*\n"
+"motions of the same system. If all motions approach each other, the system forgets where it started.\n"
+"\n"
+"In this world you do not check examples. You read a definition of ControlLib, and prove **new theorems** about\n"
+"it, which hold for every contracting system, linear or not. This is what researchers do in Lean: definitions\n"
+"first, and then their consequences.\n"
+"\n"
+"One definition stands behind all levels. In ControlLib it reads as follows. We leave out some types, and §0\n"
+"is the interval §1.\n"
+"\n"
+"§2\n"
+"\n"
+"Do not worry if this looks long. You will take it apart in the first level."
+msgstr ""
+
 #. §0: $x_k = (1/2)^k x_0$
 #: Game/Levels/Feedback/L09_Stabilization.lean:26
 msgid "Some feedback gain makes every closed-loop trajectory satisfy §0."
@@ -1268,6 +1792,11 @@ msgid "Start as in level 6: go from motion to poles, by rewriting with the theor
 "inventory."
 msgstr ""
 
+#. §0: `intro t ht`
+#: Game/Levels/Contraction/L04_NeverApart.lean:40
+msgid "Start as in the last level: §0."
+msgstr ""
+
 #: Game/Levels/Feedback/L09_Stabilization.lean:30
 msgid "Start with your design. You already found this gain in the pole placement level."
 msgstr ""
@@ -1281,6 +1810,7 @@ msgstr ""
 #. §0: `intro x hx`
 #: Game/Levels/Feedback/L05_Equilibrium.lean:23
 #: Game/Levels/Stability/L02_SpringDamper.lean:31
+#: Game/Levels/Contraction/L03_SameFuture.lean:33
 msgid "Start with §0."
 msgstr ""
 
@@ -1313,9 +1843,41 @@ msgstr ""
 msgid "Substituting the control law §0 into the model."
 msgstr ""
 
+#. §0: `0 ≤ c`
+#. §1: $e^{-c(t - a)} \\le 1$
+#. §2: $$\\|x(t) - y(t)\\| \\le e^{-c (t-a)}\\, \\|x(a) - y(a)\\| \\le \\|x(a) - y(a)\\|.$$
+#. §3: `have h2 : Real.exp (-c * (t - a)) ≤ 1`
+#. §4: `h2`
+#. §5: `linarith`
+#. §6: `nlinarith`
+#. §7: `norm_nonneg`
+#: Game/Levels/Contraction/L04_NeverApart.lean:7
+msgid "Suppose the rate satisfies only §0. Then the distance of two motions may not shrink, but it never becomes larger\n"
+"than it was at the start.\n"
+"\n"
+"On paper: §1, because the exponent is not positive. So\n"
+"\n"
+"§2\n"
+"\n"
+"This proof has an intermediate result, and you can state it as its own goal:\n"
+"\n"
+"§3\n"
+"\n"
+"You prove it first, and then it is in your context as §4.\n"
+"\n"
+"The last step multiplies an inequality by a length. This is beyond §5, which only *adds* inequalities. Its\n"
+"stronger brother §6 also tries products. You can give it facts that help, in brackets. Here it needs to know\n"
+"that a length is not negative, which is the theorem §7."
+msgstr ""
+
 #. §0: `intro h`
 #: Game/Levels/Controllability/L06_LonelyTank.lean:28
 msgid "Suppose the system were controllable: §0."
+msgstr ""
+
+#. §0: `intro t ht`
+#: Game/Levels/Contraction/L02_SmallerRegion.lean:40
+msgid "Take a time in the interval: §0."
 msgstr ""
 
 #. §0: `intro z`
@@ -1458,6 +2020,16 @@ msgstr ""
 msgid "The determinant of a matrix."
 msgstr ""
 
+#. §0: $e^{-c(t-a)}$
+#: Game/Levels/Contraction/L01_Reading.lean:82
+msgid "The distance of two motions is bounded by §0 times the distance at the start."
+msgstr ""
+
+#. §0: $e^{-c(t-a)}$
+#: Game/Levels/Contraction/L06_Equilibrium.lean:47
+msgid "The distance to an equilibrium is bounded by §0 times the distance at the start."
+msgstr ""
+
 #: Game/Levels/Stability/L05_ExactLimits.lean:5
 msgid "The exact limits"
 msgstr ""
@@ -1490,6 +2062,12 @@ msgstr ""
 #. §0: `constructor`
 #: Game/Levels/Stability/L01_Poles.lean:59
 msgid "The goal is an *and*. Split it with §0."
+msgstr ""
+
+#. §0: `«{hxD}»`
+#. §1: `exact «{hxD}» t «{ht}»`
+#: Game/Levels/Contraction/L02_SmallerRegion.lean:44
+msgid "The hypothesis §0 is a function: §1."
 msgstr ""
 
 #. §0: `«{hA}»`
@@ -1642,6 +2220,21 @@ msgstr ""
 msgid "The rest is algebra: §0."
 msgstr ""
 
+#. §0: `«{h1}»`
+#. §1: `have h2 : Real.exp (-c * (1 - 0)) < 1`
+#: Game/Levels/Contraction/L07_OnlyOne.lean:45
+msgid "The same distance is on both sides of §0. State that the factor is small:\n"
+"§1."
+msgstr ""
+
+#. §0: `y`
+#. §1: `intro t ht`
+#. §2: `apply «{hD}»`
+#. §3: `«{hyD}»`
+#: Game/Levels/Contraction/L02_SmallerRegion.lean:46
+msgid "The same for §0: §1, §2, and then use §3."
+msgstr ""
+
 #: Game/Levels/Feedback/L02_Prediction.lean:22
 msgid "The same model gives the same prediction."
 msgstr ""
@@ -1713,6 +2306,11 @@ msgid "The test with determinant and trace works for 2×2 matrices only. Lyapuno
 "  how to compute an entry of a product of matrices."
 msgstr ""
 
+#. §0: `Real.exp_le_one_iff`
+#: Game/Levels/Contraction/L04_NeverApart.lean:46
+msgid "The theorem §0 turns this into a statement about the exponent."
+msgstr ""
+
 #: Game/Levels/Stability/L01_Poles.lean:37
 msgid "The trace of a matrix: the sum of its diagonal entries."
 msgstr ""
@@ -1731,6 +2329,10 @@ msgstr ""
 #. §0: `fin_cases «{i}»`
 #: Game/Levels/Controllability/L01_Push.lean:33
 msgid "There are only two entries: §0."
+msgstr ""
+
+#: Game/Levels/Contraction/L07_OnlyOne.lean:5
+msgid "There can be only one"
 msgstr ""
 
 #. §0: $|a| < 1$
@@ -1752,6 +2354,13 @@ msgid "This is a **robust** design: with one controller, the closed loop is Hurw
 "combines such inequalities for you."
 msgstr ""
 
+#. §0: `«{hc}»`
+#. §1: `«{hat}»`
+#. §2: `nlinarith`
+#: Game/Levels/Contraction/L04_NeverApart.lean:50
+msgid "This is a product of two inequalities, §0 and §1. Use §2."
+msgstr ""
+
 #. §0: `norm_num`
 #: Game/Levels/Stability/L08_PositiveDefinite.lean:39
 #: Game/Levels/Stability/L08_PositiveDefinite.lean:41
@@ -1761,6 +2370,13 @@ msgstr ""
 #. §0: `«{h}»`
 #: Game/Levels/Controllability/L07_RankTest.lean:35
 msgid "This is precisely §0."
+msgstr ""
+
+#. §0: `«{hcon}»`
+#. §1: `apply «{hcon}» a b «{hab}» x y «{hx}» «{hy}»`
+#: Game/Levels/Contraction/L02_SmallerRegion.lean:37
+msgid "This is the conclusion of §0! Use §1. The two conditions about the region\n"
+"remain as goals."
 msgstr ""
 
 #. §0: `exact isHurwitz_springDamper «{hk}» «{hc}»`
@@ -1866,6 +2482,15 @@ msgid "Two leaking tanks stand side by side. A pump feeds the first one, and no 
 "tank."
 msgstr ""
 
+#. §0: `have`
+#: Game/Levels/Contraction/L04_NeverApart.lean:55
+msgid "Two motions that start close to each other stay close. In practice this means that a small error in the initial state\n"
+"stays small, for all times.\n"
+"\n"
+"You wrote a proof with an intermediate result. In longer proofs you will see many of them: each §0 is a small\n"
+"theorem of its own."
+msgstr ""
+
 #: Game/Levels/Controllability/L02_TwoPushes.lean:5
 msgid "Two pushes"
 msgstr ""
@@ -1926,6 +2551,10 @@ msgstr ""
 #: Game/Levels/Stability/L09_Certificate.lean:62
 #: Game/Levels/Stability/L09_Certificate.lean:65
 #: Game/Levels/Stability/L09_Certificate.lean:67
+#: Game/Levels/Contraction/L01_Reading.lean:89
+#: Game/Levels/Contraction/L05_LocalTest.lean:64
+#: Game/Levels/Contraction/L06_Equilibrium.lean:56
+#: Game/Levels/Contraction/L08_AnyForce.lean:61
 msgid "Type §0."
 msgstr ""
 
@@ -1966,15 +2595,39 @@ msgid "Use the two conditions, as for the pendulum:\n"
 "§0."
 msgstr ""
 
+#. §0: `equilibrium_bound`
+#. §1: `q`
+#. §2: `1`
+#. §3: `by simp`
+#. §4: `have h1 := equilibrium_bound «{hcon}» zero_lt_one (isTrajectoryOn_const «{hq}») «{hr}» 1 (by simp)`
+#: Game/Levels/Contraction/L07_OnlyOne.lean:40
+msgid "Use §0 from the last level. The motion is the constant one at §1, and the time §2 is in the\n"
+"interval §3:\n"
+"\n"
+"§4"
+msgstr ""
+
 #. §0: `exact h`
 #. §1: `rfl`
 #: Game/Levels/Feedback/L02_Prediction.lean:27
 msgid "Use §0 when a hypothesis is the goal, and §1 when both sides of the goal are the same."
 msgstr ""
 
+#. §0: `rw [Real.exp_lt_one_iff]`
+#. §1: `linarith`
+#: Game/Levels/Contraction/L07_OnlyOne.lean:48
+msgid "Use §0, and then §1."
+msgstr ""
+
 #. §0: `exact`
 #: Game/Levels/Controllability/L04_CartControllable.lean:23
 msgid "Use §0, followed by the second theorem, followed by the first one."
+msgstr ""
+
+#. §0: `exact`
+#. §1: `«{hcon}»`
+#: Game/Levels/Contraction/L01_Reading.lean:88
+msgid "Use §0, followed by §1 and everything it wants."
 msgstr ""
 
 #. §0: `exact «{hd}»`
@@ -1988,6 +2641,9 @@ msgstr ""
 #: Game/Levels/Controllability/L06_LonelyTank.lean:33
 #: Game/Levels/Controllability/L09_Actuator.lean:34
 #: Game/Levels/Stability/L03_Pendulum.lean:38
+#: Game/Levels/Contraction/L03_SameFuture.lean:43
+#: Game/Levels/Contraction/L04_NeverApart.lean:42
+#: Game/Levels/Contraction/L07_OnlyOne.lean:58
 msgid "Use §0."
 msgstr ""
 
@@ -2012,11 +2668,21 @@ msgstr ""
 msgid "Which §0 solves §1? Type §2, then your value."
 msgstr ""
 
+#: Game/Levels/Contraction/L08_AnyForce.lean:52
+msgid "With a spring and a damper, the mass forgets its initial state, whatever force acts on it."
+msgstr ""
+
 #: Game/Levels/Stability/L02_SpringDamper.lean:28
 msgid "With a spring and a damper, the matrix is always Hurwitz."
 msgstr ""
 
-#: Game.lean:20
+#. §0: `apply`
+#. §1: `_ «{w}» «{hs}»`
+#: Game/Levels/Contraction/L08_AnyForce.lean:58
+msgid "Work backwards: §0, then the theorem from the inventory, then §1."
+msgstr ""
+
+#: Game.lean:21
 msgid "You completed all the worlds. Thank you for playing!"
 msgstr ""
 
@@ -2060,9 +2726,29 @@ msgid "You have proved this before! Use §0 like a function, followed by the pro
 "of its two hypotheses."
 msgstr ""
 
+#. §0: `a ≤ «{t}»`
+#. §1: `«{ht}»`
+#. §2: `obtain ⟨hat, htb⟩ := «{ht}»`
+#: Game/Levels/Contraction/L04_NeverApart.lean:48
+msgid "You need §0, which is hidden in §1. Unpack it: §2."
+msgstr ""
+
+#. §0: `IsContractingOn`
+#. §1: `intro`
+#: Game/Levels/Contraction/L02_SmallerRegion.lean:51
+msgid "You proved a general property of a definition. It holds for *every* system, although you know nothing about its\n"
+"equations.\n"
+"\n"
+"This pattern is common: to prove §0, take the motions with §1. To use it, supply the motions."
+msgstr ""
+
 #. §0: `exact cart_controllable`
 #: Game/Levels/Controllability/L08_RankOfCart.lean:24
 msgid "You proved this before: §0."
+msgstr ""
+
+#: Game/Levels/Contraction/L08_AnyForce.lean:60
+msgid "You proved this in the world *Continuous-Time Stability*. Which of your theorems was it?"
 msgstr ""
 
 #. §0: `cart_controllable`
@@ -2091,6 +2777,14 @@ msgid "You showed that §0 and §1 are *sufficient* for the matrix of the spring
 "You have already proved one direction, so do not prove it again: use §7."
 msgstr ""
 
+#. §0: `contraction_bound`
+#: Game/Levels/Contraction/L01_Reading.lean:92
+msgid "You used the definition as a function: motions in, inequality out.\n"
+"\n"
+"The result is now in your inventory as §0. It says the same as the definition, but without the\n"
+"region. We will use it in most of the following levels."
+msgstr ""
+
 #. §0: `ext i`
 #. §1: `fin_cases i`
 #. §2: `simp`
@@ -2109,14 +2803,24 @@ msgstr ""
 #: Game/Doc/Theorems.lean:13
 #: Game/Doc/Theorems.lean:16
 #: Game/Levels/Stability/L08_PositiveDefinite.lean:25
+#: Game/Levels/Contraction/L03_SameFuture.lean:22
+#: Game/Levels/Contraction/L04_NeverApart.lean:26
+#: Game/Levels/Contraction/L07_OnlyOne.lean:23
+#: Game/Levels/Contraction/L07_OnlyOne.lean:26
+#: Game/Levels/Contraction/L07_OnlyOne.lean:29
 msgid "§0"
 msgstr ""
 
 #. §0: `have h := proof`
 #. §1: `proof`
 #. §2: `h`
+#. §3: `have h : P`
+#. §4: `P`
+#. §5: `h`
 #: Game/Doc/Tactics.lean:71
-msgid "§0 adds the fact shown by §1 to your context, under the name §2."
+msgid "§0 adds the fact shown by §1 to your context, under the name §2.\n"
+"\n"
+"§3 states an intermediate result §4. You prove it first, and then it is in your context as §5."
 msgstr ""
 
 #. §0: `ext`
@@ -2140,6 +2844,50 @@ msgstr ""
 msgid "§0 closes the goal when §1 is precisely a proof of it."
 msgstr ""
 
+#. §0: `simp`
+#. §1: `0`
+#. §2: `0`
+#. §3: `0`
+#: Game/Levels/Contraction/L03_SameFuture.lean:46
+msgid "§0 did two steps at once: the right-hand side became §1, and a vector whose length is at most §2 is\n"
+"itself §3.\n"
+"\n"
+"You proved that the solutions of contracting systems are *unique*, from nothing but the definition."
+msgstr ""
+
+#. §0: `s.IsInfinitesimallyContractingOn u C c`
+#. §1: `C`
+#. §2: $\\dot x = f(x)$
+#. §3: $(f(x) - f(y))(x - y) \\le -c (x - y)^2$
+#: Game/Levels/Contraction/L05_LocalTest.lean:30
+msgid "§0 is a condition on the right-hand side of the differential equation, in the\n"
+"region §1. For one state, §2, it says §3.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
+#. §0: `nlinarith`
+#. §1: `linarith`
+#. §2: `nlinarith [norm_nonneg x, sq_nonneg y]`
+#: Game/Doc/Tactics.lean:111
+msgid "§0 is like §1, but it also multiplies your hypotheses with each other. You can give it further facts, as\n"
+"in §2."
+msgstr ""
+
+#. §0: `Icc a b`
+#. §1: $[a, b]$
+#. §2: `t ∈ Icc a b`
+#. §3: `a ≤ t ∧ t ≤ b`
+#: Game/Levels/Contraction/L01_Reading.lean:66
+msgid "§0 is the closed interval §1: §2 means §3."
+msgstr ""
+
+#. §0: `Real.exp x`
+#. §1: $e^x$
+#: Game/Levels/Contraction/L01_Reading.lean:63
+msgid "§0 is the exponential function, §1."
+msgstr ""
+
 #. §0: `M *ᵥ x`
 #. §1: `M`
 #. §2: `x`
@@ -2159,10 +2907,54 @@ msgid "§0 is the product of the matrix §1 with the vector §2. Type §3 as §4
 "In Lean, a vector is a function from indices to numbers. The entries of a vector §8 are §9, §10, …: counting starts at §11."
 msgstr ""
 
+#. §0: `s.vectorField u t x`
+#. §1: `x`
+#. §2: `t`
+#. §3: `u`
+#: Game/Levels/Contraction/L06_Equilibrium.lean:22
+msgid "§0 is the right-hand side of the differential equation: the velocity in the state §1 at the time\n"
+"§2, with the input §3.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
+#. §0: `univ`
+#. §1: `x ∈ univ`
+#. §2: `simp`
+#: Game/Levels/Contraction/L01_Reading.lean:69
+msgid "§0 is the set of everything: §1 always holds, and §2 proves it."
+msgstr ""
+
 #. §0: `ContinuousLyapunovEquation A P Q`
 #. §1: `P * A + Aᵀ * P = -Q`
 #: Game/Levels/Stability/L07_LyapunovEquation.lean:34
 msgid "§0 means §1.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
+#. §0: `s.IsContractingOn u C d c`
+#. §1: ```
+#. ∀ t₀, ∀ t₁ > t₀, ∀ x y : ℝ → E,
+#. s.IsTrajectoryOn u x (Icc t₀ t₁) →
+#. s.IsTrajectoryOn u y (Icc t₀ t₁) →
+#. (∀ t ∈ Icc t₀ t₁, x t ∈ C) →
+#. (∀ t ∈ Icc t₀ t₁, y t ∈ C) →
+#. ∀ t ∈ Icc t₀ t₁,
+#.   d (x t) (y t) ≤
+#.     exp (-c * (t - t₀)) * d (x t₀) (y t₀)
+#. ```
+#. §2: `C`
+#. §3: `d`
+#. §4: $e^{-c (t - t_0)}$
+#. §5: `c`
+#: Game/Levels/Contraction/L01_Reading.lean:42
+msgid "§0 means:\n"
+"\n"
+"§1\n"
+"\n"
+"For any two motions with the same input, which stay in the region §2, the distance §3 is at most §4\n"
+"times the distance at the start. If §5 is positive, they approach each other exponentially.\n"
 "\n"
 "From ControlLib."
 msgstr ""
@@ -2197,7 +2989,7 @@ msgstr ""
 
 #. §0: `linarith`
 #. §1: `x * y`
-#: Game/Doc/Tactics.lean:90
+#: Game/Doc/Tactics.lean:94
 msgid "§0 proves equalities and inequalities by adding up multiples of those in your context. It also\n"
 "closes any goal if your hypotheses contradict each other in this way.\n"
 "\n"
@@ -2235,8 +3027,15 @@ msgstr ""
 #. §1: `f`
 #. §2: `unfold f at h`
 #. §3: `h`
-#: Game/Doc/Tactics.lean:98
+#: Game/Doc/Tactics.lean:102
 msgid "§0 replaces the name §1 by its definition. §2 does it in the hypothesis §3."
+msgstr ""
+
+#. §0: `D ⊆ C`
+#. §1: `D`
+#. §2: `C`
+#: Game/Levels/Contraction/L02_SmallerRegion.lean:22
+msgid "§0 says that every element of §1 is an element of §2."
 msgstr ""
 
 #. §0: `sys.zeroInput.LocallyExponentiallyStable 0`
@@ -2247,6 +3046,17 @@ msgstr ""
 #: Game/Levels/Stability/L06_Motion.lean:36
 msgid "§0 says that there are §1 such that all solutions\n"
 "without input which start near §2 satisfy §3 for §4.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
+#. §0: `s.IsTrajectoryOn u x I`
+#. §1: `x`
+#. §2: `s`
+#. §3: `u`
+#. §4: `I`
+#: Game/Levels/Contraction/L01_Reading.lean:35
+msgid "§0 says that §1 is a solution of the system §2 with the input §3, for all times in §4.\n"
 "\n"
 "From ControlLib."
 msgstr ""
@@ -2281,7 +3091,7 @@ msgstr ""
 #. §4: `P ↔ Q`
 #. §5: `P → Q`
 #. §6: `Q → P`
-#: Game/Doc/Tactics.lean:82
+#: Game/Doc/Tactics.lean:86
 msgid "§0 splits a goal that consists of two parts:\n"
 "\n"
 "* §1 becomes the goals §2 and §3;\n"
@@ -2314,4 +3124,24 @@ msgstr ""
 #. §0: `(M * N) i j = ∑ k, M i k * N k j`
 #: Game/Levels/Stability/L07_LyapunovEquation.lean:41
 msgid "§0: an entry of a product of matrices."
+msgstr ""
+
+#. §0: `exists_isContractingOn_of_isHurwitz A w hs hA`
+#. §1: `hs`
+#. §2: $\\dot x = A x + w(t)$
+#. §3: `hA : IsHurwitz A`
+#. §4: `P`
+#. §5: `c > 0`
+#. §6: $\\sqrt{(x - y)^\\top P (x - y)}$
+#: Game/Levels/Contraction/L08_AnyForce.lean:33
+msgid "§0: if §1 says that the system is §2, and\n"
+"§3, then there are a positive definite §4 and a rate §5, such that the system is contracting in\n"
+"the distance §6.\n"
+"\n"
+"From ControlLib."
+msgstr ""
+
+#. §0: `norm_nonneg v : 0 ≤ ‖v‖`
+#: Game/Levels/Contraction/L04_NeverApart.lean:29
+msgid "§0: the length of a vector is not negative."
 msgstr ""
