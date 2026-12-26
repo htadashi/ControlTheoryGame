@@ -1,5 +1,8 @@
 # Control Theory Game
 
+**[▶ Play online](https://adam.math.hhu.de/g/htadashi/controltheorygame)**, in your browser, with nothing to
+install.
+
 Learn the [Lean](https://lean-lang.org) proof assistant by doing control theory. The game is meant for
 people who have seen linear systems, but not Lean. Each tactic is introduced when a control problem
 calls for it.
