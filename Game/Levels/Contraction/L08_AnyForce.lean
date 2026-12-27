@@ -62,14 +62,20 @@ Statement {m p : ℕ} {s : ContinuousSystem (Fin 2 → ℝ) (Fin m → ℝ) (Fin
   exact isHurwitz_springDamper hk hd
 
 Conclusion "
-**World complete!** Two masses with the same spring, the same damper and the same wind will move in the same way after a
-while, wherever they started. You showed this without knowing the wind.
+**World complete!** Take two masses with the same spring, the same damper and the same wind. The wind can keep both of
+them moving forever. But it acts on both in the same way, so their separation decays exponentially, wherever they
+started. You showed this without knowing the wind.
 
 The proof joins two worlds: your theorem `isHurwitz_springDamper`, and contraction theory from ControlLib.
 
-You have also seen how a theory grows from a definition. From `IsContractingOn` you derived that motions are unique and,
-if the rate is positive, that they approach the equilibrium and that there is only one. None of this is written in the
-definition, and it holds for *every* system that satisfies it, not only for one example.
+You have also seen how a theory grows from a definition. For systems that are contracting in the usual length, with a
+positive rate, you showed:
+
+* *if* there is an equilibrium, all motions approach it exponentially;
+* there cannot be a second one.
+
+You did not show that an equilibrium exists, and in the wind there may be none. Contraction does not need one: it
+compares the motions with each other.
 "
 
 NewDefinition VectorNorm.weightedEuclidean

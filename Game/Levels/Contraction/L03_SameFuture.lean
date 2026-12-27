@@ -12,7 +12,7 @@ For contracting systems, it is simple. If two motions start together, their dist
 only be a multiple of `0` later.
 
 Turn this into a proof. Take a time `t` in the interval, and get the inequality at this time from
-`contraction_bound`. As before, use it like a function:
+`contraction_bound`. This time you want the bound at one particular time, so you also supply `t` and `ht`:
 
 `have h1 := contraction_bound hcon hab hx hy t ht`
 

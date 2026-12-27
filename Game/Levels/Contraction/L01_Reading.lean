@@ -24,7 +24,11 @@ In this level the interval is `Icc a b`, so `t₀` is `a` and `t₁` is `b`. The
 writes as `fun x y => ‖x - y‖`. The region is `univ`, the whole state space, so the two conditions about the region
 are trivial. You prove them on the spot, by writing `(by simp)`.
 
-So `hcon` wants, in this order: `a`, `b`, `hab`, `x`, `y`, `hx`, `hy`, `(by simp)` and `(by simp)`.
+So give `hcon`, in this order: `a`, `b`, `hab`, `x`, `y`, `hx`, `hy`, `(by simp)` and `(by simp)`.
+
+**Stop here**, although the definition goes on with `∀ t ∈ Icc a b, …`. Your goal starts in the same way, so `exact`
+can use the whole remaining statement. You would add a time `t` and a proof `ht` only to get the bound at *one*
+particular time. You will do this in level 3.
 "
 
 /--
@@ -85,7 +89,7 @@ Statement contraction_bound {n m p : ℕ}
     (hcon : s.IsContractingOn u univ (fun x y => ‖x - y‖) c) (hab : a < b)
     {x y : ℝ → Fin n → ℝ} (hx : s.IsTrajectoryOn u x (Icc a b)) (hy : s.IsTrajectoryOn u y (Icc a b)) :
     ∀ t ∈ Icc a b, ‖x t - y t‖ ≤ Real.exp (-c * (t - a)) * ‖x a - y a‖ := by
-  Hint "Use `exact`, followed by `{hcon}` and everything it wants."
+  Hint "Use `exact`, followed by `{hcon}` and the nine arguments."
   Hint (hidden := true) "Type `exact {hcon} a b {hab} x y {hx} {hy} (by simp) (by simp)`."
   exact hcon a b hab x y hx hy (by simp) (by simp)
 

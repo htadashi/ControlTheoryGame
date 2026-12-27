@@ -10,11 +10,11 @@ is zero at all times. In ControlLib, the right-hand side is `s.vectorField u t`,
 
 `hq : ∀ t, s.vectorField u t q = 0`
 
-Contraction compares two motions, but `q` is only a point. The trick: a system that starts in an equilibrium stays
-there. This is a motion as well, a very boring one! Its function is `fun _ => q`, which returns `q` at every time.
+Contraction compares two motions, but `q` is only a point. The trick is to turn it into a motion, a very boring one: the
+constant function `fun _ => q`, which returns `q` at every time. Its velocity is zero, and so is the right-hand side at
+`q`. So this function is *one* solution of the differential equation.
 
-ControlLib knows this fact. The theorem is called `isTrajectoryOn_const`, and `isTrajectoryOn_const hq` says that this
-constant function is a motion.
+ControlLib has this as a theorem: `isTrajectoryOn_const hq` says that the constant function is a motion.
 
 So compare `x` with the constant motion, using `contraction_bound`.
 "
@@ -60,7 +60,8 @@ Conclusion "
 For a positive rate `c`, this is global exponential stability of the equilibrium, for *nonlinear* systems. You needed
 no Lyapunov function and no eigenvalues.
 
-The corollary is one line long, because the idea is in the statement: an equilibrium is a constant motion.
+The corollary is one line long, because the idea is in the choice of the second motion: an equilibrium provides a constant
+one.
 "
 
 NewDefinition ContinuousSystem.vectorField

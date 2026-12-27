@@ -14,8 +14,14 @@ reads
 
 $$(f(x) - f(y))\\,(x - y) \\le -c\\,(x - y)^2 \\quad \\text{for all } x, y.$$
 
-It says that at each moment, the velocities push the two states towards each other. For several states there is a
-similar condition. ControlLib calls it `IsInfinitesimallyContractingOn`, and has two theorems about it:
+The rate `c` can have any sign, and the sign tells you what the test guarantees:
+
+* `c > 0`: the separation of two motions shrinks exponentially;
+* `c = 0`: the separation cannot grow;
+* `c < 0`: the separation may grow, but at most like $e^{|c|\\, t}$.
+
+For several states, and for systems that depend on time, there is a similar condition, which must hold at *almost every*
+time. ControlLib calls it `IsInfinitesimallyContractingOn`, and has two theorems about it:
 
 * `isContractingOn`: the test implies that the system is contracting. This is the main theorem of the theory.
 * `weaken`: if the test holds with the rate `c`, it also holds with any smaller rate.
@@ -66,6 +72,9 @@ Statement {n m p : ℕ}
 
 Conclusion "
 An engineer rarely needs the best rate, but one that is good enough. Your corollary provides it.
+
+Note that `r` can even be negative. The statement remains true, but it says less: it only limits how fast two motions
+can move apart.
 
 The dot is worth remembering. `hloc.weaken hr` means: take the theorem `weaken` that belongs to the statement which `hloc`
 proves. In one line, your proof is `exact (hloc.weaken hr).isContractingOn`.

@@ -2,13 +2,13 @@ import Game.Levels.Contraction.L06_Equilibrium
 
 World "Contraction"
 Level 7
-Title "There can be only one"
+Title "At most one equilibrium"
 
 Introduction "
 A light switch has two equilibria, *on* and *off*. Can a contracting system have two equilibria `q` and `r`, if its rate
 is positive?
 
-No. Both are constant motions, so their distance would have to shrink. But it stays the same! The only way out is that
+No. Both give a constant motion, so the distance of the two motions would have to shrink. But it stays the same! The only way out is that
 the distance is zero.
 
 This time, plan the proof with three intermediate results:
