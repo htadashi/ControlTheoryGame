@@ -42,3 +42,26 @@ https://adam.math.hhu.de/import. Repeat this for every update.
 - **Notation:** discrete-time systems are written $x_{k+1} = A x_k + B u_k$, and time is called `k` in Lean,
   too. Continuous-time systems are written $\dot x = A x + B u$. ControlLib's `IsControllable`
   numbers the inputs backwards: its `u k` is $u_{n-1-k}$.
+
+## Credits and citation
+
+The game builds on ControlLib. If you use the game in your work, please also cite the library:
+
+```bibtex
+@misc{AG-GJP-FB:26-ControlLib,
+  author       = {Anand Gokhale and George J. Pappas and Francesco Bullo},
+  title        = {{ControlLib}: A Formal Library for Control Theory in {Lean 4}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/AnandGokhale/ControlLib}},
+  note         = {Version 1.0.0}
+}
+```
+
+The way Lean is introduced along with the subject is inspired by the
+[Real Analysis Game](https://github.com/alexkontorovich/realanalysisgame), by Alex Kontorovich.
+
+## License
+
+The game is available under the MIT license, see [LICENSE](LICENSE). It started from the
+[GameSkeleton](https://github.com/hhu-adam/GameSkeleton) template, by Jon Eugster. ControlLib is a separate project,
+under the Apache 2.0 license.
