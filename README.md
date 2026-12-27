@@ -12,8 +12,9 @@ calls for it.
 | Closing the Loop | Feedback, equilibria, pole placement, free response, stabilizing an unstable plant |
 | Controllability | Steering a cart, an uncontrollable tank, Kalman's rank test, changing an actuator |
 | Continuous-Time Stability | Poles, an inverted pendulum with PD control, exponential stability, Lyapunov certificates |
+| Contraction | Reading a definition, and deriving its consequences: uniqueness, equilibria, arbitrary external forces |
 
-The definitions of controllability and stability, and the main theorems about them, come from
+The definitions of controllability, stability and contraction, and the main theorems about them, come from
 [ControlLib](https://github.com/AnandGokhale/ControlLib).
 The game runs on [lean4game](https://github.com/leanprover-community/lean4game).
 

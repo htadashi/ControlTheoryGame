@@ -1,6 +1,7 @@
 import Game.Levels.Feedback
 import Game.Levels.Controllability
 import Game.Levels.Stability
+import Game.Levels.Contraction
 
 Title "Control Theory Game"
 
@@ -28,7 +29,7 @@ Info "
 
 ## Credits
 
-* The definitions of controllability and stability, the rank test, and the theorems about stability come from
+* The definitions of controllability, stability and contraction, and the main theorems about them, come from
   [ControlLib](https://github.com/AnandGokhale/ControlLib), by Anand Gokhale, George J. Pappas and
   Francesco Bullo (Apache 2.0 license).
 * The way Lean is introduced along with the subject is inspired by the
@@ -39,13 +40,13 @@ Info "
 
 Languages "en"
 CaptionShort "Prove that your controller works."
-CaptionLong "Learn Lean by doing control theory: close a feedback loop, stabilize an unstable plant, find out which systems can be controlled, and prove stability with poles and Lyapunov certificates. No experience with Lean needed."
+CaptionLong "Learn Lean by doing control theory: close a feedback loop, stabilize an unstable plant, find out which systems can be controlled, prove stability with poles and Lyapunov certificates, and develop contraction theory from its definition. No experience with Lean needed."
 Prerequisites "Basic linear systems: states, inputs, feedback, matrices"
 CoverImage "images/cover.png"
 
-Dependency Feedback → Controllability → Stability
+Dependency Feedback → Controllability → Stability → Contraction
 
-open LinearSystems Matrix
+open LinearSystems Matrix Set ContinuousSystem
 
 /-! Build the game. Show's warnings if it found a problem with your game. -/
 MakeGame
