@@ -57,8 +57,14 @@ The game builds on ControlLib. If you use the game in your work, please also cit
 }
 ```
 
+The game runs on [lean4game](https://github.com/leanprover-community/lean4game), developed by Alexander Bentkamp, Jon
+Eugster and Marcus Zibrowius. It is hosted on the public [Lean Game Server](https://adam.math.hhu.de) at Heinrich Heine
+University Düsseldorf. Many thanks to them for making both available to the community!
+
 The way Lean is introduced along with the subject is inspired by the
 [Real Analysis Game](https://github.com/alexkontorovich/realanalysisgame), by Alex Kontorovich.
+
+This is an independent project. It is not affiliated with or endorsed by the projects and institutions named above.
 
 ## License
 
