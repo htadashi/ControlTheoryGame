@@ -18,7 +18,12 @@ new motor do the same?
 A sequence of inputs is a function of `k`. You write it as `fun k => …`, for example
 `fun k => 2 • u k` to double every input.
 
-Two theorems let you move scalars out of matrix products: `mulVec_smul` and `smul_mulVec`. Give them to
+Two theorems let you move a scalar out of the product of a matrix `M` and a vector `v`:
+
+* `mulVec_smul` says `M *ᵥ (c • v) = c • (M *ᵥ v)`;
+* `smul_mulVec` says `(c • M) *ᵥ v = c • (M *ᵥ v)`.
+
+The names list the operations from the outside to the inside: `mulVec` is `*ᵥ`, and `smul` is `•`. Give both to
 `simp`, together with the hypothesis that `c` is not zero.
 "
 

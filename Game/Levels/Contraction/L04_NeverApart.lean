@@ -16,11 +16,13 @@ This proof has an intermediate result, and you can state it as its own goal:
 
 `have h2 : Real.exp (-c * (t - a)) ≤ 1`
 
-You prove it first, and then it is in your context as `h2`.
+You prove it first, and then it is in your context as `h2`. For the proof, there is the theorem `Real.exp_le_one_iff`.
+It says `Real.exp x ≤ 1 ↔ x ≤ 0`, so `rw` turns the claim into one about the exponent.
 
 The last step multiplies an inequality by a length. This is beyond `linarith`, which only *adds* inequalities. Its
 stronger brother `nlinarith` also tries products. You can give it facts that help, in brackets. Here it needs to know
-that a length is not negative, which is the theorem `norm_nonneg`.
+that a length is not negative, which is the theorem
+`norm_nonneg v : 0 ≤ ‖v‖`.
 "
 
 /-- `Real.exp x ≤ 1 ↔ x ≤ 0` -/
@@ -43,7 +45,7 @@ Statement {n m p : ℕ}
   have h1 := contraction_bound hcon hab hx hy t ht
   Hint (strict := true) "Now state the intermediate result: `have h2 : Real.exp (-c * ({t} - a)) ≤ 1`."
   have h2 : Real.exp (-c * (t - a)) ≤ 1
-  · Hint "The theorem `Real.exp_le_one_iff` turns this into a statement about the exponent."
+  · Hint "Turn this into a statement about the exponent: `rw [Real.exp_le_one_iff]`."
     rw [Real.exp_le_one_iff]
     Hint "You need `a ≤ {t}`, which is hidden in `{ht}`. Unpack it: `obtain ⟨hat, htb⟩ := {ht}`."
     obtain ⟨hat, htb⟩ := ht

@@ -17,7 +17,11 @@ This time, plan the proof with three intermediate results:
 2. `h2`: the factor $e^{-c (1 - 0)}$ is smaller than `1`;
 3. `h3`: therefore, the distance `‖q - r‖` is at most `0`.
 
-For the interval, you need a proof of `0 < 1`. This is the theorem `zero_lt_one`.
+You need three theorems from the library:
+
+* `zero_lt_one` says `0 < 1`, for the interval;
+* `Real.exp_lt_one_iff` says `Real.exp x < 1 ↔ x < 0`, for `h2`;
+* `norm_le_zero_iff` says `‖v‖ ≤ 0 ↔ v = 0`, for the end.
 "
 
 /-- `zero_lt_one : 0 < 1` -/

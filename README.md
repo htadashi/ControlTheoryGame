@@ -36,6 +36,8 @@ https://adam.math.hhu.de/import. Repeat this for every update.
   ControlLib version in `lakefile.lean` together.
 - **Downloading Mathlib:** use `lake exe cache get $(python3 scripts/mathlib_imports.py)`, as the CI does. With
   this version of Mathlib, `lake exe cache get Game` finds nothing, and Mathlib would be compiled from source.
+- **Theorems:** when a theorem from the library first appears, the level says what it states. The inventory alone is
+  not enough, since beginners do not know that they should look there.
 - **Formulas:** if a `$$` formula spans several lines, put both `$$` on lines of their own. Otherwise the
   game does not render it.
 - **Not equal:** write `x ≠ 0` as code. The game displays `\neq` in formulas incorrectly.

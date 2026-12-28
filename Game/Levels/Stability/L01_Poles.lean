@@ -24,8 +24,16 @@ says
 So `rw` can replace the goal by two conditions, joined by `∧`, which means *and*. To prove an *and*, use
 `constructor`. It splits the goal in two, which you then prove one after the other.
 
-Finally, tell `simp` how to compute the determinant and the trace of a 2×2 matrix, with the theorems
-`det_fin_two` and `trace_fin_two`.
+Finally, `simp` needs to know how to compute a determinant and a trace. The library has two theorems for 2×2
+matrices, which you give to `simp` in brackets:
+
+* `det_fin_two` says `A.det = A 0 0 * A 1 1 - A 0 1 * A 1 0`;
+* `trace_fin_two` says `A.trace = A 0 0 + A 1 1`.
+
+Here `A 0 1` is the entry of `A` in row `0` and column `1`. Counting starts at `0`, as for vectors.
+
+The names follow a pattern: `fin_two` means that the indices are in `Fin 2`, that is, `0` and `1`. You find all
+theorems in your inventory. Click on one to see what it says.
 "
 
 /-- A matrix is *Hurwitz* if all its eigenvalues have a negative real part. From ControlLib. -/
