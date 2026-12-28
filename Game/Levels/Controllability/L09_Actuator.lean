@@ -12,7 +12,7 @@ negative (somebody swapped the wires), but not zero.
 
 Show that the machine is still controllable, whatever its size.
 
-**Idea.** Take a target `x`. The old motor could reach it with some inputs `u`. Which commands make the
+**Idea.** Take a target `x`, with `intro x`. The old motor could reach it with some inputs `u`. Which commands make the
 new motor do the same?
 
 A sequence of inputs is a function of `k`. You write it as `fun k => …`, for example
@@ -32,7 +32,7 @@ open LinearSystems Matrix
 /-- Scaling the actuator by `c ≠ 0` preserves controllability. -/
 Statement {n m : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin m) ℝ) (c : ℝ)
     (hc : c ≠ 0) (h : IsControllable A B) : IsControllable A (c • B) := by
-  Hint (hidden := true) "Take an arbitrary target state: `intro x`."
+  Hint "Take an arbitrary target state: `intro x`."
   intro x
   Hint "How did the old motor reach `{x}`? The fact `{h} {x}` says that suitable inputs exist. Unpack
   them with `obtain`, as you did for the lonely tank."

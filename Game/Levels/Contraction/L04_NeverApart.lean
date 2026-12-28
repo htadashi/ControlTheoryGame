@@ -12,7 +12,8 @@ On paper: $e^{-c(t - a)} \\le 1$, because the exponent is not positive. So
 
 $$\\|x(t) - y(t)\\| \\le e^{-c (t-a)}\\, \\|x(a) - y(a)\\| \\le \\|x(a) - y(a)\\|.$$
 
-This proof has an intermediate result, and you can state it as its own goal:
+Start as in the last level, with `intro t ht` and `contraction_bound`. Then this proof has an intermediate result, and you
+can state it as its own goal:
 
 `have h2 : Real.exp (-c * (t - a)) ≤ 1`
 
@@ -39,7 +40,7 @@ Statement {n m p : ℕ}
     (hcon : s.IsContractingOn u univ (fun x y => ‖x - y‖) c) (hc : 0 ≤ c) (hab : a < b)
     {x y : ℝ → Fin n → ℝ} (hx : s.IsTrajectoryOn u x (Icc a b)) (hy : s.IsTrajectoryOn u y (Icc a b)) :
     ∀ t ∈ Icc a b, ‖x t - y t‖ ≤ ‖x a - y a‖ := by
-  Hint (hidden := true) "Start as in the last level: `intro t ht`."
+  Hint "Start as in the last level: `intro t ht`."
   intro t ht
   Hint (strict := true) (hidden := true) "Use `have h1 := contraction_bound {hcon} {hab} {hx} {hy} {t} {ht}`."
   have h1 := contraction_bound hcon hab hx hy t ht

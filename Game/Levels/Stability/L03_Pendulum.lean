@@ -15,9 +15,10 @@ $$
 
 Can friction alone keep it upright? Show that the matrix is *not* Hurwitz, whatever `c` is.
 
-You know how to prove a *not*: assume the opposite, and look for a contradiction. Two things are new.
+You know how to prove a *not*: assume the opposite, and look for a contradiction. So the first step is `intro h`, which
+gives you the hypothesis `h`, saying that the matrix *is* Hurwitz. After that, two things are new.
 
-* `rw [isHurwitz_fin_two_iff] at h` rewrites the hypothesis `h` instead of the goal.
+* `rw [isHurwitz_fin_two_iff] at h` rewrites this hypothesis instead of the goal.
 * `linarith` proves inequalities by combining those in your context. It also finds contradictions: if two
   hypotheses cannot both be true, `linarith` closes the goal.
 
@@ -28,7 +29,7 @@ open LinearSystems Matrix
 
 /-- Friction alone cannot make the matrix of an inverted pendulum Hurwitz. -/
 Statement (g c : ℝ) (hg : 0 < g) : ¬ IsHurwitz !![0, 1; g, -c] := by
-  Hint (hidden := true) "Assume the opposite: `intro h`."
+  Hint "Assume the opposite: `intro h`."
   intro h
   Hint "Find out what `{h}` says about the matrix: `rw [isHurwitz_fin_two_iff] at {h}`."
   rw [isHurwitz_fin_two_iff] at h
