@@ -20,16 +20,16 @@ can state it as its own goal:
 You prove it first, and then it is in your context as `h2`. For the proof, there is the theorem `Real.exp_le_one_iff`.
 It says `Real.exp x ≤ 1 ↔ x ≤ 0`, so `rw` turns the claim into one about the exponent.
 
-The last step multiplies an inequality by a length. This is beyond `linarith`, which only *adds* inequalities. Its
+The last step multiplies an inequality by a norm. This is beyond `linarith`, which only *adds* inequalities. Its
 stronger brother `nlinarith` also tries products. You can give it facts that help, in brackets. Here it needs to know
-that a length is not negative, which is the theorem
+that a norm is not negative, which is the theorem
 `norm_nonneg v : 0 ≤ ‖v‖`.
 "
 
 /-- `Real.exp x ≤ 1 ↔ x ≤ 0` -/
 TheoremDoc Real.exp_le_one_iff as "Real.exp_le_one_iff" in "Real"
 
-/-- `norm_nonneg v : 0 ≤ ‖v‖`: the length of a vector is not negative. -/
+/-- `norm_nonneg v : 0 ≤ ‖v‖`: the norm of a vector is not negative. -/
 TheoremDoc norm_nonneg as "norm_nonneg" in "Real"
 
 open Set ContinuousSystem

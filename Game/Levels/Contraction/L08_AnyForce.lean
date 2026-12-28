@@ -16,9 +16,9 @@ $$
 There may be no equilibrium at all, so *exponentially stable* makes no sense here. But we can still ask whether the mass
 forgets its initial state. Show that the system is **contracting**, whatever the wind does.
 
-There is one subtlety: in the usual length $\\|x\\|$, the distance can grow for a moment. We need a better distance, and you
+There is one subtlety: in the maximum norm $\\|x\\|$, the distance can grow for a moment. We need a better distance, and you
 know it already! The energy of a Lyapunov certificate is $x^\\top P x$, and its square root
-$\\sqrt{x^\\top P x}$ is a length. ControlLib calls it `weightedEuclidean hP`. Here `hP` is the proof that `P` is positive definite.
+$\\sqrt{x^\\top P x}$ is a norm. ControlLib calls it `weightedEuclidean hP`. Here `hP` is the proof that `P` is positive definite.
 
 ControlLib has a theorem which finds such a `P`: `exists_isContractingOn_of_isHurwitz`. It is in your inventory, and it
 wants
@@ -41,7 +41,7 @@ TheoremDoc ContinuousSystem.exists_isContractingOn_of_isHurwitz as "exists_isCon
   "Contraction"
 
 /--
-If `hP : P.PosDef`, then `VectorNorm.weightedEuclidean hP x` is the weighted length $\sqrt{x^\top P x}$.
+If `hP : P.PosDef`, then `VectorNorm.weightedEuclidean hP x` is the weighted norm $\sqrt{x^\top P x}$.
 
 From ControlLib.
 -/
@@ -68,7 +68,7 @@ started. You showed this without knowing the wind.
 
 The proof joins two worlds: your theorem `isHurwitz_springDamper`, and contraction theory from ControlLib.
 
-You have also seen how a theory grows from a definition. For systems that are contracting in the usual length, with a
+You have also seen how a theory grows from a definition. For systems that are contracting in the maximum norm, with a
 positive rate, you showed:
 
 * *if* there is an equilibrium, all motions approach it exponentially;

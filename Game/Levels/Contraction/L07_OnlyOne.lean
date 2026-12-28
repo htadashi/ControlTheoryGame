@@ -54,10 +54,10 @@ Statement {n m p : ℕ}
     linarith
   Hint (strict := true) "Now the third result: `have h3 : ‖q - r‖ ≤ 0`."
   have h3 : ‖q - r‖ ≤ 0
-  · Hint (hidden := true) "As in level 4, `nlinarith` needs to know that a length is not negative:
+  · Hint (hidden := true) "As in level 4, `nlinarith` needs to know that a norm is not negative:
     `nlinarith [norm_nonneg (q - r)]`."
     nlinarith [norm_nonneg (q - r)]
-  Hint (strict := true) "A vector of length zero is zero. Use `rw [norm_le_zero_iff, sub_eq_zero] at {h3}`."
+  Hint (strict := true) "A vector with norm zero is zero. Use `rw [norm_le_zero_iff, sub_eq_zero] at {h3}`."
   rw [norm_le_zero_iff, sub_eq_zero] at h3
   Hint (hidden := true) "Use `exact {h3}`."
   exact h3

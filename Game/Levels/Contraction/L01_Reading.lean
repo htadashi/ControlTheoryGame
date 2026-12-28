@@ -20,15 +20,15 @@ If the rate `c` is positive, this factor goes to zero: all motions approach each
 A chain of `∀` and `→` works like a **function**. If `hcon` is a proof that the system is contracting, give it the
 interval, the motions, and a proof of each *if*. You get back the inequality!
 
-In this level the interval is `Icc a b`, so `t₀` is `a` and `t₁` is `b`. The distance is $\\|x - y\\|$, which Lean
-writes as `fun x y => ‖x - y‖`. The region is `univ`, the whole state space, so the two conditions about the region
-are trivial. You prove them on the spot, by writing `(by simp)`.
+**This level.** We use the definition with these choices:
 
-So give `hcon`, in this order: `a`, `b`, `hab`, `x`, `y`, `hx`, `hy`, `(by simp)` and `(by simp)`.
+* the interval is `Icc a b`, that is, $[a, b]$. The name stands for *interval, closed, closed*, since both ends belong
+  to it;
+* the distance is `fun x y => ‖x - y‖`, the norm of $x - y$. For the vectors in this game, Lean uses the *maximum
+  norm*: `‖v‖` is the largest absolute value of the entries of `v`;
+* the region is `univ`, the whole state space.
 
-**Stop here**, although the definition goes on with `∀ t ∈ Icc a b, …`. Your goal starts in the same way, so `exact`
-can use the whole remaining statement. You would add a time `t` and a proof `ht` only to get the bound at *one*
-particular time. You will do this in level 3.
+You do not need to supply everything at once. Give `hcon` a few arguments at a time, and look at what remains.
 "
 
 /--
@@ -89,12 +89,29 @@ Statement contraction_bound {n m p : ℕ}
     (hcon : s.IsContractingOn u univ (fun x y => ‖x - y‖) c) (hab : a < b)
     {x y : ℝ → Fin n → ℝ} (hx : s.IsTrajectoryOn u x (Icc a b)) (hy : s.IsTrajectoryOn u y (Icc a b)) :
     ∀ t ∈ Icc a b, ‖x t - y t‖ ≤ Real.exp (-c * (t - a)) * ‖x a - y a‖ := by
-  Hint "Use `exact`, followed by `{hcon}` and the nine arguments."
-  Hint (hidden := true) "Type `exact {hcon} a b {hab} x y {hx} {hy} (by simp) (by simp)`."
-  exact hcon a b hab x y hx hy (by simp) (by simp)
+  Hint (strict := true) "First the interval: `a`, `b`, and the proof `{hab}` that `a < b`. Type
+  `have h1 := {hcon} a b {hab}`."
+  have h1 := hcon a b hab
+  Hint (strict := true) "Look at `{h1}`. It starts with `∀ (x y …)`, and then wants to know that both follow the system. So
+  supply the two motions, and the proofs `{hx}` and `{hy}`: `have h2 := {h1} x y {hx} {hy}`."
+  have h2 := h1 x y hx hy
+  Hint (strict := true) "Now `{h2}` wants to know that both motions stay in `univ`. Every point is in `univ`, and this is so
+  simple that you can prove it on the spot, with `(by simp)`. Do it once for each motion:
+  `have h3 := {h2} (by simp) (by simp)`."
+  have h3 := h2 (by simp) (by simp)
+  Hint (strict := true) "Compare `{h3}` with the goal. There is only one difference: `{h3}` contains
+  `(fun x y => ‖x - y‖) (x t) (y t)`. This is the distance function, applied to `x t` and `y t`, so it is just
+  `‖x t - y t‖`. Lean knows that, too."
+  Hint (strict := true) (hidden := true) "Type `exact {h3}`."
+  exact h3
 
 Conclusion "
-You used the definition as a function: motions in, inequality out.
+You used the definition as a function: motions in, inequality out. Each argument removed one `∀` or one *if*, until only
+the inequality was left.
+
+Once you are used to it, you can supply everything at once:
+
+`exact hcon a b hab x y hx hy (by simp) (by simp)`
 
 The result is now in your inventory as `contraction_bound`. It says the same as the definition, but without the
 region. We will use it in most of the following levels.

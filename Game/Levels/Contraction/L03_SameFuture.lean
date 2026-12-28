@@ -44,7 +44,7 @@ Statement {n m p : ℕ}
   exact h1
 
 Conclusion "
-`simp` did two steps at once: the right-hand side became `0`, and a vector whose length is at most `0` is
+`simp` did two steps at once: the right-hand side became `0`, and a vector whose norm is at most `0` is
 itself `0`.
 
 You proved that the solutions of contracting systems are *unique*, from nothing but the definition.

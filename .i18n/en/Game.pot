@@ -81,7 +81,7 @@ msgid "**World complete!** Take two masses with the same spring, the same damper
 "\n"
 "The proof joins two worlds: your theorem §0, and contraction theory from ControlLib.\n"
 "\n"
-"You have also seen how a theory grows from a definition. For systems that are contracting in the usual length, with a\n"
+"You have also seen how a theory grows from a definition. For systems that are contracting in the maximum norm, with a\n"
 "positive rate, you showed:\n"
 "\n"
 "* *if* there is an equilibrium, all motions approach it exponentially;\n"
@@ -438,7 +438,7 @@ msgstr ""
 
 #. §0: `rw [norm_le_zero_iff, sub_eq_zero] at «{h3}»`
 #: Game/Levels/Contraction/L07_OnlyOne.lean:60
-msgid "A vector of length zero is zero. Use §0."
+msgid "A vector with norm zero is zero. Use §0."
 msgstr ""
 
 #: Game/Levels/Stability/L01_Poles.lean:63
@@ -489,7 +489,7 @@ msgstr ""
 #. §0: `nlinarith`
 #. §1: `nlinarith [norm_nonneg (q - r)]`
 #: Game/Levels/Contraction/L07_OnlyOne.lean:57
-msgid "As in level 4, §0 needs to know that a length is not negative:\n"
+msgid "As in level 4, §0 needs to know that a norm is not negative:\n"
 "§1."
 msgstr ""
 
@@ -535,9 +535,9 @@ msgid "Back to the mass on a spring with a damper. Now the wind pushes it, with 
 "There may be no equilibrium at all, so *exponentially stable* makes no sense here. But we can still ask whether the mass\n"
 "forgets its initial state. Show that the system is **contracting**, whatever the wind does.\n"
 "\n"
-"There is one subtlety: in the usual length §2, the distance can grow for a moment. We need a better distance, and you\n"
+"There is one subtlety: in the maximum norm §2, the distance can grow for a moment. We need a better distance, and you\n"
 "know it already! The energy of a Lyapunov certificate is §3, and its square root\n"
-"§4 is a length. ControlLib calls it §5. Here §6 is the proof that §7 is positive definite.\n"
+"§4 is a norm. ControlLib calls it §5. Here §6 is the proof that §7 is positive definite.\n"
 "\n"
 "ControlLib has a theorem which finds such a §8: §9. It is in your inventory, and it\n"
 "wants\n"
@@ -657,6 +657,18 @@ msgstr ""
 #: Game/Levels/Contraction/L02_SmallerRegion.lean:34
 msgid "Compare with the last level. The names are up to you, for example\n"
 "§0. Leave the last §1 in the goal."
+msgstr ""
+
+#. §0: `«{h3}»`
+#. §1: `«{h3}»`
+#. §2: `(fun x y => ‖x - y‖) (x t) (y t)`
+#. §3: `x t`
+#. §4: `y t`
+#. §5: `‖x t - y t‖`
+#: Game/Levels/Contraction/L01_Reading.lean:102
+msgid "Compare §0 with the goal. There is only one difference: §1 contains\n"
+"§2. This is the distance function, applied to §3 and §4, so it is just\n"
+"§5. Lean knows that, too."
 msgstr ""
 
 #. §0: `simp [det_fin_two]`
@@ -803,6 +815,16 @@ msgstr ""
 #. §0: `simp [det_fin_two]`
 #: Game/Levels/Stability/L01_Poles.lean:69
 msgid "First the determinant: §0."
+msgstr ""
+
+#. §0: `a`
+#. §1: `b`
+#. §2: `«{hab}»`
+#. §3: `a < b`
+#. §4: `have h1 := «{hcon}» a b «{hab}»`
+#: Game/Levels/Contraction/L01_Reading.lean:92
+msgid "First the interval: §0, §1, and the proof §2 that §3. Type\n"
+"§4."
 msgstr ""
 
 #. §0: `c`
@@ -1024,7 +1046,7 @@ msgstr ""
 #. §1: `VectorNorm.weightedEuclidean hP x`
 #. §2: $\\sqrt{x^\\top P x}$
 #: Game/Levels/Contraction/L08_AnyForce.lean:43
-msgid "If §0, then §1 is the weighted length §2.\n"
+msgid "If §0, then §1 is the weighted norm §2.\n"
 "\n"
 "From ControlLib."
 msgstr ""
@@ -1215,28 +1237,13 @@ msgstr ""
 #. §17: `→`
 #. §18: `hcon`
 #. §19: `Icc a b`
-#. §20: `t₀`
-#. §21: `a`
-#. §22: `t₁`
-#. §23: `b`
-#. §24: $\\|x - y\\|$
-#. §25: `fun x y => ‖x - y‖`
-#. §26: `univ`
-#. §27: `(by simp)`
-#. §28: `hcon`
-#. §29: `a`
-#. §30: `b`
-#. §31: `hab`
-#. §32: `x`
-#. §33: `y`
-#. §34: `hx`
-#. §35: `hy`
-#. §36: `(by simp)`
-#. §37: `(by simp)`
-#. §38: `∀ t ∈ Icc a b, …`
-#. §39: `exact`
-#. §40: `t`
-#. §41: `ht`
+#. §20: $[a, b]$
+#. §21: `fun x y => ‖x - y‖`
+#. §22: $x - y$
+#. §23: `‖v‖`
+#. §24: `v`
+#. §25: `univ`
+#. §26: `hcon`
 #: Game/Levels/Contraction/L01_Reading.lean:8
 msgid "Let us read the definition of §0. It depends on a system §1, an input §2, a region §3,\n"
 "a distance §4 and a rate §5. It says:\n"
@@ -1252,15 +1259,15 @@ msgid "Let us read the definition of §0. It depends on a system §1, an input �
 "A chain of §16 and §17 works like a **function**. If §18 is a proof that the system is contracting, give it the\n"
 "interval, the motions, and a proof of each *if*. You get back the inequality!\n"
 "\n"
-"In this level the interval is §19, so §20 is §21 and §22 is §23. The distance is §24, which Lean\n"
-"writes as §25. The region is §26, the whole state space, so the two conditions about the region\n"
-"are trivial. You prove them on the spot, by writing §27.\n"
+"**This level.** We use the definition with these choices:\n"
 "\n"
-"So give §28, in this order: §29, §30, §31, §32, §33, §34, §35, §36 and §37.\n"
+"* the interval is §19, that is, §20. The name stands for *interval, closed, closed*, since both ends belong\n"
+"  to it;\n"
+"* the distance is §21, the norm of §22. For the vectors in this game, Lean uses the *maximum\n"
+"  norm*: §23 is the largest absolute value of the entries of §24;\n"
+"* the region is §25, the whole state space.\n"
 "\n"
-"**Stop here**, although the definition goes on with §38. Your goal starts in the same way, so §39\n"
-"can use the whole remaining statement. You would add a time §40 and a proof §41 only to get the bound at *one*\n"
-"particular time. You will do this in level 3."
+"You do not need to supply everything at once. Give §26 a few arguments at a time, and look at what remains."
 msgstr ""
 
 #. §0: `unfold ContinuousSystem.IsContractingOn`
@@ -1271,6 +1278,16 @@ msgstr ""
 #. §0: `1`
 #: Game/Levels/Controllability/L06_LonelyTank.lean:32
 msgid "Look at the second tank, the coordinate §0. You did this in the previous level."
+msgstr ""
+
+#. §0: `«{h1}»`
+#. §1: `∀ (x y …)`
+#. §2: `«{hx}»`
+#. §3: `«{hy}»`
+#. §4: `have h2 := «{h1}» x y «{hx}» «{hy}»`
+#: Game/Levels/Contraction/L01_Reading.lean:95
+msgid "Look at §0. It starts with §1, and then wants to know that both follow the system. So\n"
+"supply the two motions, and the proofs §2 and §3: §4."
 msgstr ""
 
 #. §0: `unfold ContinuousLyapunovEquation`
@@ -1508,6 +1525,17 @@ msgstr ""
 #: Game/Levels/Controllability/L05_OneCoordinate.lean:30
 #: Game/Levels/Stability/L05_ExactLimits.lean:30
 msgid "Now §0 is precisely the goal."
+msgstr ""
+
+#. §0: `«{h2}»`
+#. §1: `univ`
+#. §2: `univ`
+#. §3: `(by simp)`
+#. §4: `have h3 := «{h2}» (by simp) (by simp)`
+#: Game/Levels/Contraction/L01_Reading.lean:98
+msgid "Now §0 wants to know that both motions stay in §1. Every point is in §2, and this is so\n"
+"simple that you can prove it on the spot, with §3. Do it once for each motion:\n"
+"§4."
 msgstr ""
 
 #. §0: $x_k$
@@ -1937,9 +1965,9 @@ msgid "Suppose the rate satisfies only §0. Then the distance of two motions may
 "You prove it first, and then it is in your context as §6. For the proof, there is the theorem §7.\n"
 "It says §8, so §9 turns the claim into one about the exponent.\n"
 "\n"
-"The last step multiplies an inequality by a length. This is beyond §10, which only *adds* inequalities. Its\n"
+"The last step multiplies an inequality by a norm. This is beyond §10, which only *adds* inequalities. Its\n"
 "stronger brother §11 also tries products. You can give it facts that help, in brackets. Here it needs to know\n"
-"that a length is not negative, which is the theorem\n"
+"that a norm is not negative, which is the theorem\n"
 "§12."
 msgstr ""
 
@@ -2635,7 +2663,7 @@ msgstr ""
 #: Game/Levels/Stability/L09_Certificate.lean:62
 #: Game/Levels/Stability/L09_Certificate.lean:65
 #: Game/Levels/Stability/L09_Certificate.lean:67
-#: Game/Levels/Contraction/L01_Reading.lean:93
+#: Game/Levels/Contraction/L01_Reading.lean:105
 #: Game/Levels/Contraction/L05_LocalTest.lean:70
 #: Game/Levels/Contraction/L06_Equilibrium.lean:56
 #: Game/Levels/Contraction/L08_AnyForce.lean:61
@@ -2706,12 +2734,6 @@ msgstr ""
 #. §0: `exact`
 #: Game/Levels/Controllability/L04_CartControllable.lean:23
 msgid "Use §0, followed by the second theorem, followed by the first one."
-msgstr ""
-
-#. §0: `exact`
-#. §1: `«{hcon}»`
-#: Game/Levels/Contraction/L01_Reading.lean:92
-msgid "Use §0, followed by §1 and the nine arguments."
 msgstr ""
 
 #. §0: `exact «{hd}»`
@@ -2861,11 +2883,18 @@ msgid "You showed that §0 and §1 are *sufficient* for the matrix of the spring
 "You have already proved one direction, so do not prove it again: use §7."
 msgstr ""
 
-#. §0: `contraction_bound`
-#: Game/Levels/Contraction/L01_Reading.lean:96
-msgid "You used the definition as a function: motions in, inequality out.\n"
+#. §0: `∀`
+#. §1: `exact hcon a b hab x y hx hy (by simp) (by simp)`
+#. §2: `contraction_bound`
+#: Game/Levels/Contraction/L01_Reading.lean:108
+msgid "You used the definition as a function: motions in, inequality out. Each argument removed one §0 or one *if*, until only\n"
+"the inequality was left.\n"
 "\n"
-"The result is now in your inventory as §0. It says the same as the definition, but without the\n"
+"Once you are used to it, you can supply everything at once:\n"
+"\n"
+"§1\n"
+"\n"
+"The result is now in your inventory as §2. It says the same as the definition, but without the\n"
 "region. We will use it in most of the following levels."
 msgstr ""
 
@@ -2933,7 +2962,7 @@ msgstr ""
 #. §2: `0`
 #. §3: `0`
 #: Game/Levels/Contraction/L03_SameFuture.lean:46
-msgid "§0 did two steps at once: the right-hand side became §1, and a vector whose length is at most §2 is\n"
+msgid "§0 did two steps at once: the right-hand side became §1, and a vector whose norm is at most §2 is\n"
 "itself §3.\n"
 "\n"
 "You proved that the solutions of contracting systems are *unique*, from nothing but the definition."
@@ -3227,5 +3256,5 @@ msgstr ""
 
 #. §0: `norm_nonneg v : 0 ≤ ‖v‖`
 #: Game/Levels/Contraction/L04_NeverApart.lean:32
-msgid "§0: the length of a vector is not negative."
+msgid "§0: the norm of a vector is not negative."
 msgstr ""
